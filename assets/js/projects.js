@@ -39,20 +39,20 @@ window.PROJECTS = [
     title: { ar: 'غرفة نوم رئيسية', en: 'Master Bedroom' },
     subtitle: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
     cover: {
-      src: '../assets/img/p01-2-1600.jpg',
-      srcset: '../assets/img/p01-2-900.jpg 900w, ../assets/img/p01-2-1600.jpg 1600w',
+      src: 'assets/img/p01-2-1600.jpg',
+      srcset: 'assets/img/p01-2-900.jpg 900w, assets/img/p01-2-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, (max-width: 1300px) 88vw, 1200px',
       width: 1600, height: 1332,
       alt: { ar: 'غرفة نوم رئيسية بحائط سرير من شرائح بني مدخّن وأشرطة نحاسية، وثريا حلقية نحاسية فوق السرير', en: 'Master bedroom with a smoked-brown slatted headboard wall, brass strips and a brass ring chandelier above the bed' }
     },
     gallery: [
       {
-        src: '../assets/img/p01-2-1600.jpg', width: 1600, height: 1332,
+        src: 'assets/img/p01-2-1600.jpg', width: 1600, height: 1332,
         alt: { ar: 'اللقطة الواسعة للغرفة: الحوائط المقسّمة وحائط السرير والثريا', en: 'Wide view of the room: panelled walls, bed wall and chandelier' },
         caption: { ar: 'اللقطة الواسعة — حائط السرير والثريا', en: 'Wide view — bed wall and chandelier' }
       },
       {
-        src: '../assets/img/p01-1-1600.jpg', width: 1600, height: 1332,
+        src: 'assets/img/p01-1-1600.jpg', width: 1600, height: 1332,
         alt: { ar: 'تفصيلة الكومودينو: لمبة سودا، لوحة تجريدية بالأبيض والأسود، كتب ومزهرية', en: 'Nightstand detail: black lamp, black-and-white abstract artwork, books and a vase' },
         caption: { ar: 'تفصيلة — الكومودينو واللوحة', en: 'Detail — nightstand and artwork' }
       }
@@ -84,15 +84,15 @@ window.PROJECTS = [
     title: { ar: 'صالة معيشة', en: 'Living Room' },
     subtitle: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
     cover: {
-      src: '../assets/img/p02-1-1600.jpg',
-      srcset: '../assets/img/p02-1-900.jpg 900w, ../assets/img/p02-1-1600.jpg 1600w',
+      src: 'assets/img/p02-1-1600.jpg',
+      srcset: 'assets/img/p02-1-900.jpg 900w, assets/img/p02-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1187,
       alt: { ar: 'صالة معيشة بكنبة خضرا منحنية، لمبة قوس سودا، ترابيزة خشب دائرية وسجادة رمادية على باركيه', en: 'Living room with a curved green sofa, black arc floor lamp, round wooden coffee table and grey rug on parquet' }
     },
     gallery: [
       {
-        src: '../assets/img/p02-1-1600.jpg', width: 1600, height: 1187,
+        src: 'assets/img/p02-1-1600.jpg', width: 1600, height: 1187,
         alt: { ar: 'الرندر الكامل للصالة: الكنبة الخضرا والحيطة الترابية واللمبة القوس', en: 'Full render of the living room: green sofa, earth-toned wall and arc lamp' },
         caption: { ar: 'الرندر الكامل — الكنبة والحيطة واللمبة', en: 'Full render — sofa, wall and lamp' }
       }
@@ -124,30 +124,30 @@ window.PROJECTS = [
     title: { ar: 'مكتب إداري — استقبال ومساحة عمل', en: 'Corporate Office — Reception & Workspace' },
     subtitle: { ar: 'تجاري · مساحة عمل', en: 'Commercial · Workspace' },
     cover: {
-      src: '../assets/img/p03-1-1600.jpg',
-      srcset: '../assets/img/p03-1-900.jpg 900w, ../assets/img/p03-1-1600.jpg 1600w',
+      src: 'assets/img/p03-1-1600.jpg',
+      srcset: 'assets/img/p03-1-900.jpg 900w, assets/img/p03-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 900,
       alt: { ar: 'استقبال مكتب إداري: كنبة بيضاء منحنية، حوض نبات أسود كفاصل، مكتب خشب وزجاج مضلّع بإطارات سودا', en: 'Office reception: curved white chaise, black planter divider, wood desk and fluted glass partitions with black frames' }
     },
     gallery: [
       {
-        src: '../assets/img/p03-1-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p03-1-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'منطقة الانتظار بحوض النبات الفاصل والزجاج المضلّع', en: 'Waiting area with the planting divider and fluted glass' },
         caption: { ar: 'الاستقبال — الكنبة المنحنية وحوض النبات', en: 'Reception — curved chaise and planter' }
       },
       {
-        src: '../assets/img/p03-2-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p03-2-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'مكتب الاستقبال بلوجو الشركة على حائط حجري أبيض', en: 'Reception desk with the company mark on a white stone wall' },
         caption: { ar: 'مكتب الاستقبال', en: 'Reception desk' }
       },
       {
-        src: '../assets/img/p03-5-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p03-5-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'مساحة العمل المفتوحة بالمكاتب الخشب والزجاج الفاصل والنباتات', en: 'Open workspace with wooden desks, glass partitions and planting' },
         caption: { ar: 'مساحة العمل المفتوحة', en: 'Open workspace' }
       },
       {
-        src: '../assets/img/p03-9-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p03-9-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'زاوية الاستقبال بالكراسي المنحنية والنجفة الحلقية السودا', en: 'Reception corner with curved chairs and a black ring chandelier' },
         caption: { ar: 'زاوية الاستقبال', en: 'Reception corner' }
       }
@@ -179,30 +179,30 @@ window.PROJECTS = [
     title: { ar: 'مكتب تنفيذي وقاعة اجتماعات', en: 'Executive Office & Meeting Room' },
     subtitle: { ar: 'تجاري · مكتب تنفيذي', en: 'Commercial · Executive office' },
     cover: {
-      src: '../assets/img/p04-2-1600.jpg',
-      srcset: '../assets/img/p04-2-900.jpg 900w, ../assets/img/p04-2-1600.jpg 1600w',
+      src: 'assets/img/p04-2-1600.jpg',
+      srcset: 'assets/img/p04-2-900.jpg 900w, assets/img/p04-2-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 900,
       alt: { ar: 'مكتب تنفيذي: علامة ذهبية على حائط خشب جوز، أعمدة حجر، ترابيزة اجتماعات رمادية وكراسي جلد فاتح', en: 'Executive office: gold mark on a walnut wall, stone columns, grey meeting table and tan leather chairs' }
     },
     gallery: [
       {
-        src: '../assets/img/p04-2-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p04-2-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'المكتب التنفيذي وقاعة الاجتماعات في مشهد واحد', en: 'Executive office and meeting room in one view' },
         caption: { ar: 'المكتب وقاعة الاجتماعات', en: 'Office and meeting room' }
       },
       {
-        src: '../assets/img/p04-1-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p04-1-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'مكتب المدير بكرسيين ورفوف سودا مفتوحة وحائط خشب داكن', en: 'Manager desk with two chairs, open black shelving and a dark wood wall' },
         caption: { ar: 'مكتب المدير', en: 'Manager desk' }
       },
       {
-        src: '../assets/img/p04-3-1600.jpg', width: 1600, height: 887,
+        src: 'assets/img/p04-3-1600.jpg', width: 1600, height: 887,
         alt: { ar: 'الحائط الخشبي بالعلامة الذهبية وباب زجاجي على المدينة', en: 'Wood wall with the gold mark and a glass door onto the city' },
         caption: { ar: 'الحائط الرئيسي', en: 'Feature wall' }
       },
       {
-        src: '../assets/img/p04-6-1600.jpg', width: 1600, height: 900,
+        src: 'assets/img/p04-6-1600.jpg', width: 1600, height: 900,
         alt: { ar: 'منطقة جلوس بكنب رمادي أزرق ورفوف عرض', en: 'Lounge area with blue-grey sofas and display shelving' },
         caption: { ar: 'منطقة الجلوس', en: 'Lounge area' }
       }
@@ -234,20 +234,20 @@ window.PROJECTS = [
     title: { ar: 'غرفة نوم بركن دراسة', en: 'Bedroom with a Study Corner' },
     subtitle: { ar: 'سكني · نوم ودراسة', en: 'Residential · Bedroom & study' },
     cover: {
-      src: '../assets/img/p05-1-1600.jpg',
-      srcset: '../assets/img/p05-1-900.jpg 900w, ../assets/img/p05-1-1600.jpg 1500w',
+      src: 'assets/img/p05-1-1600.jpg',
+      srcset: 'assets/img/p05-1-900.jpg 900w, assets/img/p05-1-1600.jpg 1500w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1500, height: 1650,
       alt: { ar: 'غرفة نوم فاتحة بسرير ومكتب تحت الشباك ونجفة أصداف بيضاء', en: 'Pale bedroom with a bed, a desk under the window and a white shell chandelier' }
     },
     gallery: [
       {
-        src: '../assets/img/p05-1-1600.jpg', width: 1500, height: 1650,
+        src: 'assets/img/p05-1-1600.jpg', width: 1500, height: 1650,
         alt: { ar: 'السرير والمكتب تحت الشباك في مشهد واحد', en: 'Bed and desk under the window in one view' },
         caption: { ar: 'السرير والمكتب', en: 'Bed and desk' }
       },
       {
-        src: '../assets/img/p05-2-1600.jpg', width: 1500, height: 1650,
+        src: 'assets/img/p05-2-1600.jpg', width: 1500, height: 1650,
         alt: { ar: 'ركن الدراسة: مكتب طويل وخزانة مدمجة وحيطة شرائح وساعة دائرية', en: 'Study corner: long desk, built-in wardrobe, slatted wall and round clock' },
         caption: { ar: 'ركن الدراسة والخزانة', en: 'Study corner and wardrobe' }
       }
@@ -279,25 +279,25 @@ window.PROJECTS = [
     title: { ar: 'غرفة نوم بجدارية نخيل', en: 'Bedroom with a Palm Mural' },
     subtitle: { ar: 'سكني · غرفة نوم', en: 'Residential · Bedroom' },
     cover: {
-      src: '../assets/img/p06-2-1600.jpg',
-      srcset: '../assets/img/p06-2-900.jpg 900w, ../assets/img/p06-2-1600.jpg 1600w',
+      src: 'assets/img/p06-2-1600.jpg',
+      srcset: 'assets/img/p06-2-900.jpg 900w, assets/img/p06-2-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1455,
       alt: { ar: 'غرفة نوم بجدارية نخيل بلون بني فاتح، سرير بقماش مضلّع، نجفة كرات زجاج وستائر بني', en: 'Bedroom with a sepia palm mural, channel-tufted bed, glass globe chandelier and brown curtains' }
     },
     gallery: [
       {
-        src: '../assets/img/p06-2-1600.jpg', width: 1600, height: 1455,
+        src: 'assets/img/p06-2-1600.jpg', width: 1600, height: 1455,
         alt: { ar: 'السرير أمام الجدارية والنافذة على اليمين', en: 'The bed against the mural, window to the right' },
         caption: { ar: 'الجدارية والسرير', en: 'Mural and bed' }
       },
       {
-        src: '../assets/img/p06-1-1600.jpg', width: 1600, height: 1455,
+        src: 'assets/img/p06-1-1600.jpg', width: 1600, height: 1455,
         alt: { ar: 'زاوية الغرفة بالستائر البنية والنجفة الكروية', en: 'Room corner with brown curtains and the globe chandelier' },
         caption: { ar: 'زاوية الغرفة', en: 'Room corner' }
       },
       {
-        src: '../assets/img/p06-3-1600.jpg', width: 1600, height: 1455,
+        src: 'assets/img/p06-3-1600.jpg', width: 1600, height: 1455,
         alt: { ar: 'الخزانة المدمجة بمرآة دائرية مضلّعة وأرضية رخام', en: 'Built-in wardrobe with a round fluted mirror and marble floor' },
         caption: { ar: 'الخزانة والمرآة', en: 'Wardrobe and mirror' }
       }
@@ -329,30 +329,30 @@ window.PROJECTS = [
     title: { ar: 'شقة — صالة وسفرة', en: 'Apartment — Living & Dining' },
     subtitle: { ar: 'سكني · صالة وسفرة', en: 'Residential · Living & dining' },
     cover: {
-      src: '../assets/img/p07-3-1600.jpg',
-      srcset: '../assets/img/p07-3-900.jpg 900w, ../assets/img/p07-3-1600.jpg 1250w',
+      src: 'assets/img/p07-3-1600.jpg',
+      srcset: 'assets/img/p07-3-900.jpg 900w, assets/img/p07-3-1600.jpg 1250w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1250, height: 833,
       alt: { ar: 'صالة وسفرة بلون بيج: كنبة منحنية، ترابيزة مرمر دائرية، كراسي سفرة مخمل زيتوني ونجفة حلقات ذهبية', en: 'Beige living and dining: curved sofa, round marble coffee table, olive velvet dining chairs and a gold ring chandelier' }
     },
     gallery: [
       {
-        src: '../assets/img/p07-3-1600.jpg', width: 1250, height: 833,
+        src: 'assets/img/p07-3-1600.jpg', width: 1250, height: 833,
         alt: { ar: 'الصالة والسفرة في مشهد واحد مع الستائر الوردية والنجفة الذهبية', en: 'Living and dining in one view with blush curtains and the gold chandelier' },
         caption: { ar: 'الصالة والسفرة', en: 'Living and dining' }
       },
       {
-        src: '../assets/img/p07-2-1600.jpg', width: 1250, height: 833,
+        src: 'assets/img/p07-2-1600.jpg', width: 1250, height: 833,
         alt: { ar: 'الكنب المنحني والترابيزة الدائرية تحت النجفة الذهبية', en: 'Curved sofas and round table under the gold chandelier' },
         caption: { ar: 'منطقة الجلوس', en: 'Seating area' }
       },
       {
-        src: '../assets/img/p07-1-1600.jpg', width: 1250, height: 833,
+        src: 'assets/img/p07-1-1600.jpg', width: 1250, height: 833,
         alt: { ar: 'سفرة بترابيزة مرمر بيضاوية وكراسي مخمل ونجفة سلكية', en: 'Dining with an oval marble table, velvet chairs and a wire chandelier' },
         caption: { ar: 'السفرة', en: 'Dining' }
       },
       {
-        src: '../assets/img/p07-4-1600.jpg', width: 1250, height: 833,
+        src: 'assets/img/p07-4-1600.jpg', width: 1250, height: 833,
         alt: { ar: 'حيطة التلفزيون بلوح مرمر وشرائح خشبية وإضاءة مخفية', en: 'TV wall with a marble slab, timber slats and hidden lighting' },
         caption: { ar: 'حيطة التلفزيون', en: 'TV wall' }
       }
@@ -383,25 +383,25 @@ window.PROJECTS = [
     title: { ar: 'صالة وسفرة بلمسة خضرا', en: 'Living & Dining with Green Accents' },
     subtitle: { ar: 'سكني · صالة وسفرة', en: 'Residential · Living & dining' },
     cover: {
-      src: '../assets/img/p08-3-1600.jpg',
-      srcset: '../assets/img/p08-3-900.jpg 900w, ../assets/img/p08-3-1600.jpg 1600w',
+      src: 'assets/img/p08-3-1600.jpg',
+      srcset: 'assets/img/p08-3-900.jpg 900w, assets/img/p08-3-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1111,
       alt: { ar: 'صالة وسفرة فاتحة: كنب كريمي، كراسي مخمل أخضر، حيطة رخام، ساعة سودا كبيرة ونجفة كرات زجاج', en: 'Pale living and dining: cream sofas, green velvet chairs, marble wall, large black clock and globe chandelier' }
     },
     gallery: [
       {
-        src: '../assets/img/p08-3-1600.jpg', width: 1600, height: 1111,
+        src: 'assets/img/p08-3-1600.jpg', width: 1600, height: 1111,
         alt: { ar: 'الصالة والسفرة مع الكراسي الخضرا والساعة السودا', en: 'Living and dining with the green chairs and the black clock' },
         caption: { ar: 'الصالة والسفرة', en: 'Living and dining' }
       },
       {
-        src: '../assets/img/p08-1-1600.jpg', width: 1600, height: 1111,
+        src: 'assets/img/p08-1-1600.jpg', width: 1600, height: 1111,
         alt: { ar: 'حيطة التلفزيون بلوح مرمر ورفوف زجاجية وكنب كريمي', en: 'TV wall with a marble slab, glass shelving and cream sofas' },
         caption: { ar: 'حيطة التلفزيون', en: 'TV wall' }
       },
       {
-        src: '../assets/img/p08-4-1600.jpg', width: 1600, height: 1111,
+        src: 'assets/img/p08-4-1600.jpg', width: 1600, height: 1111,
         alt: { ar: 'السفرة: ترابيزة مرمر بيضاوية وكراسي مخمل أخضر وخزانة عرض', en: 'Dining: oval marble table, green velvet chairs and a display cabinet' },
         caption: { ar: 'السفرة', en: 'Dining' }
       }
@@ -433,25 +433,25 @@ window.PROJECTS = [
     title: { ar: 'غرفة نوم رئيسية — كلاسيك معاصر', en: 'Master Bedroom — Contemporary Classic' },
     subtitle: { ar: 'سكني · غرفة نوم رئيسية', en: 'Residential · Master bedroom' },
     cover: {
-      src: '../assets/img/p09-1-1600.jpg',
-      srcset: '../assets/img/p09-1-900.jpg 900w, ../assets/img/p09-1-1600.jpg 1600w',
+      src: 'assets/img/p09-1-1600.jpg',
+      srcset: 'assets/img/p09-1-900.jpg 900w, assets/img/p09-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1000,
       alt: { ar: 'غرفة نوم رئيسية بحيطة حجرية فاتحة وشرائح خشب، سرير رمادي ونجفة كريستال طويلة', en: 'Master bedroom with a pale stone wall, timber slats, grey bed and a long crystal chandelier' }
     },
     gallery: [
       {
-        src: '../assets/img/p09-1-1600.jpg', width: 1600, height: 1000,
+        src: 'assets/img/p09-1-1600.jpg', width: 1600, height: 1000,
         alt: { ar: 'السرير والحيطة الحجرية والشرائح الخشبية والنجفة', en: 'Bed, stone wall, timber slats and chandelier' },
         caption: { ar: 'الغرفة كاملة', en: 'The room' }
       },
       {
-        src: '../assets/img/p09-2-1600.jpg', width: 1600, height: 1000,
+        src: 'assets/img/p09-2-1600.jpg', width: 1600, height: 1000,
         alt: { ar: 'وحدة التلفزيون الخشب الفاتح مع إضاءة مخفية', en: 'Pale wood TV unit with hidden lighting' },
         caption: { ar: 'وحدة التلفزيون', en: 'TV unit' }
       },
       {
-        src: '../assets/img/p09-3-1600.jpg', width: 1600, height: 1788,
+        src: 'assets/img/p09-3-1600.jpg', width: 1600, height: 1788,
         alt: { ar: 'زاوية الغرفة بالنجفة الكريستال والمرايا على الحيطة', en: 'Room corner with the crystal chandelier and wall mirror' },
         caption: { ar: 'زاوية الغرفة', en: 'Room corner' }
       }
@@ -483,20 +483,20 @@ window.PROJECTS = [
     title: { ar: 'صالة معيشة — خشب ومرمر', en: 'Living Room in Walnut & Marble' },
     subtitle: { ar: 'سكني · صالة معيشة', en: 'Residential · Living room' },
     cover: {
-      src: '../assets/img/p10-1-1600.jpg',
-      srcset: '../assets/img/p10-1-900.jpg 900w, ../assets/img/p10-1-1600.jpg 1600w',
+      src: 'assets/img/p10-1-1600.jpg',
+      srcset: 'assets/img/p10-1-900.jpg 900w, assets/img/p10-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1067,
       alt: { ar: 'صالة معيشة بحائط خشب جوز رأسي ولوح مرمر، كنب كريمي ونجف حلقات نحاسية مفتوحة', en: 'Living room with vertical walnut panelling, a marble slab, cream sofas and open brass ring chandeliers' }
     },
     gallery: [
       {
-        src: '../assets/img/p10-1-1600.jpg', width: 1600, height: 1067,
+        src: 'assets/img/p10-1-1600.jpg', width: 1600, height: 1067,
         alt: { ar: 'الحيطة الخشبية والمرمر ورا الكنب مع الرفوف المفتوحة', en: 'Walnut and marble wall behind the sofas with open shelving' },
         caption: { ar: 'الحائط الرئيسي', en: 'Feature wall' }
       },
       {
-        src: '../assets/img/p10-2-1600.jpg', width: 1600, height: 1067,
+        src: 'assets/img/p10-2-1600.jpg', width: 1600, height: 1067,
         alt: { ar: 'حيطة التلفزيون بنفس الخشب والمرمر والرفوف', en: 'TV wall in the same walnut and marble with shelving' },
         caption: { ar: 'حيطة التلفزيون', en: 'TV wall' }
       }
@@ -528,15 +528,15 @@ window.PROJECTS = [
     title: { ar: 'صالة استقبال كبيرة', en: 'Grand Reception Salon' },
     subtitle: { ar: 'سكني · صالة استقبال', en: 'Residential · Reception salon' },
     cover: {
-      src: '../assets/img/p11-1-1600.jpg',
-      srcset: '../assets/img/p11-1-900.jpg 900w, ../assets/img/p11-1-1600.jpg 1600w',
+      src: 'assets/img/p11-1-1600.jpg',
+      srcset: 'assets/img/p11-1-900.jpg 900w, assets/img/p11-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1000,
       alt: { ar: 'صالة استقبال كبيرة بحوائط زيتوني داكنة وشرائح ذهبية، نجفة كريستال، كنبة بيج ومقعد أحمر مخمل', en: 'Grand salon with dark olive walls and gold fins, a crystal chandelier, beige sofa and a red velvet chair' }
     },
     gallery: [
       {
-        src: '../assets/img/p11-1-1600.jpg', width: 1600, height: 1000,
+        src: 'assets/img/p11-1-1600.jpg', width: 1600, height: 1000,
         alt: { ar: 'الصالة كاملة: الشرائح الذهبية والنجفة والجدارية', en: 'The full salon: gold fins, chandelier and mural' },
         caption: { ar: 'الصالة كاملة', en: 'The salon' }
       }
@@ -568,30 +568,30 @@ window.PROJECTS = [
     title: { ar: 'صالة رسمية كلاسيك', en: 'Formal Classic Living Room' },
     subtitle: { ar: 'سكني · صالة رسمية', en: 'Residential · Formal living' },
     cover: {
-      src: '../assets/img/p12-2-1600.jpg',
-      srcset: '../assets/img/p12-2-900.jpg 900w, ../assets/img/p12-2-1600.jpg 1600w',
+      src: 'assets/img/p12-2-1600.jpg',
+      srcset: 'assets/img/p12-2-900.jpg 900w, assets/img/p12-2-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 960,
       alt: { ar: 'صالة رسمية متماثلة: كنب كريمي مشغول، ألواح مرمر على الحيطة، شرايط نحاس في الأرضية ونجف نحاسي', en: 'Symmetrical formal living room: cream tufted sofas, marble wall panels, brass floor inlay and brass chandeliers' }
     },
     gallery: [
       {
-        src: '../assets/img/p12-2-1600.jpg', width: 1600, height: 960,
+        src: 'assets/img/p12-2-1600.jpg', width: 1600, height: 960,
         alt: { ar: 'الصالة من المدخل: الكنب المتماثل والألواح المرمرية', en: 'The room from the entrance: symmetrical seating and marble panels' },
         caption: { ar: 'الصالة من المدخل', en: 'The room from the entrance' }
       },
       {
-        src: '../assets/img/p12-1-1600.jpg', width: 1600, height: 960,
+        src: 'assets/img/p12-1-1600.jpg', width: 1600, height: 960,
         alt: { ar: 'الحيطة الرئيسية بلوح مرمر كتابي (book-matched) وكنب على الجانبين', en: 'Feature wall with a book-matched marble panel and seating either side' },
         caption: { ar: 'الحيطة الرئيسية', en: 'Feature wall' }
       },
       {
-        src: '../assets/img/p12-3-1600.jpg', width: 1600, height: 960,
+        src: 'assets/img/p12-3-1600.jpg', width: 1600, height: 960,
         alt: { ar: 'الجانب المقابل: ألواح مرمر وسلاسل إضاءة على الحيطة', en: 'The opposite side: marble panels and wall lights' },
         caption: { ar: 'الجانب المقابل', en: 'Opposite side' }
       },
       {
-        src: '../assets/img/p12-7-1600.jpg', width: 1600, height: 960,
+        src: 'assets/img/p12-7-1600.jpg', width: 1600, height: 960,
         alt: { ar: 'الصالة باتجاه النافذة والستائر الذهبية', en: 'The room toward the window and gold curtains' },
         caption: { ar: 'باتجاه النافذة', en: 'Toward the window' }
       }
@@ -623,15 +623,15 @@ window.PROJECTS = [
     title: { ar: 'فيلا — واجهة خارجية وحمام سباحة', en: 'Villa — Exterior & Pool' },
     subtitle: { ar: 'خارجي · واجهات ولاندسكيب', en: 'Exterior · Facade & landscape' },
     cover: {
-      src: '../assets/img/p13-1-1600.jpg',
-      srcset: '../assets/img/p13-1-900.jpg 900w, ../assets/img/p13-1-1600.jpg 1600w',
+      src: 'assets/img/p13-1-1600.jpg',
+      srcset: 'assets/img/p13-1-900.jpg 900w, assets/img/p13-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1000,
       alt: { ar: 'فيلا خارجية بكتلة بيضاء، برجولة وشرائح خشب، حمام سباحة وأرضية خشب وديك', en: 'Villa exterior with a white volume, timber screen, swimming pool and timber deck' }
     },
     gallery: [
       {
-        src: '../assets/img/p13-1-1600.jpg', width: 1600, height: 1000,
+        src: 'assets/img/p13-1-1600.jpg', width: 1600, height: 1000,
         alt: { ar: 'الفيلا وحمام السباحة والديك الخشبي', en: 'The villa with the pool and timber deck' },
         caption: { ar: 'الفيلا والحديقة', en: 'Villa and garden' }
       }
@@ -663,20 +663,20 @@ window.PROJECTS = [
     title: { ar: 'غرفة أطفال بسريرين وركن دراسة', en: 'Children\'s Bedroom with Twin Beds & Study' },
     subtitle: { ar: 'سكني · غرفة أطفال', en: 'Residential · Children\'s room' },
     cover: {
-      src: '../assets/img/p14-1-1600.jpg',
-      srcset: '../assets/img/p14-1-900.jpg 900w, ../assets/img/p14-1-1600.jpg 1600w',
+      src: 'assets/img/p14-1-1600.jpg',
+      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1759,
       alt: { ar: 'غرفة أطفال بسريرين برأس مقوّس، حيطة شرائح خشب، خزانة بيضاء مدمجة ونجفة بيضاء كبيرة', en: 'Children\'s bedroom with twin arched-headboard beds, timber slat wall, built-in white wardrobe and a large white chandelier' }
     },
     gallery: [
       {
-        src: '../assets/img/p14-1-1600.jpg', width: 1600, height: 1759,
+        src: 'assets/img/p14-1-1600.jpg', width: 1600, height: 1759,
         alt: { ar: 'السريران والحيطة الخشبية والمرآة المقوّسة بينهم', en: 'The two beds, timber wall and arched mirror between them' },
         caption: { ar: 'السريران والحيطة الخشبية', en: 'Beds and timber wall' }
       },
       {
-        src: '../assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
+        src: 'assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
         alt: { ar: 'الخزانة البيضاء برفوف مفتوحة ومكتب تحت الشباك', en: 'White wardrobe with open shelves and a desk under the window' },
         caption: { ar: 'الخزانة وركن الدراسة', en: 'Wardrobe and study corner' }
       }
