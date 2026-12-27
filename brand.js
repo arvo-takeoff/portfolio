@@ -57,6 +57,21 @@ window.BRAND = {
     'b.facts.lang': { ar: 'اللغة', en: 'Languages' },
     'b.facts.lang.v': { ar: 'عربي · إنجليزي', en: 'Arabic · English' },
 
+    'ex.kicker': { ar: 'التنفيذ', en: 'Execution' },
+    'ex.title': { ar: 'التنفيذ على الأرض', en: 'Executed on site' },
+    'ex.lede': {
+      ar: 'مشاهد من وحدات سلمناها — قبل وبعد، وتفاصيل من الموقع، ولقطات من مرحلة التصميم.',
+      en: 'Clips from units we handed over — before and after, site detail, and a look at the design stage.'
+    },
+    'bio.kicker': { ar: 'مين أنا', en: 'Who I am' },
+    'bio.role': { ar: 'مدير مشروعات · Project Manager', en: 'Project Manager · مدير مشروعات' },
+    'bio.p1': { ar: 'أنا مهندس معماري، وشغلي في التصميم الداخلي وتنفيذ التشطيبات.', en: "I'm an architect working in interior design and finishing execution." },
+    'bio.p2': { ar: 'في ARVO بمسك المشروع من أول رفع المقاسات وفهم احتياجات العميل وذوقه، لحد التصميم ثلاثي الأبعاد والمقايسة، وبعدها التنفيذ والتسليم.', en: 'At ARVO I take a project from measuring the space and understanding what the client actually needs, through 3D design and the estimate, to execution and handover.' },
+    'bio.p3': { ar: 'اللي بيفرق عندي إن الشغل مش بيخلص برسم حلو. المشروع بيتقفل لما الوحدة تتسلم على المفتاح، وكل بند يكون مستلم على أرض الواقع بمعايير مكتوبة مش بالعين.', en: "A project doesn't end with a good render. It ends when the unit is handed over on the key, and every item has been received on site against written criteria, not by eye." },
+    'bio.p4': { ar: 'وعشان كده عملت شيك ليست لكل مرحلة من رفع المقاسات للتسليم، بنستلم عليها البنود بند بند.', en: "That's why I built a handover checklist for every stage, from measuring to delivery, and we receive the work item by item against it." },
+    'bio.p5': { ar: 'أهتم بالتفاصيل اللي بتتحس من غير ما تبان: منسوب الأرضيات، أماكن المفاتيح بالنسبة للأثاث، وعرض الغلايق في السيراميك.', en: 'The details I chase are the ones you feel before you notice them: floor levels, switch positions against the furniture, and the width of the tile cuts at the edges.' },
+    'bio.p6': { ar: 'الهدف إن العميل يبقى مطمّن على فلوسه ووقته من أول يوم لحد التسليم.', en: 'The goal is simple: the client stays confident about their money and their time from day one to handover.' },
+    'ftr.role': { ar: 'مدير مشروعات — ARVO · القاهرة', en: 'Project Manager — ARVO · Cairo' },
     'contact.title': { ar: 'مشروع جديد؟', en: 'New project?' },
     'contact.note': {
       ar: 'ابعت تفاصيل المكان والمساحة، وهنرد بعرض سعر وخطوات واضحة.',
