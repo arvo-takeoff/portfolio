@@ -1164,6 +1164,10 @@ html[lang="ar"] .hero-name em, html[lang="ar"] .hero-h1 em { font-style: normal;
 html[lang="ar"] .hero-h1 {
   font-weight: 400; line-height: 1.16; letter-spacing: 0;
   font-size: clamp(32px, 5vw, 66px);
+  /* Amiri mis-shapes the shadda+teh-marbuta cluster in «مصمّمة» (stray isolated ة),
+     so the Arabic hero headline uses Noto Naskh Arabic, which renders the same
+     naskh style cleanly. Latin stays on Cormorant via the fallback. */
+  font-family: 'Noto Naskh Arabic', var(--f-display);
 }
 .hero-band .hero-lede { margin-block-start: clamp(18px, 2.4vw, 28px); max-width: 48ch; color: var(--paper-2); }
 .hero-band .hero-actions { margin-block-start: clamp(24px, 3vw, 36px); }
