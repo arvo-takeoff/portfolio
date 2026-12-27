@@ -56,10 +56,6 @@ window.BRAND = {
     'b.facts.area.v': { ar: 'القاهرة — التجمع، المعادي، 6 أكتوبر', en: 'Cairo — Tagamoa, Maadi, 6th of October' },
     'b.facts.lang': { ar: 'اللغة', en: 'Languages' },
     'b.facts.lang.v': { ar: 'عربي · إنجليزي', en: 'Arabic · English' },
-    'about.logo.cap': {
-      ar: 'مكان لوجو ARVO — هيتحط هنا ملف اللوجو الرسمي بدل العلامة المؤقتة.',
-      en: 'ARVO logo slot — the official logo file drops in here, replacing this temporary mark.'
-    },
 
     'contact.title': { ar: 'مشروع جديد؟', en: 'New project?' },
     'contact.note': {

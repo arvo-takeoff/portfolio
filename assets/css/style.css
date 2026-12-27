@@ -1276,3 +1276,5 @@ html[lang="ar"] .journey h3 { font-family: var(--f-ar-display); font-size: clamp
 @media (min-width: 861px) {
   #services .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.about-lock { margin-block-start: 26px; }
+.about-lock img { display: block; width: min(260px, 62%); height: auto; opacity: .92; }
