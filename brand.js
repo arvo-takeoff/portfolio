@@ -5,8 +5,8 @@
 window.BRAND = {
   id: 'b',
   name: { ar: 'ARVO', en: 'ARVO' },
-  waNumber: '201026831375',
-  phone: '+201026831375',
+  waNumber: '201132284783',
+  phone: '+201132284783',
   email: 'newamr95@icloud.com',
   overrides: {
     'brand.name': { ar: 'ARVO', en: 'ARVO' },
