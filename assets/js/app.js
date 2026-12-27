@@ -250,9 +250,10 @@
     }
 
     var spec = p.spec || {};
-    function specRow(label, value, isTbd) {
-      var v = value == null || value === '' ? t('pj.tbd') : value;
-      return '<div class="row"><dt>' + esc(label) + '</dt><dd class="' + (value == null || value === '' ? 'tbd' : '') + '">' + esc(v) + '</dd></div>';
+    function specRow(label, value) {
+      var v = value && typeof value === 'object' ? value[lang] : value;
+      if (v == null || v === '') return '';
+      return '<div class="row"><dt>' + esc(label) + '</dt><dd>' + esc(v) + '</dd></div>';
     }
     var specRows =
       specRow(t('pj.client'), spec.client) +

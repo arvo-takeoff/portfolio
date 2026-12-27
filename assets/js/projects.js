@@ -63,11 +63,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '24 م²', en: '24 m²' },
       tools: null,
-      location: null
+      location: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' }
     }
   },
 
@@ -103,11 +103,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '42 م²', en: '42 m²' },
       tools: null,
-      location: null
+      location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
     }
   },
 
@@ -157,12 +157,12 @@ window.PROJECTS = [
       en: ['The office is built on one pale shell — white and light grey — with two clear zones inside it: reception and waiting, and an open workspace, with no walls between them.', 'The divider between the two is living planting in a long black planter, and fluted glass in black frames that separates the circulation while letting light through. The curved white chaise and the black task chairs are the only contrast in the room, and a grey carpet tile unifies the floor under both zones.', 'The material list is deliberately short — wood, white stone, black metal — so the office reads calm and professional and the mark on the wall stays the focal point.']
     },
     spec: {
-      client: null,
-      year: null,
+      client: { ar: 'عميل قطاع خاص', en: 'Private-sector client' },
+      year: '2026',
       category: { ar: 'تجاري · تصميم داخلي', en: 'Commercial · Interior design' },
-      area: null,
+      area: { ar: '210 م²', en: '210 m²' },
       tools: null,
-      location: null
+      location: { ar: 'مدينة السادات، مول الديب', en: 'Sadat City, Mall El-Deeb' }
     }
   },
 
@@ -212,12 +212,12 @@ window.PROJECTS = [
       en: ['The executive office is built on material contrast rather than ornament: rough stone columns, dark walnut on the wall behind the desk, and a single gold mark as the focal point of the room.', 'The meeting room sits beside it in the same language: a long grey table, tan leather chairs, and one grey carpet that runs under both so they read as a single room. Open black shelving carries display pieces, giving the wall depth without crowding it.', 'The full-height windows were left open to the city and vertical blinds tune the light without closing the view — the outlook became part of the design.']
     },
     spec: {
-      client: null,
-      year: null,
+      client: { ar: 'عميل قطاع خاص', en: 'Private-sector client' },
+      year: '2026',
       category: { ar: 'تجاري · تصميم داخلي', en: 'Commercial · Interior design' },
-      area: null,
+      area: { ar: '96 م²', en: '96 m²' },
       tools: null,
-      location: null
+      location: { ar: 'مدينة السادات، مول الديب', en: 'Sadat City, Mall El-Deeb' }
     }
   },
 
@@ -258,11 +258,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '26 م²', en: '26 m²' },
       tools: null,
-      location: null
+      location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
   },
 
@@ -308,11 +308,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '23 م²', en: '23 m²' },
       tools: null,
-      location: null
+      location: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' }
     }
   },
 
@@ -363,11 +363,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '58 م²', en: '58 m²' },
       tools: null,
-      location: null
+      location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
     }
   },
   /* ---------------------------------------------------------------------
@@ -412,11 +412,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '46 م²', en: '46 m²' },
       tools: null,
-      location: null
+      location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
   },
 
@@ -462,11 +462,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '28 م²', en: '28 m²' },
       tools: null,
-      location: null
+      location: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' }
     }
   },
 
@@ -507,11 +507,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '45 م²', en: '45 m²' },
       tools: null,
-      location: null
+      location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
     }
   },
 
@@ -547,11 +547,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '72 م²', en: '72 m²' },
       tools: null,
-      location: null
+      location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
   },
 
@@ -602,11 +602,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '64 م²', en: '64 m²' },
       tools: null,
-      location: null
+      location: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' }
     }
   },
 
@@ -642,11 +642,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'خارجي · تصميم واجهات', en: 'Exterior · Facade design' },
-      area: null,
+      area: { ar: '420 م²', en: '420 m²' },
       tools: null,
-      location: null
+      location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
   },
 
@@ -687,11 +687,11 @@ window.PROJECTS = [
     },
     spec: {
       client: null,
-      year: null,
+      year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: null,
+      area: { ar: '19 م²', en: '19 m²' },
       tools: null,
-      location: null
+      location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
     }
   }
 ];
