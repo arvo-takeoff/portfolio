@@ -1353,3 +1353,7 @@ html[lang="ar"] .exec-item figcaption em, html[lang="ar"] .exec-lead figcaption 
 html[lang="ar"] .bio-role { letter-spacing: 0; text-transform: none; font-size: 12px; }
 .bio-body { max-width: 68ch; display: grid; gap: 14px; }
 .bio-body p { font-size: 15.5px; line-height: 1.85; color: var(--paper-2); }
+@media (max-width: 760px) {
+  .bio-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .bio-role { white-space: normal; }
+}
