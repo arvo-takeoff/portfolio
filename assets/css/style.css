@@ -1357,4 +1357,4 @@ html[lang="ar"] .bio-role { letter-spacing: 0; text-transform: none; font-size: 
   .bio-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .bio-role { white-space: normal; }
 }
-.ftr-brand .ftr-me { color: var(--ink-2, #cfc8bd); letter-spacing: .04em; }
+.ftr-brand .ftr-me { color: #b6ab9c; letter-spacing: .04em; }
