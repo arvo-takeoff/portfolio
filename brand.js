@@ -38,15 +38,15 @@ window.BRAND = {
 
     'work.title': { ar: 'مشاريع مختارة', en: 'Selected projects' },
 
-    'about.kicker': { ar: 'الاستوديو', en: 'Studio' },
-    'about.title': { ar: 'عن الاستوديو', en: 'About the studio' },
+    'about.kicker': { ar: 'الشركة', en: 'Company' },
+    'about.title': { ar: 'نبذة عن الشركة', en: 'About the company' },
     'about.p1': {
-      ar: 'ARVO استوديو تصميم وتنفيذ في القاهرة. بنعمل التصميم الداخلي والخارجي 2D و3D، وبننفّذ التشطيبات — التصميم والتنفيذ تحت سقف واحد، مش طرفين بيتكلموا مع بعض.',
-      en: 'ARVO is a design and build studio in Cairo. We do interior and exterior design in 2D and 3D, and we execute the finishing works — design and execution under one roof, not two parties talking to each other.'
+      ar: 'نحن شركة متخصصة في التصميم الداخلي والتشطيبات المتكاملة، نجمع بين الإبداع المعماري والدقة الهندسية لنحول المساحات الفارغة إلى واقع ينبض بالحياة والفخامة.',
+      en: 'We are a company specialised in interior design and integrated finishing: we bring architectural creativity together with engineering precision to turn empty spaces into a reality that lives and breathes luxury.'
     },
     'about.p2': {
-      ar: 'بنشتغل في التجمع، المعادي، وأكتوبر. الشغل هادي ومحسوب: الخامة والإضاءة والنسب، من غير زحمة — والتفاصيل هي اللي بتفرق في التسليم.',
-      en: 'We work in Tagamoa, Maadi and 6th of October. The work is quiet and considered: material, light and proportion, without clutter — and the details are what make the handover.'
+      ar: 'بداية من الفكرة والتصميم ثلاثي الأبعاد، وصولاً إلى أدق تفاصيل التنفيذ والتسليم النهائي، نضع الجودة والالتزام في مقدمة أولوياتنا.',
+      en: 'From the first idea and the 3D design through to the finest detail of execution and final handover, we put quality and commitment at the top of our priorities.'
     },
     'b.facts.model': { ar: 'نموذج العمل', en: 'Model' },
     'b.facts.model.v': { ar: 'تصميم وتنفيذ تحت سقف واحد', en: 'Design and execution under one roof' },
@@ -68,6 +68,72 @@ window.BRAND = {
     },
     'form.title': { ar: 'طلب عرض سعر', en: 'Request a quote' },
 
-    'ftr.role': { ar: 'استوديو تصميم وتنفيذ — القاهرة', en: 'Design and build studio — Cairo' }
+    'ftr.role': { ar: 'استوديو تصميم وتنفيذ — القاهرة', en: 'Design and build studio — Cairo' },
+
+    /* ---- from ARVO company profile (verbatim, both languages) ---- */
+    'svc.title': { ar: 'خدماتنا', en: 'Our services' },
+    'svc.note': {
+      ar: 'من استلام الوحدة على الطوب الأحمر لحد تسليمها على المفتاح — تصميم وتنفيذ وإشراف تحت سقف واحد.',
+      en: 'From taking the unit over on red brick to handing it back turnkey — design, execution and supervision under one roof.'
+    },
+    'svc.1.t': { ar: 'التشطيبات المتكاملة', en: 'Integrated finishing' },
+    'svc.1.p': {
+      ar: 'استلام الوحدات على الطوب الأحمر وتسليمها على المفتاح، شاملة المحارة، الأرضيات، الدهانات، الأسقف المعلقة، والديكورات.',
+      en: 'We take units over on red brick and hand them back turnkey: plastering, flooring, paint, suspended ceilings and decorative works included.'
+    },
+    'svc.2.t': { ar: 'أعمال التأسيس والبنية التحتية', en: 'Infrastructure and MEP works' },
+    'svc.2.p': {
+      ar: 'تنفيذ كافة أعمال الكهرباء، السباكة، التكييف، والشبكات الذكية (Smart Home) بأعلى معايير الأمان والجودة.',
+      en: 'All electrical, plumbing, air-conditioning and smart-home network works, executed to the highest standards of safety and quality.'
+    },
+    'svc.3.t': { ar: 'التصميم الداخلي والـ 3D', en: 'Interior design and 3D' },
+    'svc.3.p': {
+      ar: 'نصمم مساحتك برؤية عصرية تتيح لك رؤية بيتك أو مكتبك بكل تفاصيله وألوانه قبل البدء في التنفيذ.',
+      en: 'We design your space with a contemporary vision that lets you see your home or office in every detail and colour before execution begins.'
+    },
+    'svc.4.t': { ar: 'الإشراف الهندسي وإدارة المشروعات', en: 'Engineering supervision and project management' },
+    'svc.4.p': {
+      ar: 'متابعة دقيقة لكل مراحل التنفيذ لضمان الالتزام بالمواصفات الفنية والجدول الزمني المحدد.',
+      en: 'Close monitoring of every execution stage to guarantee adherence to the technical specifications and the fixed time schedule.'
+    },
+
+    'why.kicker': { ar: 'لماذا نحن', en: 'Why us' },
+    'why.title': { ar: 'لماذا تختارنا؟', en: 'Why choose us?' },
+    'why.note': { ar: 'أربعة التزامات بنقيس بيها شغلنا، مش شعارات.', en: 'Four commitments we measure our work by, not slogans.' },
+    'why.1.t': { ar: 'التزام صارم بالمواعيد', en: 'A firm commitment to deadlines' },
+    'why.1.p': { ar: 'جدول زمني واضح ومحدد لكل مرحلة من مراحل التشطيب.', en: 'A clear, fixed time schedule for every stage of the finishing.' },
+    'why.2.t': { ar: 'شفافية في التكاليف', en: 'Transparency in cost' },
+    'why.2.p': {
+      ar: 'مقايسات دقيقة وتفصيلية تضمن لك استغلال ميزانيتك بأفضل شكل بدون مصاريف مفاجئة.',
+      en: 'Accurate, detailed quotations that get the best out of your budget with no surprise costs.'
+    },
+    'why.3.t': { ar: 'جودة الخامات', en: 'Quality of materials' },
+    'why.3.p': {
+      ar: 'نستخدم خامات معتمدة تضمن لك عمراً افتراضياً طويلاً ومظهراً يدوم.',
+      en: 'We use certified materials that give you a long service life and a finish that lasts.'
+    },
+    'why.4.t': { ar: 'إشراف هندسي متخصص', en: 'Specialised engineering supervision' },
+    'why.4.p': {
+      ar: 'فريق من المهندسين والفنيين المحترفين لضمان تنفيذ التصميم كما هو في الواقع.',
+      en: 'A team of professional engineers and technicians, so the design is delivered exactly as it is in reality.'
+    },
+
+    'jr.kicker': { ar: 'الرحلة', en: 'The journey' },
+    'jr.title': { ar: 'رحلتك معنا', en: 'Your journey with us' },
+    'jr.note': { ar: 'أربع مراحل من أول معاينة لحد التسليم والضمان.', en: 'Four stages, from the first site visit to handover and warranty.' },
+    'jr.1.t': { ar: 'المعاينة والاستشارة', en: 'Site visit and consultation' },
+    'jr.1.p': { ar: 'رفع المقاسات وفهم احتياجاتك وذوقك الخاص.', en: 'Taking measurements and understanding your needs and your own taste.' },
+    'jr.2.t': { ar: 'التصميم والمقايسة', en: 'Design and quotation' },
+    'jr.2.p': { ar: 'تقديم تصميم 3D متكامل مع جدول زمني وتكلفة واضحة.', en: 'A complete 3D design with a clear time schedule and cost.' },
+    'jr.3.t': { ar: 'التنفيذ والإشراف', en: 'Execution and supervision' },
+    'jr.3.p': { ar: 'بدء أعمال التأسيس والتشطيب تحت إشراف هندسي كامل.', en: 'Infrastructure and finishing works begin under full engineering supervision.' },
+    'jr.4.t': { ar: 'التسليم والضمان', en: 'Handover and warranty' },
+    'jr.4.p': { ar: 'تسليم وحدتك جاهزة على المفتاح مع ضمان شامل على الأعمال.', en: 'Your unit is delivered ready and turnkey, with a comprehensive warranty on the works.' },
+
+    'contact.phone2': { ar: 'تليفون', en: 'Phone' },
+    'contact.addr': { ar: 'العنوان', en: 'Address' },
+    'contact.addr.v': { ar: '١١٧ الدور الأول مول فاليو القاهرة الجديدة', en: '117, first floor, Value Mall, New Cairo' },
+    'contact.profile': { ar: 'البروفايل', en: 'Profile' },
+    'contact.profile.v': { ar: 'بروفايل الشركة (PDF)', en: 'Company profile (PDF)' },
   }
 };
