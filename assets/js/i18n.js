@@ -182,7 +182,7 @@ window.I18N = {
     'about.facts.spec': 'Practice',
     'about.facts.spec.v': 'Interior design — 2D and 3D — and execution of finishing works',
     'about.facts.company': 'Studio',
-    'about.facts.company.v': 'Partner at ARVO — design and build studio',
+    'about.facts.company.v': 'Partner at ARVO — design, finish, excellence',
     'about.facts.area': 'Working area',
     'about.facts.area.v': 'Cairo — Tagamoa, Maadi, 6th of October',
     'about.facts.lang': 'Languages',
@@ -255,7 +255,7 @@ window.I18N = {
     'pj.empty.title': 'This project is being added',
     'pj.empty.text': 'This slot is held for a new project. Fields and images are added from the data file without touching the layout.',
 
-    'ftr.role': 'Interior design and execution of finishing works — Cairo',
+    'ftr.role': 'Design · Finish · Excellence — Cairo',
     'ftr.rights': 'All rights reserved',
     'ftr.wa': 'WhatsApp'
   }

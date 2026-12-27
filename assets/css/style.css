@@ -231,6 +231,13 @@ html[lang="ar"] .btn { letter-spacing: 0; font-size: 14px; text-transform: none;
   gap: 20px;
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-logo {
+  display: block; height: 34px; width: auto;
+  max-width: 100%;
+}
+@media (max-width: 760px) { .brand-logo { height: 29px; } }
+.ftr-logo { display: block; height: 66px; width: auto; margin-block-end: 12px; }
+@media (max-width: 760px) { .ftr-logo { height: 56px; } }
 .brand-mark {
   width: 34px; height: 34px;
   border: 1px solid var(--gold-line);
