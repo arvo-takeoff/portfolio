@@ -50,7 +50,7 @@
     document.documentElement.style.overflow = '';
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.exec-more');
+    var b = e.target.closest && e.target.closest('.exec-more, .exec-play');
     if (b) { openFull(b.dataset.full, b.dataset.title); }
   });
   close.addEventListener('click', shut);

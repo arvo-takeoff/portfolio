@@ -148,3 +148,12 @@ window.BRAND = {
     'contact.profile.v': { ar: 'بروفايل الشركة (PDF)', en: 'Company profile (PDF)' },
   }
 };
+
+/* Floating WhatsApp steps aside while the hero scope strip is on screen. */
+(function () {
+  var f = document.querySelector('.wa-float'), s = document.querySelector('.scope');
+  if (!f || !s || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { f.classList.toggle('wa-away', e.isIntersecting); });
+  }, { threshold: 0.15 }).observe(s);
+})();
