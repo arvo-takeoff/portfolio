@@ -13,6 +13,9 @@
       entries.forEach(function (e) {
         var v = e.target;
         if (e.intersectionRatio > 0.35) {
+          /* the lead clip stays a still poster with our own play button:
+             no autoplay, no source fetch until the dialog opens */
+          if (v.closest('.exec-lead')) return;
           load(v);
           var pr = v.play();
           if (pr && pr.catch) pr.catch(function () {});
