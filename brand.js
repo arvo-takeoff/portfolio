@@ -79,7 +79,7 @@ window.BRAND = {
     },
     'form.title': { ar: 'طلب عرض سعر', en: 'Request a quote' },
 
-    'ftr.role': { ar: 'استوديو تصميم وتنفيذ — القاهرة', en: 'Design and build studio — Cairo' },
+    'ftr.studio': { ar: 'استوديو تصميم وتنفيذ — القاهرة', en: 'Design and build studio — Cairo' },
 
     /* ---- from ARVO company profile (verbatim, both languages) ---- */
     'svc.title': { ar: 'خدماتنا', en: 'Our services' },
