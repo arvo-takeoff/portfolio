@@ -285,6 +285,8 @@
     var wa = 'https://wa.me/' + (B.waNumber || '') + '?text=' + waText;
 
     document.title = p.title[lang] + ' — ' + (B.name ? B.name[lang] : '');
+    var mdesc = document.querySelector('meta[name="description"]');
+    if (mdesc) mdesc.setAttribute('content', p.title[lang] + ' — ' + p.subtitle[lang] + ' — ' + (B.name ? B.name[lang] : 'ARVO'));
 
     root.innerHTML =
       '<section class="pj-top shell">' +
