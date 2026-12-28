@@ -44,7 +44,7 @@
 }
 
 html[lang="ar"] {
-  --f-display: 'Amiri', 'Cormorant Garamond', serif;
+  --f-display: 'Noto Naskh Arabic', 'Amiri', 'Cormorant Garamond', serif;
   --f-sans: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
 }
 
@@ -1334,6 +1334,7 @@ html[lang="ar"] .exec-lead figcaption { direction: rtl; }
 .exec-lead figcaption em { font-size: 11.5px; letter-spacing: .14em; }
 .exec-lead .exec-more { margin-block-start: 6px; font-size: 13px; padding-block-end: 4px; }
 .exec-item figcaption span, .exec-lead figcaption span { font-size: 13.5px; color: var(--paper); }
+html[lang="en"] .exec-item figcaption em, html[lang="en"] .exec-lead figcaption em { display: none; }
 .exec-item figcaption em, .exec-lead figcaption em {
   font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2);
 }

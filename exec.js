@@ -54,7 +54,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.exec-more, .exec-play');
-    if (b) { openFull(b.dataset.full, b.dataset.title); }
+    if (b) { openFull(b.dataset.full, b.getAttribute('aria-label') || b.dataset.title); }
   });
   close.addEventListener('click', shut);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });

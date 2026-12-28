@@ -14,21 +14,21 @@
 <link rel="preload" href="assets/fonts/amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"ARVO","description":"Design - Finish - Excellence","url":"https://arvo-takeoff.github.io/portfolio/","logo":"https://arvo-takeoff.github.io/portfolio/assets/img/arvo-lockup-v2.png","telephone":"+201132284783","address":{"@type":"PostalAddress","streetAddress":"117, first floor, Value Mall, New Cairo","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["https://www.instagram.com/arvo.design.studio","https://www.facebook.com/ARVO.EGYPT/"]}
 </script>
 
 </head>
 <body>
-<a class="skip" href="#work">تخطَّ إلى المشاريع</a>
+<a class="skip" href="#work" data-i18n="ui.skip.work">تخطَّ إلى المشاريع</a>
 
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand" href="index.html" aria-label="ARVO">
       <img class="brand-logo" src="assets/img/arvo-lockup-v2.png" alt="ARVO — Design · Finish · Excellence" width="1285" height="389" fetchpriority="high">
     </a>
-    <nav class="nav" id="nav" aria-label="التنقل">
+    <nav class="nav" id="nav" aria-label="التنقل" data-i18n-aria="ui.nav">
       <a href="#services" data-i18n="nav.services">الخدمات</a>
       <a href="#work" data-i18n="nav.work">المشاريع</a>
       <a href="#about" data-i18n="nav.about">الاستوديو</a>
@@ -43,11 +43,11 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 8.5h2.2V5.6c-.4-.1-1.6-.2-3-.2-3 0-5 1.9-5 5.3v2.5H6v3.3h2.7V22h3.4v-5.5h2.7l.4-3.3h-3.1v-2.2c0-1.4.4-2.5 2.4-2.5z"/></svg>
         </a>
       </div>
-      <div class="lang" role="group" aria-label="اللغة" data-lang-toggle>
+      <div class="lang" role="group" aria-label="اللغة" data-i18n-aria="ui.lang" data-lang-toggle>
         <button type="button" data-lang-btn="ar" aria-pressed="true">ع</button>
         <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
       </div>
-      <button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" type="button" aria-label="القائمة" data-i18n-aria="ui.menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -57,7 +57,7 @@
   <section class="hero hero--studio">
     <div class="hero-band">
       <img src="assets/img/p01-2-1600.jpg" width="1600" height="1332"
-           alt="غرفة نوم رئيسية من تصميم ARVO — حائط سرير بشرائح بني وثريا نحاسية"
+           alt="غرفة نوم رئيسية من تصميم ARVO — حائط سرير بشرائح بني وثريا نحاسية" data-i18n-alt="img.hero"
            fetchpriority="high" decoding="async">
       <div class="shell hero-band-in">
         <p class="eyebrow rv" data-i18n="hero.loc">القاهرة · التجمع · المعادي · أكتوبر</p>
@@ -131,7 +131,7 @@
         </div>
         <p data-i18n="work.note">مشاريع تصميم داخلي وتنفيذ. الصور رندرات من التصميم، والحقول الفاضية بتتكمل مع كل مشروع.</p>
       </div>
-      <div class="filters" role="group" aria-label="تصفية الأعمال">
+      <div class="filters" role="group" aria-label="تصفية الأعمال" data-i18n-aria="ui.filters">
         <button type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">الكل</button>
         <button type="button" data-filter="residential" aria-pressed="false" data-i18n="filter.residential">سكني</button>
         <button type="button" data-filter="commercial" aria-pressed="false" data-i18n="filter.commercial">تجاري</button>
@@ -156,40 +156,40 @@
       <div class="exec-wrap">
         <figure class="exec-lead rv">
           <div class="exec-media">
-            <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-07-v2.jpg" data-src="assets/video/exec-07.mp4" aria-label="قبل وبعد — نفس الوحدة"></video>
-            <button class="exec-play" type="button" data-full="assets/video/exec-07-full.mp4" data-title="قبل وبعد — نفس الوحدة" aria-label="شوف الفيديو كامل — قبل وبعد، 1:25"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-07-v2.jpg" data-src="assets/video/exec-07.mp4" aria-label="قبل وبعد — نفس الوحدة" data-i18n-aria="ex.cap.lead"></video>
+            <button class="exec-play" type="button" data-full="assets/video/exec-07-full.mp4" aria-label="شوف الفيديو كامل — قبل وبعد، 1:25" data-i18n-aria="ex.play.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
           </div>
           <figcaption>
-            <span>قبل وبعد — نفس الوحدة</span>
+            <span data-i18n="ex.cap.lead">قبل وبعد — نفس الوحدة</span>
             <em>Before &amp; after — the same unit</em>
-            <button class="exec-more" type="button" data-full="assets/video/exec-07-full.mp4" data-title="قبل وبعد — نفس الوحدة">شوف الفيديو كامل · 1:25</button>
+            <button class="exec-more" type="button" data-full="assets/video/exec-07-full.mp4" data-i18n="ex.more.lead">شوف الفيديو كامل · 1:25</button>
           </figcaption>
         </figure>
         <div class="exec-grid">
         <figure class="exec-item rv" data-d="1">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-01.jpg" data-src="assets/video/exec-01.mp4" aria-label="صالة معيشة — تنفيذ"></video>
-          <figcaption><span>صالة معيشة — تنفيذ</span><em>Living room — executed</em></figcaption>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-01.jpg" data-src="assets/video/exec-01.mp4" aria-label="صالة معيشة — تنفيذ" data-i18n-aria="ex.cap.1"></video>
+          <figcaption><span data-i18n="ex.cap.1">صالة معيشة — تنفيذ</span><em>Living room — executed</em></figcaption>
         </figure>
         <figure class="exec-item rv" data-d="2">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-02.jpg" data-src="assets/video/exec-02.mp4" aria-label="حائط التلفزيون والنجارة"></video>
-          <figcaption><span>حائط التلفزيون والنجارة</span><em>TV wall and joinery</em></figcaption>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-02.jpg" data-src="assets/video/exec-02.mp4" aria-label="حائط التلفزيون والنجارة" data-i18n-aria="ex.cap.2"></video>
+          <figcaption><span data-i18n="ex.cap.2">حائط التلفزيون والنجارة</span><em>TV wall and joinery</em></figcaption>
         </figure>
         <figure class="exec-item rv" data-d="3">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-03.jpg" data-src="assets/video/exec-03.mp4" aria-label="منطقة السفرة"></video>
-          <figcaption><span>منطقة السفرة</span><em>Dining area</em></figcaption>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-03.jpg" data-src="assets/video/exec-03.mp4" aria-label="منطقة السفرة" data-i18n-aria="ex.cap.3"></video>
+          <figcaption><span data-i18n="ex.cap.3">منطقة السفرة</span><em>Dining area</em></figcaption>
         </figure>
         <figure class="exec-item rv" data-d="3">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-04.jpg" data-src="assets/video/exec-04.mp4" aria-label="السفرة — ريل التصميم"></video>
-          <figcaption><span>السفرة — ريل التصميم</span><em>Dining — design reel</em></figcaption>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-04.jpg" data-src="assets/video/exec-04.mp4" aria-label="السفرة — ريل التصميم" data-i18n-aria="ex.cap.4"></video>
+          <figcaption><span data-i18n="ex.cap.4">السفرة — ريل التصميم</span><em>Dining — design reel</em></figcaption>
         </figure>
         <figure class="exec-item rv" data-d="3">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-05.jpg" data-src="assets/video/exec-05.mp4" aria-label="المطبخ"></video>
-          <figcaption><span>المطبخ</span><em>Kitchen</em></figcaption>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-05.jpg" data-src="assets/video/exec-05.mp4" aria-label="المطبخ" data-i18n-aria="ex.cap.5"></video>
+          <figcaption><span data-i18n="ex.cap.5">المطبخ</span><em>Kitchen</em></figcaption>
         </figure>
         <figure class="exec-item rv" data-d="3">
-          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-06.jpg" data-src="assets/video/exec-06.mp4" aria-label="من الاسكتش للرندر"></video>
-          <figcaption><span>من الاسكتش للرندر</span><em>From sketch to render</em></figcaption>
-          <button class="exec-more" type="button" data-full="assets/video/exec-06-full.mp4" data-title="من الاسكتش للرندر">الفيديو كامل · 1:24</button>
+          <video class="exec-v" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload nopictureinpicture noremoteplayback" poster="assets/video/exec-06.jpg" data-src="assets/video/exec-06.mp4" aria-label="من الاسكتش للرندر" data-i18n-aria="ex.cap.6"></video>
+          <figcaption><span data-i18n="ex.cap.6">من الاسكتش للرندر</span><em>From sketch to render</em></figcaption>
+          <button class="exec-more" type="button" data-full="assets/video/exec-06-full.mp4" data-i18n="ex.more.6">الفيديو كامل · 1:24</button>
         </figure>
         </div>
       </div>
@@ -388,7 +388,7 @@
       <span class="s" data-i18n="ftr.studio">استوديو تصميم وتنفيذ — القاهرة</span>
       <span class="s ftr-me" data-i18n="ftr.role">مدير مشروعات — ARVO · القاهرة</span>
     </div>
-    <nav class="ftr-nav" aria-label="روابط">
+    <nav class="ftr-nav" aria-label="روابط" data-i18n-aria="ui.links">
       <a href="#services" data-i18n="nav.services">الخدمات</a>
       <a href="#work" data-i18n="nav.work">المشاريع</a>
       <a href="#about" data-i18n="nav.about">الاستوديو</a>
@@ -414,13 +414,13 @@
   <span data-i18n="contact.whatsapp">واتساب</span>
 </a>
 
-<div class="vd" role="dialog" aria-modal="true" aria-label="فيديو التنفيذ" hidden>
-  <button class="vd-close" type="button" aria-label="إغلاق">×</button>
+<div class="vd" role="dialog" aria-modal="true" aria-label="فيديو التنفيذ" data-i18n-aria="ui.video" hidden>
+  <button class="vd-close" type="button" aria-label="إغلاق" data-i18n-aria="ui.close">×</button>
   <video controls playsinline preload="none"></video>
 </div>
 
-<div class="lb" role="dialog" aria-modal="true" aria-label="صورة المشروع">
-  <button class="lb-close" type="button" aria-label="إغلاق">×</button>
+<div class="lb" role="dialog" aria-modal="true" aria-label="صورة المشروع" data-i18n-aria="ui.image">
+  <button class="lb-close" type="button" aria-label="إغلاق" data-i18n-aria="ui.close">×</button>
   <img alt="">
 </div>
 

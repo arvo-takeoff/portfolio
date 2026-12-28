@@ -64,7 +64,7 @@ window.BRAND = {
       en: 'Clips from units we handed over — before and after, site detail, and a look at the design stage.'
     },
     'bio.kicker': { ar: 'مين أنا', en: 'Who I am' },
-    'bio.role': { ar: 'مدير مشروعات · Project Manager', en: 'Project Manager · مدير مشروعات' },
+    'bio.role': { ar: 'مدير مشروعات · Project Manager', en: 'Project Manager' },
     'bio.p1': { ar: 'أنا مهندس معماري، وشغلي في التصميم الداخلي وتنفيذ التشطيبات.', en: "I'm an architect working in interior design and finishing execution." },
     'bio.p2': { ar: 'في ARVO بمسك المشروع من أول رفع المقاسات وفهم احتياجات العميل وذوقه، لحد التصميم ثلاثي الأبعاد والمقايسة، وبعدها التنفيذ والتسليم.', en: 'At ARVO I take a project from measuring the space and understanding what the client actually needs, through 3D design and the estimate, to execution and handover.' },
     'bio.p3': { ar: 'اللي بيفرق عندي إن الشغل مش بيخلص برسم حلو. المشروع بيتقفل لما الوحدة تتسلم على المفتاح، وكل بند يكون مستلم على أرض الواقع بمعايير مكتوبة مش بالعين.', en: "A project doesn't end with a good render. It ends when the unit is handed over on the key, and every item has been received on site against written criteria, not by eye." },
@@ -146,6 +146,35 @@ window.BRAND = {
     'contact.addr.v': { ar: '١١٧ الدور الأول مول فاليو القاهرة الجديدة', en: '117, first floor, Value Mall, New Cairo' },
     'contact.profile': { ar: 'البروفايل', en: 'Profile' },
     'contact.profile.v': { ar: 'بروفايل الشركة (PDF)', en: 'Company profile (PDF)' },
+
+    /* ---- interface strings that used to be Arabic-only in the English build ---- */
+    'ui.skip.work': { ar: 'تخطَّ إلى المشاريع', en: 'Skip to the projects' },
+    'ui.skip.project': { ar: 'تخطَّ إلى المشروع', en: 'Skip to the project' },
+    'ui.nav': { ar: 'التنقل', en: 'Navigation' },
+    'ui.lang': { ar: 'اللغة', en: 'Language' },
+    'ui.menu': { ar: 'القائمة', en: 'Menu' },
+    'ui.filters': { ar: 'تصفية الأعمال', en: 'Filter work' },
+    'ui.links': { ar: 'روابط', en: 'Links' },
+    'ui.video': { ar: 'فيديو التنفيذ', en: 'Execution clip' },
+    'ui.image': { ar: 'صورة المشروع', en: 'Project image' },
+    'ui.close': { ar: 'إغلاق', en: 'Close' },
+    'img.hero': {
+      ar: 'غرفة نوم رئيسية من تصميم ARVO — حائط سرير بشرائح بني وثريا نحاسية',
+      en: 'Master bedroom by ARVO — brown slat headboard wall and a brass chandelier'
+    },
+    'ex.cap.lead': { ar: 'قبل وبعد — نفس الوحدة', en: 'Before & after — the same unit' },
+    'ex.cap.1': { ar: 'صالة معيشة — تنفيذ', en: 'Living room — executed' },
+    'ex.cap.2': { ar: 'حائط التلفزيون والنجارة', en: 'TV wall and joinery' },
+    'ex.cap.3': { ar: 'منطقة السفرة', en: 'Dining area' },
+    'ex.cap.4': { ar: 'السفرة — ريل التصميم', en: 'Dining — design reel' },
+    'ex.cap.5': { ar: 'المطبخ', en: 'Kitchen' },
+    'ex.cap.6': { ar: 'من الاسكتش للرندر', en: 'From sketch to render' },
+    'ex.more.lead': { ar: 'شوف الفيديو كامل · 1:25', en: 'Watch the full clip · 1:25' },
+    'ex.more.6': { ar: 'الفيديو كامل · 1:24', en: 'Full clip · 1:24' },
+    'ex.play.aria': {
+      ar: 'شوف الفيديو كامل — قبل وبعد، 1:25',
+      en: 'Watch the full clip — before & after, 1:25'
+    },
   }
 };
 

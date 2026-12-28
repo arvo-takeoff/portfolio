@@ -59,11 +59,14 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (n) {
       n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria')));
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (n) {
+      n.setAttribute('alt', t(n.getAttribute('data-i18n-alt')));
+    });
     document.querySelectorAll('[data-lang-btn]').forEach(function (n) {
       n.setAttribute('aria-pressed', String(n.getAttribute('data-lang-btn') === lang));
     });
     var alt = document.querySelector('[data-lang-toggle]');
-    if (alt) alt.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    if (alt) alt.setAttribute('aria-label', lang === 'ar' ? 'التبديل للإنجليزية' : 'Switch to Arabic');
   }
 
   /* ---------- work grid ---------- */
