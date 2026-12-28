@@ -50,6 +50,9 @@
   }
 
   vids.forEach(function (v) {
+    /* the lead clip is deliberately left alone: still poster, its own
+       button, full clip in the dialog */
+    if (v.closest('.exec-media')) return;
     glyphFor(v);
     paint(v);
     v.addEventListener('play', function () { paint(v); });
