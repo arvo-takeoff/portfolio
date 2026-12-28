@@ -769,8 +769,17 @@ html[lang="ar"] .adm-sect { letter-spacing: .02em; text-transform: none; font-si
   /* ---------- add project ---------- */
   var draft = { cover: null, gallery: [] };
 
+  function renderAddPreview() {
+    var html = '';
+    if (draft.cover) html += '<div class="g is-new"><img src="' + draft.coverThumb + '" alt=""></div>';
+    html += draft.gallery.map(function (g) {
+      return '<div class="g is-new"><img src="' + (S.thumbs[g.src] || g.src) + '" alt=""></div>';
+    }).join('');
+    $('n-preview').innerHTML = html;
+  }
+
   function openAdd() {
-    draft = { cover: null, gallery: [] };
+    draft = { cover: null, coverThumb: '', gallery: [] };
     var maxNo = 0;
     S.order.forEach(function (id) { var n = parseInt(S.model[id].no, 10); if (n > maxNo) maxNo = n; });
     $('n-no').value = String(maxNo + 1).padStart(2, '0');
@@ -796,8 +805,9 @@ html[lang="ar"] .adm-sect { letter-spacing: .02em; text-transform: none; font-si
     $('add-err').textContent = 'بنجهّز الصورة…';
     makeCover(f, $('n-no').value || 'x').then(function (res) {
       draft.cover = res.cover;
+      draft.coverThumb = res.thumb;
       $('add-err').textContent = '';
-      $('n-preview').innerHTML = '<div class="g is-new"><img src="' + res.thumb + '" alt=""></div>';
+      renderAddPreview();
     }).catch(function (err) {
       draft.cover = null;
       $('add-err').textContent = err.message === 'big' ? 'الصورة كبيرة أوي.' : friendlyImageError(err, f);
@@ -811,9 +821,7 @@ html[lang="ar"] .adm-sect { letter-spacing: .02em; text-transform: none; font-si
     makeGallery(files, $('n-no').value || 'x', draft.gallery.length + 1).then(function (items) {
       draft.gallery = draft.gallery.concat(items);
       $('add-err').textContent = '';
-      $('n-preview').innerHTML = draft.gallery.map(function (g) {
-        return '<div class="g is-new"><img src="' + (S.thumbs[g.src] || g.src) + '" alt=""></div>';
-      }).join('');
+      renderAddPreview();
     }).catch(function (err) {
       $('add-err').textContent = friendlyImageError(err, files[0]);
     });
