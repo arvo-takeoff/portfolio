@@ -38,7 +38,7 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
 .adm-main {
   position: relative; z-index: 2;
   max-width: 1180px; margin-inline: auto;
-  padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 140px;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 150px;
 }
 .adm-h1 { font-family: var(--f-display); font-weight: 300; font-size: clamp(26px, 4vw, 40px); line-height: 1.2; }
 .adm-lede { color: var(--muted); font-size: 14px; margin-block-start: 10px; max-width: 62ch; }
@@ -54,40 +54,69 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
 .adm-err { color: #d98b6a; font-size: 12.5px; margin-block-start: 14px; min-height: 18px; }
 .adm-hint { color: var(--muted-2); font-size: 11.5px; line-height: 1.6; }
 
-/* top block */
 .adm-top { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; justify-content: space-between; }
 .adm-top .adm-lede { margin: 0; }
+.adm-top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .adm-count {
   font-size: 12px; color: var(--gold); border: 1px solid var(--gold-line);
   padding: 6px 12px; white-space: nowrap;
 }
+.adm-add { --bh: 44px; min-height: 44px; font-size: 13px; }
 
-/* project cards */
 .adm-list { margin-block-start: 26px; display: grid; gap: 18px; }
 .adm-card {
   border: 1px solid var(--line); background: var(--ink-2);
   padding: clamp(14px, 3vw, 22px);
-  transition: border-color .4s var(--ease);
+  transition: border-color .4s var(--ease), opacity .3s;
 }
 .adm-card.is-dirty { border-color: var(--gold-line); box-shadow: 0 0 0 1px var(--gold-glow) inset; }
+.adm-card.is-gone { opacity: .5; }
+.adm-card.is-gone .adm-card-t { text-decoration: line-through; text-decoration-color: rgba(217,139,106,.7); }
 .adm-card-h { display: flex; align-items: center; gap: 14px; }
-.adm-card-h img {
-  width: 74px; height: 56px; object-fit: cover; flex: none;
-  border: 1px solid var(--line-soft);
+.adm-thumb { position: relative; flex: none; width: 92px; height: 68px; border: 1px solid var(--line-soft); overflow: hidden; }
+.adm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.adm-thumb .chg {
+  position: absolute; inset-block-end: 0; inset-inline: 0;
+  background: rgba(10,9,8,.82); color: var(--gold); font-size: 10.5px;
+  padding: 3px 0; text-align: center; border: 0; cursor: pointer;
 }
-.adm-card-h .t { min-width: 0; }
+.adm-thumb .chg:hover { background: var(--gold); color: #140e0a; }
+.adm-card-h .t { min-width: 0; flex: 1; }
 .adm-no {
   display: inline-block; font-size: 11px; letter-spacing: .12em; color: var(--gold);
   border: 1px solid var(--gold-line); padding: 1px 7px; margin-inline-end: 8px;
 }
-.adm-card-t {
-  font-family: var(--f-display); font-weight: 300; font-size: 19px; line-height: 1.3;
-  display: inline;
-}
+.adm-card-t { font-family: var(--f-display); font-weight: 300; font-size: 19px; line-height: 1.3; display: inline; }
 .adm-card-s { display: block; color: var(--muted); font-size: 12px; margin-block-start: 2px; }
+.adm-del {
+  font-size: 11.5px; color: var(--muted-2); border-block-end: 1px solid var(--line);
+  align-self: flex-start; white-space: nowrap;
+}
+.adm-del:hover { color: #d98b6a; border-color: rgba(217,139,106,.5); }
+.adm-badge-new {
+  font-size: 10px; color: #140e0a; background: var(--gold); padding: 1px 7px; margin-inline-start: 8px;
+}
 .adm-card .fields { margin-block-start: 16px; gap: 12px 16px; }
 .adm-card .field input, .adm-card .field select { min-height: 42px; font-size: 13.5px; }
 .adm-card .field label { font-size: 11px; }
+
+.adm-gal { margin-block-start: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.adm-gal .g { position: relative; width: 76px; height: 56px; border: 1px solid var(--line-soft); overflow: hidden; }
+.adm-gal .g img { width: 100%; height: 100%; object-fit: cover; }
+.adm-gal .g .x {
+  position: absolute; inset-block-start: 0; inset-inline-end: 0;
+  width: 18px; height: 18px; line-height: 16px; text-align: center;
+  background: rgba(10,9,8,.85); color: var(--paper); font-size: 12px; border: 0; cursor: pointer;
+}
+.adm-gal .g .x:hover { background: #d98b6a; color: #140e0a; }
+.adm-gal .g.is-new { outline: 1px solid var(--gold); }
+.adm-gal .addg {
+  width: 76px; height: 56px; border: 1px dashed var(--gold-line); color: var(--gold);
+  font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center;
+  cursor: pointer; background: none;
+}
+.adm-gal .addg:hover { background: var(--gold-glow); }
+.adm-gal-label { font-size: 11px; color: var(--muted-2); width: 100%; }
 
 .adm-prev { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 16px; }
 .prev-box {
@@ -95,25 +124,13 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
   display: grid; gap: 2px; background: rgba(241,235,226,.015);
 }
 .prev-box .lab { font-size: 9.5px; letter-spacing: .18em; color: var(--muted-2); text-transform: uppercase; }
-.prev-box b {
-  font-family: var(--f-display); font-weight: 300; font-size: 16px; color: var(--paper);
-  line-height: 1.35; word-break: break-word;
-}
+.prev-box b { font-family: var(--f-display); font-weight: 300; font-size: 16px; color: var(--paper); line-height: 1.35; word-break: break-word; }
 .prev-box i { font-style: normal; font-size: 11.5px; color: var(--muted); }
 .prev-box.en { text-align: left; }
 .prev-box.en b { font-family: 'Cormorant Garamond', serif; }
 
-/* bottom bar */
-.adm-bar {
-  position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20;
-  background: rgba(15,12,10,.97); backdrop-filter: blur(10px);
-  border-block-start: 1px solid var(--gold-line);
-}
-.adm-bar-in {
-  max-width: 1180px; margin-inline: auto;
-  padding: 12px clamp(16px, 4vw, 32px);
-  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-}
+.adm-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; background: rgba(15,12,10,.97); backdrop-filter: blur(10px); border-block-start: 1px solid var(--gold-line); }
+.adm-bar-in { max-width: 1180px; margin-inline: auto; padding: 12px clamp(16px, 4vw, 32px); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .adm-bar .n { font-size: 13px; color: var(--paper-2); }
 .adm-bar .n b { color: var(--gold); font-weight: 500; }
 .adm-bar .grow { flex: 1; }
@@ -121,45 +138,39 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
 .adm-bar .undo { font-size: 12.5px; color: var(--muted); border-block-end: 1px solid var(--line); }
 .adm-bar .undo:hover { color: var(--paper); }
 
-/* modal */
-.adm-modal {
-  position: fixed; inset: 0; z-index: 40;
-  background: rgba(5,4,3,.78); backdrop-filter: blur(4px);
-  display: flex; align-items: center; justify-content: center; padding: 20px;
-}
+.adm-modal { position: fixed; inset: 0; z-index: 40; background: rgba(5,4,3,.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .adm-modal[hidden] { display: none; }
-.adm-modal-in {
-  width: 100%; max-width: 620px; max-height: 84vh; overflow: auto;
-  background: var(--ink-2); border: 1px solid var(--gold-line);
-  padding: clamp(20px, 4vw, 30px);
-}
+.adm-modal-in { width: 100%; max-width: 640px; max-height: 86vh; overflow: auto; background: var(--ink-2); border: 1px solid var(--gold-line); padding: clamp(20px, 4vw, 30px); }
 .adm-modal h2 { font-family: var(--f-display); font-weight: 300; font-size: 24px; }
 .adm-modal .sub { color: var(--muted); font-size: 12.5px; margin-block-start: 6px; }
 .adm-diff { margin-block-start: 18px; display: grid; gap: 12px; }
-.diff-item { border-block-start: 1px solid var(--line-soft); padding-block-start: 10px; }
+.diff-item { border-block-start: 1px solid var(--line-soft); padding-block-start: 10px; display: flex; gap: 12px; align-items: flex-start; }
+.diff-item .body { flex: 1; min-width: 0; }
 .diff-item .who { font-size: 11.5px; color: var(--gold); }
 .diff-item .what { font-size: 11px; color: var(--muted-2); margin-inline-start: 8px; }
 .diff-item .pair { display: grid; gap: 3px; margin-block-start: 5px; font-size: 13px; }
 .diff-item .from { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(217,139,106,.5); }
 .diff-item .to { color: var(--paper); }
+.diff-item img { width: 72px; height: 54px; object-fit: cover; border: 1px solid var(--line-soft); flex: none; }
 .adm-modal .acts { display: flex; gap: 12px; margin-block-start: 24px; flex-wrap: wrap; }
 .adm-modal .acts .btn { --bh: 46px; }
+.adm-form .fields { margin-block-start: 18px; }
+.adm-form textarea { min-height: 84px; }
+.adm-sect { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-block-start: 22px; padding-block-end: 6px; border-block-end: 1px solid var(--gold-line); }
+html[lang="ar"] .adm-sect { letter-spacing: .02em; text-transform: none; font-size: 12.5px; }
 
-/* result */
 .adm-result { max-width: 620px; margin-block-start: 10px; }
 .adm-result .st { display: flex; align-items: center; gap: 12px; font-size: 15px; }
-.adm-result .dot {
-  width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
-  box-shadow: 0 0 0 4px var(--gold-glow); flex: none;
-}
+.adm-result .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--gold-glow); flex: none; }
 .adm-result .dot.wait { animation: pulse 1.4s infinite ease-in-out; }
 @keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
 .adm-result .meta { color: var(--muted); font-size: 12.5px; margin-block-start: 10px; }
 .adm-result a.link-u { margin-block-start: 14px; }
+.adm-result .btn { margin-block-start: 18px; }
 
 @media (max-width: 720px) {
   .adm-prev { grid-template-columns: 1fr; }
-  .adm-card-h img { width: 56px; height: 44px; }
+  .adm-thumb { width: 68px; height: 52px; }
   .adm-bar .btn { flex: 1; }
 }
 </style>
@@ -177,7 +188,6 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
 <main class="adm-main">
   <div id="boot" class="adm-note">بنجهّز الصفحة…</div>
 
-  <!-- أول مرة: تحديد كود الدخول -->
   <section id="setup" class="adm-panel" hidden>
     <h1 class="adm-h1">أول مرة: اختار كود الدخول</h1>
     <p class="adm-lede">الكود ده هو اللي هيحمي الصفحة، ومحدش يعرفه غيرك. بنحفظ نسخة مشفّرة منه بس، مش الكود نفسه.</p>
@@ -201,7 +211,6 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
     <button class="btn btn--solid" id="sp-go" type="button">تم</button>
   </section>
 
-  <!-- الدخول -->
   <section id="gate" class="adm-panel" hidden>
     <h1 class="adm-h1">ادخل كود الدخول</h1>
     <p class="adm-lede">الصفحة دي لصاحب الموقع بس.</p>
@@ -215,19 +224,20 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
     <button class="btn btn--solid" id="gt-go" type="button">دخول</button>
   </section>
 
-  <!-- المحرر -->
   <section id="app" hidden>
     <div class="adm-top">
       <div>
         <h1 class="adm-h1">المشاريع</h1>
-        <p class="adm-lede">عدّل الاسم أو الوصف أو الفئة، وشوف الكارت بيتغيّر وهو مكتوب. لما تخلص اضغط «مراجعة ونشر».</p>
+        <p class="adm-lede">عدّل الأسماء والصور، ضيف مشروع أو احذف واحد. لما تخلص اضغط «مراجعة ونشر».</p>
       </div>
-      <span class="adm-count" id="count">مفيش تغييرات</span>
+      <div class="adm-top-actions">
+        <span class="adm-count" id="count">مفيش تغييرات</span>
+        <button class="btn adm-add" id="add-project" type="button">+ ضيف مشروع</button>
+      </div>
     </div>
     <div class="adm-list" id="list"></div>
   </section>
 
-  <!-- نتيجة النشر -->
   <section id="result" class="adm-result" hidden>
     <div class="st"><span class="dot" id="res-dot"></span><span id="res-txt"></span></div>
     <p class="meta" id="res-meta"></p>
@@ -245,15 +255,82 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
   </div>
 </div>
 
+<!-- review -->
 <div class="adm-modal" id="modal" hidden>
   <div class="adm-modal-in" role="dialog" aria-modal="true" aria-labelledby="md-title">
     <h2 id="md-title">هيتغيّر الآتي</h2>
-    <p class="sub">الموقع هيتحدّث أوتوماتيك بعد النشر، في حدود دقيقة.</p>
+    <p class="sub">الموقع هيتحدّث أوتوماتيك بعد النشر، في حدود دقيقة. الصور الجديدة بتترفع مع النشر.</p>
     <div class="adm-diff" id="diff"></div>
     <p class="adm-err" id="md-err"></p>
     <div class="acts">
       <button class="btn btn--solid" id="publish" type="button">انشر دلوقتي</button>
       <button class="btn" id="cancel" type="button">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- delete confirm -->
+<div class="adm-modal" id="delmodal" hidden>
+  <div class="adm-modal-in" role="dialog" aria-modal="true" aria-labelledby="del-title">
+    <h2 id="del-title">تحذف المشروع؟</h2>
+    <p class="sub" id="del-text"></p>
+    <div class="acts">
+      <button class="btn btn--solid" id="del-yes" type="button">احذفه</button>
+      <button class="btn" id="del-no" type="button">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- add project -->
+<div class="adm-modal" id="addmodal" hidden>
+  <div class="adm-modal-in adm-form" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <h2 id="add-title">مشروع جديد</h2>
+    <p class="sub">الحاجات اللي عليها * مطلوبة. الصور بتتصغّر هنا قبل الرفع.</p>
+
+    <div class="adm-sect">البيانات</div>
+    <div class="fields">
+      <div class="field"><label for="n-titleAr">العنوان — عربي *</label><input id="n-titleAr" type="text" maxlength="160"></div>
+      <div class="field"><label for="n-titleEn">العنوان — English *</label><input id="n-titleEn" type="text" maxlength="160" dir="ltr"></div>
+      <div class="field"><label for="n-subAr">السطر التحتي — عربي *</label><input id="n-subAr" type="text" maxlength="160"></div>
+      <div class="field"><label for="n-subEn">السطر التحتي — English *</label><input id="n-subEn" type="text" maxlength="160" dir="ltr"></div>
+      <div class="field"><label for="n-no">الرقم</label><input id="n-no" type="text" inputmode="numeric" maxlength="2"></div>
+      <div class="field"><label for="n-cat">الفئة</label><select id="n-cat"></select></div>
+      <div class="field field--full"><label for="n-id">الرابط (id)</label><input id="n-id" type="text" dir="ltr" maxlength="48"><span class="adm-hint">بيتكوّن من العنوان الإنجليزي، وتقدر تغيّره. حروف إنجليزي وأرقام وشرطات.</span></div>
+    </div>
+
+    <div class="adm-sect">نبذة عن المشروع</div>
+    <div class="fields">
+      <div class="field"><label for="n-ovAr">النبذة — عربي *</label><textarea id="n-ovAr" rows="4"></textarea><span class="adm-hint">سيب سطر فاضي بين كل فقرة.</span></div>
+      <div class="field"><label for="n-ovEn">النبذة — English *</label><textarea id="n-ovEn" rows="4" dir="ltr"></textarea></div>
+    </div>
+
+    <div class="adm-sect">التفاصيل</div>
+    <div class="fields">
+      <div class="field"><label for="n-year">السنة</label><input id="n-year" type="text" maxlength="12" dir="ltr"></div>
+      <div class="field"><label for="n-areaAr">المساحة — عربي</label><input id="n-areaAr" type="text" maxlength="40"></div>
+      <div class="field"><label for="n-areaEn">Area — English</label><input id="n-areaEn" type="text" maxlength="40" dir="ltr"></div>
+      <div class="field"><label for="n-locAr">المكان — عربي</label><input id="n-locAr" type="text" maxlength="80"></div>
+      <div class="field"><label for="n-locEn">Location — English</label><input id="n-locEn" type="text" maxlength="80" dir="ltr"></div>
+    </div>
+
+    <div class="adm-sect">الصور</div>
+    <div class="fields">
+      <div class="field field--full">
+        <label for="n-cover">صورة الغلاف *</label>
+        <input id="n-cover" type="file" accept="image/*">
+        <span class="adm-hint" id="n-cover-hint">JPG أو PNG (أو صورة من الآيفون). بتتصغّر لـ1600px.</span>
+      </div>
+      <div class="field field--full">
+        <label for="n-gallery">صور المعرض</label>
+        <input id="n-gallery" type="file" accept="image/*" multiple>
+      </div>
+    </div>
+    <div class="adm-gal" id="n-preview"></div>
+
+    <p class="adm-err" id="add-err"></p>
+    <div class="acts">
+      <button class="btn btn--solid" id="add-save" type="button">ضيفه</button>
+      <button class="btn" id="add-cancel" type="button">رجوع</button>
     </div>
   </div>
 </div>
@@ -264,12 +341,7 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
 
   var API = 'api/projects';
   var STORE = 'arvo-adm-key';
-  var CATS = [
-    ['residential', 'سكني'],
-    ['commercial', 'تجاري'],
-    ['execution', 'تنفيذ'],
-    ['exterior', 'خارجي']
-  ];
+  var CATS = [['residential', 'سكني'], ['commercial', 'تجاري'], ['execution', 'تنفيذ'], ['exterior', 'خارجي']];
   var FIELDS = [
     ['titleAr', 'العنوان (عربي)'],
     ['titleEn', 'العنوان (English)'],
@@ -278,39 +350,70 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
     ['no', 'الرقم'],
     ['cat', 'الفئة']
   ];
+  var MAX_SIDE = 2400;
 
   var S = {
     text: '',
-    base: [],
-    draft: {},
+    order: [],
+    base: {},
+    model: {},
+    newIds: [],
+    newMeta: {},
+    gone: {},
+    files: [],
+    thumbs: {},
     key: '',
     busy: false
   };
 
-  var $ = function (id) { return document.getElementById(id); };
+  function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function catLabel(v) {
+    var hit = CATS.filter(function (c) { return c[0] === v; })[0];
+    return hit ? hit[1] : v;
+  }
+  function slug(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+  }
 
-  /* ---------- parse projects.js ---------- */
+  /* ---------- read projects.js ---------- */
   function parseProjects(text) {
-    var fn = new Function('window', text + '\n;return window.PROJECTS;');
-    var list = fn({});
+    var list = new Function('window', text + '\n;return window.PROJECTS;')({});
     return list.map(function (p) {
       return {
         id: p.id,
-        cover: p.cover && p.cover.src ? p.cover.src : '',
-        titleAr: p.title && p.title.ar || '',
-        titleEn: p.title && p.title.en || '',
-        subtitleAr: p.subtitle && p.subtitle.ar || '',
-        subtitleEn: p.subtitle && p.subtitle.en || '',
         no: p.no || '',
-        cat: p.cat || ''
+        cat: p.cat || '',
+        titleAr: (p.title && p.title.ar) || '',
+        titleEn: (p.title && p.title.en) || '',
+        subtitleAr: (p.subtitle && p.subtitle.ar) || '',
+        subtitleEn: (p.subtitle && p.subtitle.en) || '',
+        cover: p.cover ? { src: p.cover.src, srcset: p.cover.srcset || '', width: p.cover.width, height: p.cover.height } : { src: '', srcset: '', width: 0, height: 0 },
+        gallery: (p.gallery || []).map(function (g) { return { src: g.src, width: g.width, height: g.height }; })
       };
     });
+  }
+
+  function hydrate(text) {
+    S.text = text;
+    var list = parseProjects(text);
+    S.order = list.map(function (p) { return p.id; });
+    S.base = {};
+    S.model = {};
+    list.forEach(function (p) {
+      S.base[p.id] = p;
+      S.model[p.id] = JSON.parse(JSON.stringify(p));
+    });
+    S.newIds = [];
+    S.newMeta = {};
+    S.gone = {};
+    S.files = [];
+    S.thumbs = {};
   }
 
   /* ---------- views ---------- */
@@ -321,69 +424,217 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
     $('bar').hidden = (which !== 'app');
   }
 
-  function render() {
-    var html = S.base.map(function (p) {
-      var d = S.draft[p.id];
-      var opts = CATS.map(function (c) {
-        return '<option value="' + c[0] + '"' + (d.cat === c[0] ? ' selected' : '') + '>' + c[1] + '</option>';
-      }).join('');
-      return '' +
-        '<article class="adm-card" data-id="' + esc(p.id) + '">' +
-          '<div class="adm-card-h">' +
-            (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '') +
-            '<div class="t">' +
-              '<span class="adm-no" data-bind="no">' + esc(d.no) + '</span>' +
-              '<h2 class="adm-card-t" data-bind="titleAr">' + esc(d.titleAr) + '</h2>' +
-              '<span class="adm-card-s" data-bind="subtitleAr">' + esc(d.subtitleAr) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="fields">' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-titleAr">العنوان — عربي</label>' +
-              '<input id="f-' + esc(p.id) + '-titleAr" data-f="titleAr" type="text" maxlength="160" value="' + esc(d.titleAr) + '">' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-titleEn">العنوان — English</label>' +
-              '<input id="f-' + esc(p.id) + '-titleEn" data-f="titleEn" type="text" maxlength="160" dir="ltr" value="' + esc(d.titleEn) + '">' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-subtitleAr">السطر التحتي — عربي</label>' +
-              '<input id="f-' + esc(p.id) + '-subtitleAr" data-f="subtitleAr" type="text" maxlength="160" value="' + esc(d.subtitleAr) + '">' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-subtitleEn">السطر التحتي — English</label>' +
-              '<input id="f-' + esc(p.id) + '-subtitleEn" data-f="subtitleEn" type="text" maxlength="160" dir="ltr" value="' + esc(d.subtitleEn) + '">' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-no">الرقم</label>' +
-              '<input id="f-' + esc(p.id) + '-no" data-f="no" type="text" inputmode="numeric" maxlength="2" value="' + esc(d.no) + '">' +
-              '<span class="adm-hint">الرقم اللي بيظهر على الكارت وفي صفحة المشروع.</span>' +
-            '</div>' +
-            '<div class="field">' +
-              '<label for="f-' + esc(p.id) + '-cat">الفئة</label>' +
-              '<select id="f-' + esc(p.id) + '-cat" data-f="cat">' + opts + '</select>' +
-              '<span class="adm-hint">دي اللي بتتحكم في فلتر المشاريع في الصفحة الرئيسية.</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="adm-prev">' +
-            '<div class="prev-box">' +
-              '<span class="lab">الكارت — عربي</span>' +
-              '<b data-prev="titleAr">' + esc(d.titleAr) + '</b>' +
-              '<i data-prev="subtitleAr">' + esc(d.subtitleAr) + '</i>' +
-            '</div>' +
-            '<div class="prev-box en" dir="ltr">' +
-              '<span class="lab">CARD — EN</span>' +
-              '<b data-prev="titleEn">' + esc(d.titleEn) + '</b>' +
-              '<i data-prev="subtitleEn">' + esc(d.subtitleEn) + '</i>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
+  function cardHtml(id) {
+    var m = S.model[id];
+    var b = S.base[id];
+    var isNew = !!b.isNew;
+    var gone = !!S.gone[id];
+    var opts = CATS.map(function (c) {
+      return '<option value="' + c[0] + '"' + (m.cat === c[0] ? ' selected' : '') + '>' + c[1] + '</option>';
     }).join('');
-    $('list').innerHTML = html;
+    var gal = m.gallery.map(function (g, i) {
+      var src = S.thumbs[g.src] || g.src;
+      return '<div class="g' + (S.thumbs[g.src] ? ' is-new' : '') + '">' +
+        '<img src="' + esc(src) + '" alt="">' +
+        '<button class="x" type="button" data-galdel="' + i + '" title="شيل الصورة">×</button>' +
+        '</div>';
+    }).join('');
+    var coverSrc = S.thumbs[m.cover.src] || m.cover.src;
+    return '' +
+      '<article class="adm-card' + (isDirty(id) ? ' is-dirty' : '') + (gone ? ' is-gone' : '') + '" data-id="' + esc(id) + '">' +
+        '<div class="adm-card-h">' +
+          '<div class="adm-thumb">' +
+            (coverSrc ? '<img src="' + esc(coverSrc) + '" alt="">' : '') +
+            '<button class="chg" type="button" data-cover="1">غيّر الصورة</button>' +
+          '</div>' +
+          '<div class="t">' +
+            '<span class="adm-no" data-bind="no">' + esc(m.no) + '</span>' +
+            (isNew ? '<span class="adm-badge-new">جديد</span>' : '') +
+            (gone ? '<span class="adm-badge-new" style="background:#d98b6a">هيتحذف</span>' : '') +
+            '<h2 class="adm-card-t" data-bind="titleAr">' + esc(m.titleAr) + '</h2>' +
+            '<span class="adm-card-s" data-bind="subtitleAr">' + esc(m.subtitleAr) + '</span>' +
+          '</div>' +
+          (isNew
+            ? '<button class="adm-del" type="button" data-drop="1">شيله</button>'
+            : '<button class="adm-del" type="button" data-del="1">' + (gone ? 'رجّعه' : 'احذف المشروع') + '</button>') +
+        '</div>' +
+        '<div class="fields">' +
+          '<div class="field"><label for="f-' + esc(id) + '-titleAr">العنوان — عربي</label>' +
+            '<input id="f-' + esc(id) + '-titleAr" data-f="titleAr" type="text" maxlength="160" value="' + esc(m.titleAr) + '"></div>' +
+          '<div class="field"><label for="f-' + esc(id) + '-titleEn">العنوان — English</label>' +
+            '<input id="f-' + esc(id) + '-titleEn" data-f="titleEn" type="text" maxlength="160" dir="ltr" value="' + esc(m.titleEn) + '"></div>' +
+          '<div class="field"><label for="f-' + esc(id) + '-subtitleAr">السطر التحتي — عربي</label>' +
+            '<input id="f-' + esc(id) + '-subtitleAr" data-f="subtitleAr" type="text" maxlength="160" value="' + esc(m.subtitleAr) + '"></div>' +
+          '<div class="field"><label for="f-' + esc(id) + '-subtitleEn">السطر التحتي — English</label>' +
+            '<input id="f-' + esc(id) + '-subtitleEn" data-f="subtitleEn" type="text" maxlength="160" dir="ltr" value="' + esc(m.subtitleEn) + '"></div>' +
+          '<div class="field"><label for="f-' + esc(id) + '-no">الرقم</label>' +
+            '<input id="f-' + esc(id) + '-no" data-f="no" type="text" inputmode="numeric" maxlength="2" value="' + esc(m.no) + '">' +
+            '<span class="adm-hint">الرقم اللي بيظهر على الكارت وفي صفحة المشروع.</span></div>' +
+          '<div class="field"><label for="f-' + esc(id) + '-cat">الفئة</label>' +
+            '<select id="f-' + esc(id) + '-cat" data-f="cat">' + opts + '</select>' +
+            '<span class="adm-hint">دي اللي بتتحكم في فلتر المشاريع في الصفحة الرئيسية.</span></div>' +
+        '</div>' +
+        '<div class="adm-gal">' +
+          '<span class="adm-gal-label">صور المشروع (' + m.gallery.length + ')</span>' + gal +
+          '<button class="addg" type="button" data-addgal="1">+ ضيف صور</button>' +
+        '</div>' +
+        '<div class="adm-prev">' +
+          '<div class="prev-box"><span class="lab">الكارت — عربي</span>' +
+            '<b data-prev="titleAr">' + esc(m.titleAr) + '</b><i data-prev="subtitleAr">' + esc(m.subtitleAr) + '</i></div>' +
+          '<div class="prev-box en" dir="ltr"><span class="lab">CARD — EN</span>' +
+            '<b data-prev="titleEn">' + esc(m.titleEn) + '</b><i data-prev="subtitleEn">' + esc(m.subtitleEn) + '</i></div>' +
+        '</div>' +
+        '<input type="file" accept="image/*" data-cover-input hidden>' +
+        '<input type="file" accept="image/*" multiple data-gal-input hidden>' +
+      '</article>';
+  }
+
+  function render() {
+    $('list').innerHTML = S.order.map(cardHtml).join('');
     updateCount();
   }
 
-  function bind() {
+  function isDirty(id) {
+    var b = S.base[id], m = S.model[id];
+    if (!b) return false;
+    if (b.isNew) return true;
+    if (S.gone[id]) return true;
+    for (var i = 0; i < FIELDS.length; i++) {
+      var k = FIELDS[i][0];
+      if ((b[k] || '') !== (m[k] || '')) return true;
+    }
+    if (b.cover.src !== m.cover.src) return true;
+    if (b.gallery.map(function (g) { return g.src; }).join('|') !== m.gallery.map(function (g) { return g.src; }).join('|')) return true;
+    return false;
+  }
+
+  function pending() {
+    var edits = [], adds = [], deletes = [];
+    S.order.forEach(function (id) {
+      var b = S.base[id], m = S.model[id];
+      if (!b) return;
+      if (b.isNew) { adds.push(buildNewProject(id)); return; }
+      if (S.gone[id]) { deletes.push(id); return; }
+      var e = { id: id }, any = false;
+      FIELDS.forEach(function (f) {
+        var k = f[0];
+        if ((b[k] || '') !== (m[k] || '')) { e[k] = m[k]; any = true; }
+      });
+      if (b.cover.src !== m.cover.src) {
+        e.cover = { src: m.cover.src, srcset: m.cover.srcset, width: m.cover.width, height: m.cover.height };
+        any = true;
+      }
+      if (b.gallery.map(function (g) { return g.src; }).join('|') !== m.gallery.map(function (g) { return g.src; }).join('|')) {
+        e.gallery = m.gallery.map(function (g) { return { src: g.src, width: g.width, height: g.height }; });
+        any = true;
+      }
+      if (any) edits.push(e);
+    });
+    return { edits: edits, adds: adds, deletes: deletes, files: S.files.slice() };
+  }
+
+  function buildNewProject(id) {
+    var m = S.model[id], meta = S.newMeta[id] || {};
+    return {
+      id: id,
+      no: m.no,
+      cat: m.cat,
+      titleAr: m.titleAr,
+      titleEn: m.titleEn,
+      subtitleAr: m.subtitleAr,
+      subtitleEn: m.subtitleEn,
+      cover: { src: m.cover.src, srcset: m.cover.srcset, width: m.cover.width, height: m.cover.height },
+      gallery: m.gallery.map(function (g) { return { src: g.src, width: g.width, height: g.height }; }),
+      overviewAr: meta.overviewAr || [],
+      overviewEn: meta.overviewEn || [],
+      spec: meta.spec || {}
+    };
+  }
+
+  function changeCount() {
+    var p = pending();
+    return p.edits.length + p.adds.length + p.deletes.length;
+  }
+
+  function updateCount() {
+    var n = changeCount();
+    $('count').textContent = n === 0 ? 'مفيش تغييرات' : (n === 1 ? 'تغيير واحد' : n + ' تغييرات');
+    $('bar-n').innerHTML = n === 0
+      ? 'مفيش تغييرات'
+      : (n === 1 ? 'فيه <b>تغيير واحد</b> لسه ما اتنشرش' : 'فيه <b>' + n + '</b> تغييرات لسه ما اتنشرتش');
+    $('review').disabled = n === 0;
+  }
+
+  /* ---------- images ---------- */
+  function decode(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); res(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('decode')); };
+      img.src = url;
+    });
+  }
+  function toJpeg(img, maxW, maxH, quality) {
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    var scale = Math.min(1, maxW / w, maxH / h);
+    var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+    var c = document.createElement('canvas');
+    c.width = tw; c.height = th;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, tw, th);
+    ctx.drawImage(img, 0, 0, tw, th);
+    var url = c.toDataURL('image/jpeg', quality);
+    return { b64: url.split(',')[1], width: tw, height: th, dataUrl: url };
+  }
+  function friendlyImageError(err, file) {
+    var heic = /heic|heif/i.test(file.type || '') || /\.hei[cf]$/i.test(file.name || '');
+    if (heic) return 'الصورة دي بصيغة HEIC ومتصفحك مش قادر يفتحها. من الآيفون: الإعدادات ← الكاميرا ← الصيغ ← «الأكثر توافقاً»، أو صدّرها JPG وارفعها تاني.';
+    return 'الصورة مش مقروءة (' + (file.name || 'ملف') + '). جرّب صورة JPG أو PNG.';
+  }
+  function stamp() { return Date.now().toString(36); }
+
+  function makeCover(file, no) {
+    if (file.size > 30 * 1024 * 1024) return Promise.reject(new Error('big'));
+    return decode(file).then(function (img) {
+      var big = toJpeg(img, 1600, MAX_SIDE, 0.82);
+      var small = toJpeg(img, 900, 1400, 0.8);
+      var name = 'p' + (no || 'x') + '-cover-' + stamp();
+      S.files.push({ path: 'assets/img/' + name + '-1600.jpg', content: big.b64 });
+      S.files.push({ path: 'assets/img/' + name + '-900.jpg', content: small.b64 });
+      S.thumbs['assets/img/' + name + '-1600.jpg'] = small.dataUrl;
+      return {
+        cover: {
+          src: 'assets/img/' + name + '-1600.jpg',
+          srcset: 'assets/img/' + name + '-900.jpg 900w, assets/img/' + name + '-1600.jpg 1600w',
+          width: big.width, height: big.height
+        },
+        thumb: small.dataUrl
+      };
+    });
+  }
+
+  function makeGallery(files, no, startIndex) {
+    var out = [];
+    var chain = Promise.resolve();
+    Array.prototype.forEach.call(files, function (file, i) {
+      chain = chain.then(function () {
+        if (file.size > 30 * 1024 * 1024) throw new Error('big');
+        return decode(file).then(function (img) {
+          var one = toJpeg(img, 1600, MAX_SIDE, 0.82);
+          var name = 'p' + (no || 'x') + '-g' + (startIndex + i) + '-' + stamp() + '.jpg';
+          S.files.push({ path: 'assets/img/' + name, content: one.b64 });
+          S.thumbs['assets/img/' + name] = one.dataUrl;
+          out.push({ src: 'assets/img/' + name, width: one.width, height: one.height });
+        });
+      });
+    });
+    return chain.then(function () { return out; });
+  }
+
+  /* ---------- list events ---------- */
+  function bindList() {
     $('list').addEventListener('input', function (e) {
       var input = e.target.closest('[data-f]');
       if (!input) return;
@@ -391,16 +642,21 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
       var id = card.getAttribute('data-id');
       var f = input.getAttribute('data-f');
       var v = input.value;
-      if (f === 'no') v = v.replace(/[^\d]/g, '').slice(0, 2);
-      S.draft[id][f] = v;
-      if (f === 'no') {
-        input.value = v;
-        card.querySelector('[data-bind="no"]').textContent = v;
-      }
-      var target = card.querySelector('[data-bind="' + f + '"]');
-      if (target) target.textContent = v;
+      if (f === 'no') { v = v.replace(/[^\d]/g, '').slice(0, 2); input.value = v; }
+      S.model[id][f] = v;
+      var bind = card.querySelector('[data-bind="' + f + '"]');
+      if (bind) bind.textContent = v;
       var prev = card.querySelector('[data-prev="' + f + '"]');
       if (prev) prev.textContent = v;
+      card.classList.toggle('is-dirty', isDirty(id));
+      updateCount();
+    });
+    $('list').addEventListener('change', function (e) {
+      var sel = e.target.closest('select[data-f]');
+      if (!sel) return;
+      var card = sel.closest('.adm-card');
+      var id = card.getAttribute('data-id');
+      S.model[id].cat = sel.value;
       card.classList.toggle('is-dirty', isDirty(id));
       updateCount();
     });
@@ -411,51 +667,198 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
       if (v.length === 1) { v = '0' + v; input.value = v; }
       var card = input.closest('.adm-card');
       var id = card.getAttribute('data-id');
-      S.draft[id].no = v;
+      S.model[id].no = v;
       card.querySelector('[data-bind="no"]').textContent = v;
       card.classList.toggle('is-dirty', isDirty(id));
       updateCount();
     }, true);
+
+    $('list').addEventListener('click', function (e) {
+      var card = e.target.closest('.adm-card');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+
+      if (e.target.closest('[data-cover]')) {
+        card.querySelector('[data-cover-input]').click();
+        return;
+      }
+      if (e.target.closest('[data-addgal]')) {
+        card.querySelector('[data-gal-input]').click();
+        return;
+      }
+      if (e.target.closest('[data-galdel]')) {
+        var i = parseInt(e.target.closest('[data-galdel]').getAttribute('data-galdel'), 10);
+        S.model[id].gallery.splice(i, 1);
+        render();
+        return;
+      }
+      if (e.target.closest('[data-del]')) {
+        if (S.gone[id]) { delete S.gone[id]; render(); return; }
+        askDelete(id);
+        return;
+      }
+      if (e.target.closest('[data-drop]')) {
+        S.order = S.order.filter(function (x) { return x !== id; });
+        S.newIds = S.newIds.filter(function (x) { return x !== id; });
+        delete S.model[id]; delete S.base[id]; delete S.newMeta[id];
+        render();
+        return;
+      }
+    });
+
     $('list').addEventListener('change', function (e) {
-      var sel = e.target.closest('select[data-f]');
-      if (!sel) return;
-      var card = sel.closest('.adm-card');
-      S.draft[card.getAttribute('data-id')].cat = sel.value;
-      card.classList.toggle('is-dirty', isDirty(card.getAttribute('data-id')));
-      updateCount();
+      var card = e.target.closest('.adm-card');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      var t = e.target;
+      if (t.matches('[data-cover-input]') && t.files && t.files[0]) {
+        var file = t.files[0];
+        t.value = '';
+        busyCard(card, 'بنجهّز الصورة…');
+        makeCover(file, S.model[id].no).then(function (res) {
+          S.model[id].cover = res.cover;
+          render();
+        }).catch(function (err) {
+          clearBusy(card);
+          alert(err.message === 'big' ? 'الصورة كبيرة أوي. جرّب صورة أصغر.' : friendlyImageError(err, file));
+        });
+        return;
+      }
+      if (t.matches('[data-gal-input]') && t.files && t.files.length) {
+        var list = t.files;
+        t.value = '';
+        busyCard(card, 'بنضيف الصور…');
+        makeGallery(list, S.model[id].no, S.model[id].gallery.length + 1).then(function (items) {
+          S.model[id].gallery = S.model[id].gallery.concat(items);
+          render();
+        }).catch(function (err) {
+          clearBusy(card);
+          alert(friendlyImageError(err, list[0]));
+        });
+      }
     });
   }
 
-  function isDirty(id) {
-    var b = S.base.filter(function (p) { return p.id === id; })[0];
-    var d = S.draft[id];
-    return FIELDS.some(function (f) { return (b[f[0]] || '') !== (d[f[0]] || ''); });
+  function busyCard(card, msg) {
+    var t = card.querySelector('.adm-thumb');
+    if (t) t.style.opacity = '.4';
+    card.setAttribute('data-busy', msg || '1');
+  }
+  function clearBusy(card) {
+    var t = card.querySelector('.adm-thumb');
+    if (t) t.style.opacity = '';
+    card.removeAttribute('data-busy');
   }
 
-  function pending() {
-    var out = [];
-    S.base.forEach(function (b) {
-      var d = S.draft[b.id];
-      var edit = { id: b.id };
-      var any = false;
-      FIELDS.forEach(function (f) {
-        var k = f[0];
-        if ((b[k] || '') !== (d[k] || '')) { edit[k] = d[k]; any = true; }
-      });
-      if (any) out.push(edit);
+  /* ---------- delete confirm ---------- */
+  var pendingDelete = null;
+  function askDelete(id) {
+    pendingDelete = id;
+    var m = S.model[id];
+    $('del-text').textContent = 'هتحذف «' + m.titleAr + '» (رقم ' + m.no + '). المشروع هيختفي من الموقع بعد النشر، وصوره القديمة بتفضل في الريبو.';
+    $('delmodal').hidden = false;
+  }
+  $('del-yes').addEventListener('click', function () {
+    if (pendingDelete) { S.gone[pendingDelete] = true; }
+    pendingDelete = null;
+    $('delmodal').hidden = true;
+    render();
+  });
+  $('del-no').addEventListener('click', function () { pendingDelete = null; $('delmodal').hidden = true; });
+
+  /* ---------- add project ---------- */
+  var draft = { cover: null, gallery: [] };
+
+  function openAdd() {
+    draft = { cover: null, gallery: [] };
+    var maxNo = 0;
+    S.order.forEach(function (id) { var n = parseInt(S.model[id].no, 10); if (n > maxNo) maxNo = n; });
+    $('n-no').value = String(maxNo + 1).padStart(2, '0');
+    $('n-cat').innerHTML = CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
+    ['n-titleAr', 'n-titleEn', 'n-subAr', 'n-subEn', 'n-id', 'n-ovAr', 'n-ovEn', 'n-areaAr', 'n-areaEn', 'n-locAr', 'n-locEn', 'n-cover', 'n-gallery'].forEach(function (id) { $(id).value = ''; });
+    $('n-year').value = String(new Date().getFullYear());
+    $('n-preview').innerHTML = '';
+    $('add-err').textContent = '';
+    $('addmodal').hidden = false;
+    $('n-titleAr').focus();
+  }
+
+  $('add-project').addEventListener('click', openAdd);
+  $('add-cancel').addEventListener('click', function () { $('addmodal').hidden = true; });
+  $('n-titleEn').addEventListener('input', function () {
+    if (!$('n-id').getAttribute('data-touched')) $('n-id').value = slug($('n-titleEn').value);
+  });
+  $('n-id').addEventListener('input', function () { $('n-id').setAttribute('data-touched', '1'); });
+
+  $('n-cover').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    $('add-err').textContent = 'بنجهّز الصورة…';
+    makeCover(f, $('n-no').value || 'x').then(function (res) {
+      draft.cover = res.cover;
+      $('add-err').textContent = '';
+      $('n-preview').innerHTML = '<div class="g is-new"><img src="' + res.thumb + '" alt=""></div>';
+    }).catch(function (err) {
+      draft.cover = null;
+      $('add-err').textContent = err.message === 'big' ? 'الصورة كبيرة أوي.' : friendlyImageError(err, f);
     });
-    return out;
-  }
+  });
 
-  function updateCount() {
-    var n = pending().length;
-    var label = n === 0 ? 'مفيش تغييرات' : (n === 1 ? 'تغيير واحد' : n + ' تغييرات');
-    $('count').textContent = label;
-    $('bar-n').innerHTML = n === 0
-      ? 'مفيش تغييرات'
-      : (n === 1 ? 'فيه <b>تغيير واحد</b> لسه ما اتنشرش' : 'فيه <b>' + n + '</b> تغييرات لسه ما اتنشرتش');
-    $('review').disabled = n === 0;
-  }
+  $('n-gallery').addEventListener('change', function (e) {
+    var files = e.target.files;
+    if (!files || !files.length) return;
+    $('add-err').textContent = 'بنضيف الصور…';
+    makeGallery(files, $('n-no').value || 'x', draft.gallery.length + 1).then(function (items) {
+      draft.gallery = draft.gallery.concat(items);
+      $('add-err').textContent = '';
+      $('n-preview').innerHTML = draft.gallery.map(function (g) {
+        return '<div class="g is-new"><img src="' + (S.thumbs[g.src] || g.src) + '" alt=""></div>';
+      }).join('');
+    }).catch(function (err) {
+      $('add-err').textContent = friendlyImageError(err, files[0]);
+    });
+  });
+
+  $('add-save').addEventListener('click', function () {
+    var err = $('add-err');
+    err.textContent = '';
+    var titleAr = $('n-titleAr').value.trim();
+    var titleEn = $('n-titleEn').value.trim();
+    var subAr = $('n-subAr').value.trim();
+    var subEn = $('n-subEn').value.trim();
+    var id = slug($('n-id').value) || slug(titleEn);
+    var no = ($('n-no').value || '').replace(/[^\d]/g, '');
+    if (no.length === 1) no = '0' + no;
+    var ovAr = $('n-ovAr').value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var ovEn = $('n-ovEn').value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+
+    if (!titleAr || !titleEn) return void (err.textContent = 'العنوان العربي والإنجليزي مطلوبين.');
+    if (!subAr || !subEn) return void (err.textContent = 'السطر التحتي العربي والإنجليزي مطلوبين.');
+    if (!/^\d{1,2}$/.test(no)) return void (err.textContent = 'الرقم لازم يكون رقم من ١ لـ 99.');
+    if (!id) return void (err.textContent = 'الرابط (id) لازم يكون حروف إنجليزي.');
+    if (S.order.indexOf(id) >= 0) return void (err.textContent = 'الرابط ده مستخدم في مشروع تاني.');
+    if (!ovAr.length || !ovEn.length) return void (err.textContent = 'النبذة العربي والإنجليزي مطلوبين.');
+    if (!draft.cover) return void (err.textContent = 'صورة الغلاف مطلوبة.');
+
+    S.base[id] = { isNew: true, id: id, no: no, cat: $('n-cat').value, titleAr: titleAr, titleEn: titleEn, subtitleAr: subAr, subtitleEn: subEn, cover: { src: '', srcset: '', width: 0, height: 0 }, gallery: [] };
+    S.model[id] = {
+      id: id, no: no, cat: $('n-cat').value,
+      titleAr: titleAr, titleEn: titleEn, subtitleAr: subAr, subtitleEn: subEn,
+      cover: draft.cover, gallery: draft.gallery.slice()
+    };
+    S.newMeta[id] = {
+      overviewAr: ovAr, overviewEn: ovEn,
+      spec: {
+        year: $('n-year').value.trim(),
+        areaAr: $('n-areaAr').value.trim(), areaEn: $('n-areaEn').value.trim(),
+        locationAr: $('n-locAr').value.trim(), locationEn: $('n-locEn').value.trim()
+      }
+    };
+    S.newIds.push(id);
+    S.order.push(id);
+    $('addmodal').hidden = true;
+    render();
+  });
 
   /* ---------- api ---------- */
   function call(body) {
@@ -464,28 +867,21 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
       headers: { 'content-type': 'application/json' },
       cache: 'no-store',
       body: JSON.stringify(body)
-    }).then(function (r) {
-      return r.json().then(function (d) { return { status: r.status, data: d }; });
-    });
+    }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); });
   }
 
-  function setErr(node, msg) { node.textContent = msg || ''; }
-
-  /* ---------- flow ---------- */
   function load() {
     fetch(API, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok) { show('boot'); $('boot').textContent = 'مش قادر أقرا المشاريع دلوقتي. جرّب تحدّث الصفحة.'; return; }
-        S.text = d.text;
-        S.base = parseProjects(d.text);
-        S.draft = {};
-        S.base.forEach(function (p) { S.draft[p.id] = { titleAr: p.titleAr, titleEn: p.titleEn, subtitleAr: p.subtitleAr, subtitleEn: p.subtitleEn, no: p.no, cat: p.cat }; });
+        hydrate(d.text);
         if (!d.configured) { show('setup'); $('sp-code').focus(); return; }
         var saved = '';
         try { saved = sessionStorage.getItem(STORE) || ''; } catch (e) {}
         if (saved) { unlock(saved, true); return; }
-        show('gate'); $('gt-pass').focus();
+        show('gate');
+        $('gt-pass').focus();
       })
       .catch(function () {
         show('boot');
@@ -506,11 +902,11 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
       S.key = '';
       if (res.data && res.data.configured === false) { show('setup'); return; }
       show('gate');
-      if (!quiet) setErr($('gt-err'), 'الكود غلط. جرّب تاني.');
+      if (!quiet) $('gt-err').textContent = 'الكود غلط. جرّب تاني.';
       $('gt-pass').focus();
     }).catch(function () {
       show('gate');
-      setErr($('gt-err'), 'مشكلة في الاتصال. جرّب تاني.');
+      $('gt-err').textContent = 'مشكلة في الاتصال. جرّب تاني.';
     });
   }
 
@@ -518,10 +914,10 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
     var code = $('sp-code').value.trim();
     var p1 = $('sp-pass').value;
     var p2 = $('sp-pass2').value;
-    setErr($('sp-err'), '');
-    if (!code) { setErr($('sp-err'), 'اكتب كود الإعداد.'); return; }
-    if (p1.length < 8) { setErr($('sp-err'), 'كود الدخول لازم ٨ حروف أو أرقام على الأقل.'); return; }
-    if (p1 !== p2) { setErr($('sp-err'), 'الكودين مش زي بعض.'); return; }
+    $('sp-err').textContent = '';
+    if (!code) return void ($('sp-err').textContent = 'اكتب كود الإعداد.');
+    if (p1.length < 8) return void ($('sp-err').textContent = 'كود الدخول لازم ٨ حروف أو أرقام على الأقل.');
+    if (p1 !== p2) return void ($('sp-err').textContent = 'الكودين مش زي بعض.');
     $('sp-go').disabled = true;
     call({ action: 'setup', setupCode: code, passcode: p1 }).then(function (res) {
       $('sp-go').disabled = false;
@@ -533,96 +929,110 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
         return;
       }
       var m = (res.data && res.data.error) || '';
-      if (m.indexOf('setup code') >= 0) setErr($('sp-err'), 'كود الإعداد غلط.');
-      else if (m.indexOf('already') >= 0) { setErr($('sp-err'), 'الصفحة معمول لها إعداد بالفعل. حدّث الصفحة.'); }
-      else if (m.indexOf('at least') >= 0) setErr($('sp-err'), 'كود الدخول لازم ٨ حروف أو أرقام على الأقل.');
-      else setErr($('sp-err'), 'مش عارف أحفظ الإعداد دلوقتي. جرّب تاني.');
+      if (m.indexOf('setup code') >= 0) $('sp-err').textContent = 'كود الإعداد غلط.';
+      else if (m.indexOf('already') >= 0) $('sp-err').textContent = 'الصفحة معمول لها إعداد بالفعل. حدّث الصفحة.';
+      else if (m.indexOf('at least') >= 0) $('sp-err').textContent = 'كود الدخول لازم ٨ حروف أو أرقام على الأقل.';
+      else $('sp-err').textContent = 'مش عارف أحفظ الإعداد دلوقتي. جرّب تاني.';
     }).catch(function () {
       $('sp-go').disabled = false;
-      setErr($('sp-err'), 'مشكلة في الاتصال. جرّب تاني.');
+      $('sp-err').textContent = 'مشكلة في الاتصال. جرّب تاني.';
     });
   }
 
+  /* ---------- review + publish ---------- */
   function openReview() {
-    var edits = pending();
-    if (!edits.length) return;
+    var p = pending();
+    if (!p.edits.length && !p.adds.length && !p.deletes.length) return;
     var html = '';
-    edits.forEach(function (e) {
-      var b = S.base.filter(function (p) { return p.id === e.id; })[0];
+    p.deletes.forEach(function (id) {
+      var b = S.base[id];
+      html += '<div class="diff-item"><div class="body">' +
+        '<span class="who">' + esc(b.no) + ' · ' + esc(b.titleAr) + '</span>' +
+        '<span class="what">حذف مشروع</span>' +
+        '<div class="pair"><span class="to" style="color:#d98b6a">هيختفي من الموقع</span></div></div></div>';
+    });
+    p.adds.forEach(function (a) {
+      html += '<div class="diff-item">' + (S.thumbs[a.cover.src] ? '<img src="' + S.thumbs[a.cover.src] + '" alt="">' : '') +
+        '<div class="body"><span class="who">' + esc(a.no) + ' · ' + esc(a.titleAr) + '</span>' +
+        '<span class="what">مشروع جديد</span>' +
+        '<div class="pair"><span class="to">هيتضاف في آخر القائمة — ' + esc(a.gallery.length) + ' صورة في المعرض</span></div></div></div>';
+    });
+    p.edits.forEach(function (e) {
+      var b = S.base[e.id];
       FIELDS.forEach(function (f) {
         var k = f[0];
         if (e[k] === undefined) return;
-        var label = k === 'cat' ? 'الفئة' : f[1];
-        var from = b[k] || '—';
-        var to = e[k] || '—';
-        if (k === 'cat') {
-          from = (CATS.filter(function (c) { return c[0] === b.cat; })[0] || [, from])[1];
-          to = (CATS.filter(function (c) { return c[0] === e.cat; })[0] || [, to])[1];
-        }
-        html += '<div class="diff-item">' +
+        var from = k === 'cat' ? catLabel(b[k]) : (b[k] || '—');
+        var to = k === 'cat' ? catLabel(e[k]) : (e[k] || '—');
+        html += '<div class="diff-item"><div class="body">' +
           '<span class="who">' + esc(b.no) + ' · ' + esc(b.titleAr) + '</span>' +
-          '<span class="what">' + esc(label) + '</span>' +
-          '<div class="pair">' +
-            '<span class="from">' + esc(from) + '</span>' +
-            '<span class="to">' + esc(to) + '</span>' +
-          '</div></div>';
+          '<span class="what">' + esc(f[1]) + '</span>' +
+          '<div class="pair"><span class="from">' + esc(from) + '</span><span class="to">' + esc(to) + '</span></div></div></div>';
       });
+      if (e.cover) {
+        html += '<div class="diff-item">' + (S.thumbs[e.cover.src] ? '<img src="' + S.thumbs[e.cover.src] + '" alt="">' : '') +
+          '<div class="body"><span class="who">' + esc(b.no) + ' · ' + esc(b.titleAr) + '</span>' +
+          '<span class="what">صورة الغلاف</span><div class="pair"><span class="to">صورة جديدة هتترفع مع النشر</span></div></div></div>';
+      }
+      if (e.gallery) {
+        var thumbs = e.gallery.map(function (g) { return S.thumbs[g.src] || g.src; });
+        html += '<div class="diff-item">' + (S.thumbs[e.gallery[0].src] ? '<img src="' + thumbs[0] + '" alt="">' : '') +
+          '<div class="body"><span class="who">' + esc(b.no) + ' · ' + esc(b.titleAr) + '</span>' +
+          '<span class="what">صور المشروع</span><div class="pair"><span class="to">' + e.gallery.length + ' صورة في المعرض</span></div></div></div>';
+      }
     });
     $('diff').innerHTML = html;
-    setErr($('md-err'), '');
+    $('md-err').textContent = '';
     $('modal').hidden = false;
     $('publish').focus();
   }
 
   function publish() {
     if (S.busy) return;
-    var edits = pending();
-    if (!edits.length) return;
+    var p = pending();
+    if (!p.edits.length && !p.adds.length && !p.deletes.length) return;
     S.busy = true;
     $('publish').disabled = true;
-    $('publish').textContent = 'بننشر…';
-    call({ action: 'publish', passcode: S.key, edits: edits }).then(function (res) {
-      S.busy = false;
-      $('publish').disabled = false;
-      $('publish').textContent = 'انشر دلوقتي';
-      if (!res.data || !res.data.ok) {
-        var m = (res.data && res.data.error) || '';
-        if (res.status === 401) { setErr($('md-err'), 'كود الدخول اتغيّر. اقفل الصفحة وافتحها تاني.'); return; }
-        setErr($('md-err'), 'النشر ماحصلش. جرّب تاني.');
-        return;
-      }
-      $('modal').hidden = true;
-      var changes = res.data.changes || [];
-      S.text = res.data.text || S.text;
-      S.base = parseProjects(S.text);
-      S.draft = {};
-      S.base.forEach(function (p) { S.draft[p.id] = { titleAr: p.titleAr, titleEn: p.titleEn, subtitleAr: p.subtitleAr, subtitleEn: p.subtitleEn, no: p.no, cat: p.cat }; });
-      render();
-      showResult(changes, res.data.commit, res.data.text);
-    }).catch(function () {
-      S.busy = false;
-      $('publish').disabled = false;
-      $('publish').textContent = 'انشر دلوقتي';
-      setErr($('md-err'), 'مشكلة في الاتصال. جرّب تاني.');
-    });
+    $('publish').textContent = p.files.length ? 'بنرفع الصور وننشر…' : 'بننشر…';
+    call({ action: 'publish', passcode: S.key, edits: p.edits, adds: p.adds, deletes: p.deletes, files: p.files })
+      .then(function (res) {
+        S.busy = false;
+        $('publish').disabled = false;
+        $('publish').textContent = 'انشر دلوقتي';
+        if (!res.data || !res.data.ok) {
+          var m = (res.data && res.data.error) || '';
+          if (res.status === 401) { $('md-err').textContent = 'كود الدخول اتغيّر. اقفل الصفحة وافتحها تاني.'; return; }
+          if (res.status === 413) { $('md-err').textContent = 'الصور كبيرة أوي على الرفع مرة واحدة. جرّب تنشر على مرتين.'; return; }
+          $('md-err').textContent = 'النشر ماحصلش: ' + (m || 'جرّب تاني');
+          return;
+        }
+        $('modal').hidden = true;
+        var changes = res.data.changes || [];
+        hydrate(res.data.text || S.text);
+        render();
+        showResult(changes, res.data.commit, res.data.text);
+      })
+      .catch(function () {
+        S.busy = false;
+        $('publish').disabled = false;
+        $('publish').textContent = 'انشر دلوقتي';
+        $('md-err').textContent = 'مشكلة في الاتصال. جرّب تاني.';
+      });
   }
 
   function showResult(changes, commit, text) {
     show('result');
     $('res-link').hidden = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
     if (!changes.length) {
       $('res-dot').className = 'dot';
       $('res-txt').textContent = 'مفيش حاجة اتغيرت';
       $('res-meta').textContent = 'الملف على السيرفر فيه نفس القيم، فمفيش حاجة اتنشرت.';
       return;
     }
-
     $('res-dot').className = 'dot wait';
     $('res-txt').textContent = 'تم النشر ✓ — الموقع بيتحدّث دلوقتي';
     $('res-meta').textContent = 'بنستنى النسخة الجديدة تظهر…';
-
     var started = Date.now();
     (function poll() {
       if (Date.now() - started > 180000) {
@@ -635,8 +1045,7 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
       fetch('assets/js/projects.js?cb=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (live) {
-          var ready = !!text && live === text;
-          if (ready) {
+          if (text && live === text) {
             $('res-dot').className = 'dot';
             $('res-txt').textContent = 'الموقع اتحدّث ✓';
             $('res-meta').textContent = 'التعديل ظاهر على الموقع دلوقتي.';
@@ -652,26 +1061,30 @@ html[lang="ar"] .adm-tag { letter-spacing: .02em; text-transform: none; font-siz
   /* ---------- wiring ---------- */
   $('sp-go').addEventListener('click', setup);
   $('sp-pass2').addEventListener('keydown', function (e) { if (e.key === 'Enter') setup(); });
-  $('gt-go').addEventListener('click', function () { setErr($('gt-err'), ''); unlock($('gt-pass').value, false); });
-  $('gt-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') { setErr($('gt-err'), ''); unlock($('gt-pass').value, false); } });
+  $('gt-go').addEventListener('click', function () { $('gt-err').textContent = ''; unlock($('gt-pass').value, false); });
+  $('gt-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('gt-err').textContent = ''; unlock($('gt-pass').value, false); } });
   $('review').addEventListener('click', openReview);
   $('cancel').addEventListener('click', function () { $('modal').hidden = true; });
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) $('modal').hidden = true; });
   $('publish').addEventListener('click', publish);
   $('res-back').addEventListener('click', function () { show('app'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('undo').addEventListener('click', function () {
-    S.base.forEach(function (p) { S.draft[p.id] = { titleAr: p.titleAr, titleEn: p.titleEn, subtitleAr: p.subtitleAr, subtitleEn: p.subtitleEn, no: p.no, cat: p.cat }; });
+    var keepText = S.text;
+    hydrate(keepText);
     render();
     show('app');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !$('modal').hidden) $('modal').hidden = true;
+    if (e.key !== 'Escape') return;
+    if (!$('modal').hidden) $('modal').hidden = true;
+    else if (!$('delmodal').hidden) { pendingDelete = null; $('delmodal').hidden = true; }
+    else if (!$('addmodal').hidden) $('addmodal').hidden = true;
   });
   window.addEventListener('beforeunload', function (e) {
-    if (pending().length) { e.preventDefault(); e.returnValue = ''; }
+    if (changeCount()) { e.preventDefault(); e.returnValue = ''; }
   });
 
-  bind();
+  bindList();
   load();
 })();
 </script>
