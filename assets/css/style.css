@@ -133,7 +133,7 @@ html[lang="ar"] .lede { line-height: 1.95; }
   border-block-end: 1px solid var(--line);
   margin-block-end: clamp(32px, 4.4vw, 64px);
 }
-.sec-head .sec-kicker {
+.sec-kicker {
   display: flex; align-items: baseline; gap: 14px;
   margin-block-end: 18px;
 }
