@@ -663,11 +663,11 @@ window.PROJECTS = [
     title: { ar: 'غرفة أطفال', en: 'Kids\' Bedroom' },
     subtitle: { ar: 'سكني · غرفة أطفال', en: 'Residential · Children\'s room' },
     cover: {
-      src: 'assets/img/p14-1-1600.jpg',
-      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
-      sizes: '(max-width: 760px) 92vw, 46vw',
-      width: 1600, height: 1759,
-      alt: { ar: 'غرفة أطفال بسريرين برأس مقوّس، حيطة شرائح خشب، خزانة بيضاء مدمجة ونجفة بيضاء كبيرة', en: 'Children\'s bedroom with twin arched-headboard beds, timber slat wall, built-in white wardrobe and a large white chandelier' }
+      src: 'assets/img/p14-cover-my7p8zf6-1600.jpg',
+      srcset: 'assets/img/p14-cover-my7p8zf6-900.jpg 900w, assets/img/p14-cover-my7p8zf6-1600.jpg 1600w',
+      sizes: '(max-width: 760px) 92vw, (max-width: 1300px) 88vw, 1200px',
+      width: 1600, height: 1067,
+      alt: { ar: 'غرفة أطفال — صورة من المشروع', en: 'Kids\' Bedroom — project image' }
     },
     gallery: [
       {
