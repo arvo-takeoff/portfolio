@@ -745,7 +745,7 @@ html[lang="ar"] .contact-lead p { line-height: 2; }
 }
 html[lang="ar"] .cline .k { letter-spacing: .03em; text-transform: none; font-size: 11.5px; }
 .cline .v { font-size: 15.5px; color: var(--paper); direction: ltr; text-align: start; }
-html[lang="ar"] .cline .v { direction: ltr; unicode-bidi: plaintext; }
+html[lang="ar"] .cline .v { direction: ltr; unicode-bidi: plaintext; text-align: right; }
 .cline .v a:hover { color: var(--gold-soft); }
 .cline--ar .v { direction: rtl; }
 
