@@ -120,6 +120,58 @@ async function writeFile(env, path, text, sha, message) {
   return res.json();
 }
 
+/* ---------------- one atomic commit for many files (Git Data API) ---------------- */
+async function headSha(env) {
+  const r = await gh(env, `git/ref/heads/${BRANCH}`);
+  if (!r.ok) throw new Error(`ref ${r.status}`);
+  return (await r.json()).object.sha;
+}
+async function commitTreeSha(env, sha) {
+  const r = await gh(env, `git/commits/${sha}`);
+  if (!r.ok) throw new Error(`commit ${r.status}`);
+  return (await r.json()).tree.sha;
+}
+async function commitFiles(env, files, message) {
+  // files: [{ path, text }] or [{ path, b64 }]
+  const head = await headSha(env);
+  const baseTree = await commitTreeSha(env, head);
+  const tree = [];
+  for (const f of files) {
+    if (f.b64) {
+      const b = await gh(env, 'git/blobs', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ content: f.b64, encoding: 'base64' })
+      });
+      if (!b.ok) throw new Error(`blob ${f.path}: ${b.status} ${await b.text()}`);
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: (await b.json()).sha });
+    } else {
+      tree.push({ path: f.path, mode: '100644', type: 'blob', content: f.text });
+    }
+  }
+  const t = await gh(env, 'git/trees', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ base_tree: baseTree, tree })
+  });
+  if (!t.ok) throw new Error(`tree ${t.status} ${await t.text()}`);
+  const treeSha = (await t.json()).sha;
+  const c = await gh(env, 'git/commits', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ message, tree: treeSha, parents: [head] })
+  });
+  if (!c.ok) throw new Error(`commit ${c.status} ${await c.text()}`);
+  const commit = await c.json();
+  const u = await gh(env, `git/refs/heads/${BRANCH}`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sha: commit.sha })
+  });
+  if (!u.ok) throw new Error(`ref update ${u.status} ${await u.text()}`);
+  return { sha: commit.sha, html_url: commit.html_url || `https://github.com/${OWNER}/${REPO}/commit/${commit.sha}` };
+}
+
 /* =====================================================================
    projects.js surgery — rewrite only the literals we were asked to
    change, so every other byte of the file stays exactly as it was.
@@ -290,27 +342,101 @@ function readProjects(t) {
 function clean(v) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
 }
+function qq(v) { return literal(clean(v), "'"); }
+function pairLiteral(ar, en) { return `{ ar: ${qq(ar)}, en: ${qq(en)} }`; }
+
+const SIZES = "'(max-width: 760px) 92vw, (max-width: 1300px) 88vw, 1200px'";
+
+function coverLiteral(c, titleAr, titleEn) {
+  return [
+    '{',
+    `      src: ${qq(c.src)},`,
+    `      srcset: ${qq(c.srcset)},`,
+    `      sizes: ${SIZES},`,
+    `      width: ${c.width}, height: ${c.height},`,
+    `      alt: ${pairLiteral(titleAr + ' — صورة من المشروع', titleEn + ' — project image')}`,
+    '    }'
+  ].join('\n');
+}
+function galleryEntryLiteral(g, titleAr, titleEn) {
+  return [
+    '      {',
+    `        src: ${qq(g.src)}, width: ${g.width}, height: ${g.height},`,
+    `        alt: ${pairLiteral(titleAr + ' — صورة من المشروع', titleEn + ' — project image')}`,
+    '      }'
+  ].join('\n');
+}
+function galleryLiteral(list, titleAr, titleEn) {
+  if (!list || !list.length) return '[]';
+  return '[\n' + list.map(g => galleryEntryLiteral(g, titleAr, titleEn)).join(',\n') + '\n    ]';
+}
+function projectLiteral(p) {
+  const gal = galleryLiteral(p.gallery || [], p.titleAr, p.titleEn);
+  const ovAr = (p.overviewAr || []).map(x => qq(x)).join(', ');
+  const ovEn = (p.overviewEn || []).map(x => qq(x)).join(', ');
+  const spec = p.spec || {};
+  return [
+    '  {',
+    `    id: ${qq(p.id)},`,
+    `    no: ${qq(p.no)},`,
+    `    cat: ${qq(p.cat)},`,
+    "    status: 'published',",
+    '    featured: false,',
+    `    title: ${pairLiteral(p.titleAr, p.titleEn)},`,
+    `    subtitle: ${pairLiteral(p.subtitleAr, p.subtitleEn)},`,
+    `    cover: ${coverLiteral(p.cover, p.titleAr, p.titleEn)},`,
+    `    gallery: ${gal},`,
+    '    overview: {',
+    `      ar: [${ovAr}],`,
+    `      en: [${ovEn}]`,
+    '    },',
+    '    spec: {',
+    '      client: null,',
+    `      year: ${qq(spec.year || '')},`,
+    `      category: ${pairLiteral(p.subtitleAr, p.subtitleEn)},`,
+    `      area: ${spec.areaAr || spec.areaEn ? pairLiteral(spec.areaAr || '', spec.areaEn || '') : 'null'},`,
+    '      tools: null,',
+    `      location: ${spec.locationAr || spec.locationEn ? pairLiteral(spec.locationAr || '', spec.locationEn || '') : 'null'}`,
+    '    }',
+    '  }'
+  ].join('\n');
+}
+function projectComment(p) {
+  const title = clean(p.titleEn || p.titleAr || p.id);
+  const line = clean(p.subtitleEn || p.subtitleAr || '');
+  return [
+    '  /* ---------------------------------------------------------------------',
+    `     PROJECT ${clean(p.no)} — ${title}`,
+    `     ${line}`,
+    '     --------------------------------------------------------------------- */'
+  ].join('\n');
+}
+function slugify(v) {
+  return clean(v).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+}
 
 /**
- * edits: [{ id, no?, cat?, titleAr?, titleEn?, subtitleAr?, subtitleEn? }]
+ * edits:  [{ id, no?, cat?, titleAr?, titleEn?, subtitleAr?, subtitleEn?, cover?, gallery? }]
+ * adds:   [ project ]
+ * deletes:[ id ]
  * returns { text, changes: [{id, field, from, to}] }
  */
-function applyEdits(t, edits) {
+function applyEdits(t, edits, adds, deletes) {
   const current = readProjects(t);
   const byId = new Map(current.map(p => [p.id, p]));
   const swaps = [];
   const changes = [];
 
-  for (const edit of edits) {
+  for (const edit of edits || []) {
     const p = byId.get(String(edit.id));
     if (!p) throw new Error(`unknown project: ${edit.id}`);
 
-    const put = (label, span, next) => {
+    const put = (label, span, next, quote) => {
       if (next == null) return;
       const val = clean(next);
       const before = t.slice(span.start + 1, span.end - 1).replace(/\\(['"`\\])/g, '$1');
       if (val === before) return;
-      swaps.push({ start: span.start, end: span.end, text: literal(val, span.quote) });
+      swaps.push({ start: span.start, end: span.end, text: literal(val, quote || span.quote) });
       changes.push({ id: p.id, field: label, from: before, to: val });
     };
 
@@ -329,11 +455,74 @@ function applyEdits(t, edits) {
     if (edit.titleEn != null && p.title.en) put('title.en', p.title.en.span, edit.titleEn);
     if (edit.subtitleAr != null && p.subtitle.ar) put('subtitle.ar', p.subtitle.ar.span, edit.subtitleAr);
     if (edit.subtitleEn != null && p.subtitle.en) put('subtitle.en', p.subtitle.en.span, edit.subtitleEn);
+
+    if (edit.cover) {
+      const cov = byId.get(String(edit.id));
+      const entry = entries(t, cov.span.start, cov.span.end).find(e => e.key === 'cover');
+      if (!entry) throw new Error(`no cover block for ${p.id}`);
+      const span = valueAt(t, entry.valueAt);
+      const titleAr = clean(edit.titleAr != null ? edit.titleAr : (cov.title.ar ? cov.title.ar.value : ''));
+      const titleEn = clean(edit.titleEn != null ? edit.titleEn : (cov.title.en ? cov.title.en.value : ''));
+      swaps.push({ start: span.start, end: span.end, text: coverLiteral(edit.cover, titleAr, titleEn) });
+      changes.push({ id: p.id, field: 'cover', from: '', to: edit.cover.src });
+    }
+    if (edit.gallery) {
+      const g = byId.get(String(edit.id));
+      const entry = entries(t, g.span.start, g.span.end).find(e => e.key === 'gallery');
+      if (!entry) throw new Error(`no gallery block for ${p.id}`);
+      const span = valueAt(t, entry.valueAt);
+      const titleAr = clean(edit.titleAr != null ? edit.titleAr : (g.title.ar ? g.title.ar.value : ''));
+      const titleEn = clean(edit.titleEn != null ? edit.titleEn : (g.title.en ? g.title.en.value : ''));
+      swaps.push({ start: span.start, end: span.end, text: galleryLiteral(edit.gallery, titleAr, titleEn) });
+      changes.push({ id: p.id, field: 'gallery', from: '', to: String(edit.gallery.length) + ' images' });
+    }
   }
 
-  swaps.sort((a, b) => b.start - a.start);
   let out = t;
+  swaps.sort((a, b) => b.start - a.start);
   for (const s of swaps) out = out.slice(0, s.start) + s.text + out.slice(s.end);
+
+  /* ---- deletes: drop the object together with its comment ---- */
+  for (const id of deletes || []) {
+    const spans = projectSpans(out);
+    const list = readProjects(out);
+    if (spans.length <= 1) throw new Error('cannot delete the last project');
+    const i = list.findIndex(p => p.id === String(id));
+    if (i < 0) throw new Error(`unknown project: ${id}`);
+    const arrStart = out.indexOf('[', out.search(/window\.PROJECTS\s*=\s*\[/));
+    const arrEnd = out.lastIndexOf(']');
+    const obj = spans[i];
+    let after = obj.end + 1;
+    while (after < out.length && /\s/.test(out[after])) after++;
+    const comma = out[after] === ',' ? after + 1 : obj.end + 1;
+    const head = i === 0 ? out.slice(0, arrStart + 1) : out.slice(0, spans[i - 1].end + 1) + ',';
+    out = head + out.slice(comma);
+    changes.push({ id: String(id), field: 'deleted', from: list[i].title && list[i].title.ar ? list[i].title.ar.value : String(id), to: '' });
+  }
+  if (deletes && deletes.length) {
+    const tailAt = out.lastIndexOf(']');
+    const beforeTail = out.slice(0, tailAt).replace(/\s+$/, '');
+    if (beforeTail.endsWith(',')) out = beforeTail.slice(0, -1) + '\n' + out.slice(tailAt);
+  }
+
+  /* ---- adds: append a full project block before the closing bracket ---- */
+  for (const p of adds || []) {
+    const existing = readProjects(out).map(x => x.id);
+    let id = clean(p.id || slugify(p.titleEn || p.titleAr));
+    if (!id) throw new Error('project needs an id');
+    if (existing.includes(id)) throw new Error(`id already used: ${id}`);
+    const no = clean(p.no).padStart(2, '0');
+    if (!/^\d{2}$/.test(no)) throw new Error('bad order number');
+    if (!CATS.includes(clean(p.cat))) throw new Error('bad category');
+    if (!clean(p.titleAr) || !clean(p.titleEn)) throw new Error('title cannot be empty');
+    if (!p.cover || !p.cover.src) throw new Error('a cover image is required');
+    const project = { ...p, id, no, cat: clean(p.cat), titleAr: clean(p.titleAr), titleEn: clean(p.titleEn) };
+    const arrEnd = out.lastIndexOf(']');
+    const head = out.slice(0, arrEnd).replace(/[\s,]+$/, '');
+    out = head + ',\n\n' + projectComment(project) + '\n' + projectLiteral(project) + '\n' + out.slice(arrEnd);
+    changes.push({ id, field: 'added', from: '', to: project.titleAr });
+  }
+
   return { text: out, changes };
 }
 
@@ -415,7 +604,14 @@ export async function onRequestPost({ request, env }) {
     if (r.state !== 'ok') return bad('wrong passcode', 401);
 
     const edits = Array.isArray(body.edits) ? body.edits : [];
-    if (!edits.length) return bad('nothing to change');
+    const adds = Array.isArray(body.adds) ? body.adds : [];
+    const deletes = Array.isArray(body.deletes) ? body.deletes : [];
+    const files = Array.isArray(body.files) ? body.files : [];
+
+    if (!edits.length && !adds.length && !deletes.length && !files.length) return bad('nothing to change');
+    if (edits.length + adds.length + deletes.length > 40) return bad('too many changes in one go');
+    if (files.length > 14) return bad('too many images in one go');
+
     for (const e of edits) {
       for (const k of ['titleAr', 'titleEn', 'subtitleAr', 'subtitleEn']) {
         if (e[k] != null && clean(e[k]).length > MAX_TEXT) return bad(`text too long (${k})`);
@@ -423,6 +619,25 @@ export async function onRequestPost({ request, env }) {
       if (e.titleAr != null && !clean(e.titleAr)) return bad('title cannot be empty');
       if (e.titleEn != null && !clean(e.titleEn)) return bad('title cannot be empty');
     }
+    for (const a of adds) {
+      for (const k of ['titleAr', 'titleEn', 'subtitleAr', 'subtitleEn']) {
+        if (a[k] != null && clean(a[k]).length > MAX_TEXT) return bad(`text too long (${k})`);
+      }
+    }
+
+    let totalBytes = 0;
+    const newFiles = [];
+    for (const f of files) {
+      const path = String(f.path || '');
+      if (!/^assets\/img\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(path)) return bad(`bad image path: ${path}`);
+      const b64 = String(f.content || '');
+      if (!/^[A-Za-z0-9+/=]+$/.test(b64)) return bad('bad image data');
+      const bytes = Math.floor(b64.length * 3 / 4);
+      if (bytes > 3 * 1024 * 1024) return bad(`image too large: ${path}`);
+      totalBytes += bytes;
+      newFiles.push({ path, b64 });
+    }
+    if (totalBytes > 12 * 1024 * 1024) return bad('too much image data in one go');
 
     let attempt = 0;
     while (attempt < 2) {
@@ -431,28 +646,30 @@ export async function onRequestPost({ request, env }) {
       try {
         const data = await readFile(env, DATA_PATH);
         if (!data) return bad('projects.js missing in repo', 500);
-        applied = applyEdits(data.text, edits);
-        applied.sha = data.sha;
+        applied = applyEdits(data.text, edits, adds, deletes);
       } catch (e) {
         return bad(String(e.message || e), 400);
       }
+      if (!applied.changes.length) return ok({ ok: true, changed: 0, changes: [], text: applied.text });
+
+      const parts = [];
+      const nEdit = applied.changes.filter(c => !['added', 'deleted', 'cover', 'gallery'].includes(c.field)).length;
+      if (nEdit) parts.push(`${nEdit} field${nEdit > 1 ? 's' : ''}`);
+      if (applied.changes.some(c => c.field === 'cover')) parts.push('cover image');
+      if (applied.changes.some(c => c.field === 'gallery')) parts.push('gallery');
+      if (adds.length) parts.push(`+${adds.length} project${adds.length > 1 ? 's' : ''}`);
+      if (deletes.length) parts.push(`-${deletes.length} project${deletes.length > 1 ? 's' : ''}`);
+      const message = `content: ${parts.join(', ')}`;
+
       try {
-        const { text, changes } = applied;
-        const data = { sha: applied.sha };
-        if (!changes.length) return ok({ ok: true, changed: 0, changes: [], text });
-        const lines = changes.map(c => `${c.id} ${c.field}`).join(', ');
-        const res = await writeFile(env, DATA_PATH, text, data.sha,
-          `content: update ${changes.length} field${changes.length > 1 ? 's' : ''} (${lines})`);
+        const commit = await commitFiles(env, [
+          ...newFiles.map(f => ({ path: f.path, b64: f.b64 })),
+          { path: DATA_PATH, text: applied.text }
+        ], message);
         clearHits(ip);
-        return ok({
-          ok: true,
-          changed: changes.length,
-          changes,
-          commit: res.commit && { sha: res.commit.sha, url: res.commit.html_url },
-          text
-        });
+        return ok({ ok: true, changed: applied.changes.length, changes: applied.changes, commit, text: applied.text });
       } catch (e) {
-        if (e.status === 409 && attempt < 2) continue;   // file changed under us: re-read once
+        if (attempt < 2) continue;
         return bad(String(e.message || e), 502);
       }
     }
