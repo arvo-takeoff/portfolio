@@ -693,44 +693,5 @@ window.PROJECTS = [
       tools: null,
       location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
     }
-  },
-
-  /* ---------------------------------------------------------------------
-     PROJECT 15 — Test Project
-     Commercial · Test
-     --------------------------------------------------------------------- */
-  {
-    id: 'test-project',
-    no: '15',
-    cat: 'commercial',
-    status: 'published',
-    featured: false,
-    title: { ar: 'مشروع اختبار', en: 'Test Project' },
-    subtitle: { ar: 'تجاري · اختبار', en: 'Commercial · Test' },
-    cover: {
-      src: 'assets/img/p15-cover-my7p9zjn-1600.jpg',
-      srcset: 'assets/img/p15-cover-my7p9zjn-900.jpg 900w, assets/img/p15-cover-my7p9zjn-1600.jpg 1600w',
-      sizes: '(max-width: 760px) 92vw, (max-width: 1300px) 88vw, 1200px',
-      width: 1600, height: 1067,
-      alt: { ar: 'مشروع اختبار — صورة من المشروع', en: 'Test Project — project image' }
-    },
-    gallery: [
-      {
-        src: 'assets/img/p15-g1-my7pa2b7.jpg', width: 1600, height: 1067,
-        alt: { ar: 'مشروع اختبار — صورة من المشروع', en: 'Test Project — project image' }
-      }
-    ],
-    overview: {
-      ar: ['فقرة أولى للاختبار.', 'فقرة تانية.'],
-      en: ['First paragraph.', 'Second paragraph.']
-    },
-    spec: {
-      client: null,
-      year: '2026',
-      category: { ar: 'تجاري · اختبار', en: 'Commercial · Test' },
-      area: { ar: '30 م²', en: '30 m²' },
-      tools: null,
-      location: { ar: 'التجمع الخامس', en: 'Fifth Settlement' }
-    }
   }
 ];
