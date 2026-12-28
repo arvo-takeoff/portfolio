@@ -162,12 +162,12 @@ window.BRAND = {
       en: 'Master bedroom by ARVO — brown slat headboard wall and a brass chandelier'
     },
     'ex.cap.lead': { ar: 'قبل وبعد — نفس الوحدة', en: 'Before & after — the same unit' },
-    'ex.cap.1': { ar: 'صالة معيشة — تنفيذ', en: 'Living room — executed' },
-    'ex.cap.2': { ar: 'حائط التلفزيون والنجارة', en: 'TV wall and joinery' },
-    'ex.cap.3': { ar: 'منطقة السفرة', en: 'Dining area' },
-    'ex.cap.4': { ar: 'السفرة — ريل التصميم', en: 'Dining — design reel' },
+    'ex.cap.1': { ar: 'صالة المعيشة', en: 'Living room' },
+    'ex.cap.2': { ar: 'جولة في الوحدة: صالة وسفرة ومطبخ', en: 'A walk through the unit: living room, dining, kitchen' },
+    'ex.cap.3': { ar: 'حائط التلفزيون والمطبخ والسفرة', en: 'TV wall, kitchen and dining' },
+    'ex.cap.4': { ar: 'مونتاج بلوجو ARVO مع لقطات من الوحدة', en: 'ARVO logo edit with shots from the unit' },
     'ex.cap.5': { ar: 'المطبخ', en: 'Kitchen' },
-    'ex.cap.6': { ar: 'من الاسكتش للرندر', en: 'From sketch to render' },
+    'ex.cap.6': { ar: 'لقطات من الوحدة: مطبخ وسفرة وصالة', en: 'Shots from the unit: kitchen, dining, living room' },
     'ex.more.lead': { ar: 'شوف الفيديو كامل · 1:25', en: 'Watch the full clip · 1:25' },
     'ex.more.6': { ar: 'الفيديو كامل · 1:24', en: 'Full clip · 1:24' },
     'ex.play.aria': {

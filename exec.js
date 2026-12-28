@@ -1,21 +1,71 @@
-/* Execution clips: lazy source, play only while on screen, full clip in a dialog. */
+/* Execution clips: tap to play inline, full clip in a dialog.
+   Playback never depends on autoplay: any tap loads and plays, and a play
+   glyph sits over every clip that is not currently playing. */
 (function () {
   var vids = [].slice.call(document.querySelectorAll('.exec-v'));
   if (!vids.length) return;
-  var canPlay = 'IntersectionObserver' in window;
+
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var canObserve = 'IntersectionObserver' in window;
 
   function load(v) {
     if (v.dataset.src && !v.src) { v.src = v.dataset.src; v.load(); }
   }
 
-  if (canPlay) {
+  function glyphFor(v) {
+    var media = v.closest('.exec-media');            /* the lead clip */
+    if (media) return media.querySelector('.exec-play');
+
+    var wrap = v.parentNode;
+    if (!wrap.classList || !wrap.classList.contains('v-media')) {
+      wrap = document.createElement('div');
+      wrap.className = 'v-media';
+      v.parentNode.insertBefore(wrap, v);
+      wrap.appendChild(v);
+    }
+    var g = wrap.querySelector('.v-tap');
+    if (!g) {
+      g = document.createElement('span');
+      g.className = 'v-tap';
+      g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+      wrap.appendChild(g);
+    }
+    return g;
+  }
+
+  function paint(v) {
+    var g = glyphFor(v);
+    if (g) g.classList.toggle('is-off', !v.paused);
+  }
+
+  function toggle(v) {
+    if (v.paused) {
+      load(v);
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } else {
+      v.pause();
+    }
+  }
+
+  vids.forEach(function (v) {
+    glyphFor(v);
+    paint(v);
+    v.addEventListener('play', function () { paint(v); });
+    v.addEventListener('pause', function () { paint(v); });
+    v.addEventListener('ended', function () { paint(v); });
+    v.addEventListener('click', function () { toggle(v); });
+  });
+
+  /* autoplay is an extra, never the only way in: it is skipped for the lead
+     clip and whenever reduced motion is on */
+  if (canObserve) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
         if (e.intersectionRatio > 0.35) {
-          /* the lead clip stays a still poster with our own play button:
-             no autoplay, no source fetch until the dialog opens */
-          if (v.closest('.exec-lead')) return;
+          if (reduce || v.closest('.exec-lead')) return;
           load(v);
           var pr = v.play();
           if (pr && pr.catch) pr.catch(function () {});
@@ -25,13 +75,6 @@
       });
     }, { threshold: [0, 0.35, 0.75] });
     vids.forEach(function (v) { io.observe(v); });
-  } else {
-    vids.forEach(load);
-  }
-
-  /* reduced motion: show posters, no autoplay */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    vids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); });
   }
 
   /* full clip dialog */
