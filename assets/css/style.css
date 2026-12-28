@@ -1329,7 +1329,7 @@ html[lang="ar"] .exec-lead figcaption { direction: rtl; }
   background: var(--ink-2); border: 1px solid var(--line-soft);
 }
 .exec-item figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.exec-lead figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1 1 44%; min-width: 0; max-width: 42ch; margin-inline-start: auto; margin-inline-end: 0; }
+.exec-lead figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1 1 44%; min-width: 0; max-width: 42ch; margin-left: auto; margin-right: 0; }
 .exec-lead figcaption span { font-family: var(--serif, inherit); font-size: clamp(21px, 2.3vw, 30px); line-height: 1.25; color: var(--paper); }
 .exec-lead figcaption em { font-size: 11.5px; letter-spacing: .14em; }
 .exec-lead .exec-more { margin-block-start: 6px; font-size: 13px; padding-block-end: 4px; }
