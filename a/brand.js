@@ -7,7 +7,6 @@ window.BRAND = {
   name: { ar: 'عمرو عبدو', en: 'Amr Abdo' },
   waNumber: '201026831375',
   phone: '+201026831375',
-  email: 'newamr95@icloud.com',
   overrides: {
     'brand.name': { ar: 'عمرو عبدو', en: 'Amr Abdo' },
     'brand.sub': { ar: 'مصمم داخلي', en: 'Interior Designer' },

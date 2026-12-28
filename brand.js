@@ -7,7 +7,6 @@ window.BRAND = {
   name: { ar: 'ARVO', en: 'ARVO' },
   waNumber: '201132284783',
   phone: '+201132284783',
-  email: 'newamr95@icloud.com',
   overrides: {
     'brand.name': { ar: 'ARVO', en: 'ARVO' },
     'brand.sub': { ar: 'استوديو تصميم وتنفيذ', en: 'Design & build studio' },
