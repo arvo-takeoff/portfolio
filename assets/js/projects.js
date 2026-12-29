@@ -264,7 +264,7 @@ window.PROJECTS = [
       client: null,
       year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: { ar: '45 م²', en: '45 m²' },
+      area: { ar: '26 م²', en: '26 m²' },
       tools: null,
       location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
