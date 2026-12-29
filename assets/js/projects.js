@@ -648,4 +648,120 @@ window.PROJECTS = [
 
   
 
+
+  /* ---------------------------------------------------------------------
+     PROJECT 14 — Furniture pavilion (from the Behance profile)
+     A small glazed exhibition pavilion on a concrete plinth.
+     --------------------------------------------------------------------- */
+  {
+    id: 'furniture-pavilion',
+    no: '14',
+    cat: 'interior',
+    status: 'published',
+    featured: false,
+    title: { ar: 'جناح عرض أثاث', en: 'Furniture Exhibition Pavilion' },
+    subtitle: { ar: 'تجاري · جناح عرض', en: 'Commercial · Exhibition pavilion' },
+    cover: {
+      src: 'assets/img/p14-1-1600.jpg',
+      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
+      sizes: '(max-width: 760px) 92vw, 46vw',
+      width: 1600, height: 1000,
+      alt: { ar: 'جناح عرض أثاث زجاجي على قاعدة خرسانية بإطارات نحاسي ولافتة فوق المدخل', en: 'Glazed furniture pavilion on a concrete plinth with brass frames and a sign band above the entrance' }
+    },
+    gallery: [],
+    focus: { x: '50%', y: '50%', zoom: 1 },
+    overview: {
+      ar: ['جناح عرض صغير واقف على قاعدة خرسانية، واجهته زجاج على تلات جهات بإطارات نحاسي، وشريط لافتات فوق المدخل بلوجو دائري في النص وإضاءة مخفية تحت الشريط.',
+        'من جوّه، التقسيمات مخططة بلونين وأركان جلوس وترابيزات عرض، والسقف مقسوم بعروق خشب والإضاءة جاية من الكورنيش.',
+        'نفس التصميم معمول بتلات ألوان: نحاسي، أحمر، وأسود بأحمر — نفس الشكل ونفس التفاصيل، واللون هو اللي بيتغيّر.'],
+      en: ['A small exhibition pavilion standing on a concrete plinth, glazed on three sides with brass frames, and a sign band above the entrance carrying a round emblem at its centre with hidden light beneath it.',
+        'Inside, the partitions are striped in two colours with seating groups and display tables, and the ceiling is split by timber battens with light coming from the cornice.',
+        'The same design is built in three colours: brass, red, and black with red — same shape and details, only the colour changes.']
+    },
+    spec: {
+      client: null,
+      year: null,
+      category: { ar: 'تجاري · جناح عرض', en: 'Commercial · Exhibition pavilion' },
+      area: null,
+      tools: null,
+      location: null
+    }
+  },
+
+  /* ---------------------------------------------------------------------
+     PROJECT 15 — Bedroom, contemporary tone (from the Behance profile)
+     --------------------------------------------------------------------- */
+  {
+    id: 'blush-bedroom',
+    no: '15',
+    cat: 'interior',
+    status: 'published',
+    featured: false,
+    title: { ar: 'غرفة نوم — طابع معاصر', en: 'Bedroom — Contemporary' },
+    subtitle: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
+    cover: {
+      src: 'assets/img/p15-1-1600.jpg',
+      srcset: 'assets/img/p15-1-900.jpg 900w, assets/img/p15-1-1600.jpg 1600w',
+      sizes: '(max-width: 760px) 92vw, 46vw',
+      width: 1600, height: 900,
+      alt: { ar: 'غرفة نوم بحيطة وردية وظهر سرير مخمل تركواز وجدار تلفزيون بخشب ومرمر', en: 'Bedroom with a blush wall, a teal velvet headboard and a timber and marble TV wall' }
+    },
+    gallery: [],
+    focus: { x: '50%', y: '50%', zoom: 1 },
+    overview: {
+      ar: ['غرفة نوم بطابع معاصر: الحيطة ورى السرير لونها وردي هادي، وظهر السرير مخمل تركواز، والأرضية خشب دافي بيفصل بينهم.',
+        'الحيطة المقابلة جدار تلفزيون بخشب ومرمر ورفوف مضاءة من جوه، والركن فيه تسريحة بمراية دائرية وكرسي تركواز، وفيه نيشات على الحيطة بخشب ومرمر.',
+        'النحاس متكرر في الإضاءة والمقابض والساق، واللمسة الوحيدة القوية هي التركواز على الوردي.'],
+      en: ['A bedroom in a contemporary tone: the wall behind the bed is a soft blush, the headboard is teal velvet, and a warm timber floor separates them.',
+        'The opposite wall is a TV wall in timber and marble with shelves lit from inside, and the corner holds a vanity with a round mirror and a teal stool, with timber-and-marble niches on the wall.',
+        'Brass repeats in the lighting, handles and legs, and the one strong note is the teal against the blush.']
+    },
+    spec: {
+      client: null,
+      year: null,
+      category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
+      area: null,
+      tools: null,
+      location: null
+    }
+  },
+
+  /* ---------------------------------------------------------------------
+     PROJECT 16 — Hotel apartment building (from the Behance profile)
+     --------------------------------------------------------------------- */
+  {
+    id: 'hotel-apartment-building',
+    no: '16',
+    cat: 'exterior',
+    status: 'published',
+    featured: false,
+    title: { ar: 'عمارة سكني فندقي', en: 'Hotel Apartment Building' },
+    subtitle: { ar: 'خارجي · مبنى متعدد الأدوار', en: 'Exterior · Multi-storey building' },
+    cover: {
+      src: 'assets/img/p16-1-1600.jpg',
+      srcset: 'assets/img/p16-1-900.jpg 900w, assets/img/p16-1-1600.jpg 1600w',
+      sizes: '(max-width: 760px) 92vw, 46vw',
+      width: 1600, height: 900,
+      alt: { ar: 'برجين سكنيين بواجهة ألواح ذهبية وشرائح معدنية، منظر ليلي بين الأشجار', en: 'Two residential towers with gold panels and metal screens, seen at dusk between trees' }
+    },
+    gallery: [],
+    focus: { x: '50%', y: '50%', zoom: 1 },
+    overview: {
+      ar: ['برجين متلاصقين بارتفاع مختلف، الواجهة ألواح ذهبية وشرائح معدنية مثقبة بتشتغل زي ستارة شمسية، وكوبري زجاجي بيربط الاتنين في الدور العلوي.',
+        'الدور الأرضي تجاري بواجهات زجاج وممر مشاة وظل pergola، والمدخل معمول ببلاطات ضوء على الحيطة.',
+        'البورد فيه الماستر بلان والواجهات والقطاعات: المبنى متعمول على أرض فضاء محيطة، والكتل متدرجة عشان الشمس تدخل من غير ما الواجهة تسخن.'],
+      en: ['Two adjoining towers of different heights, the facade in gold panels and perforated metal screens that work as sun shading, with a glazed link bridging the two at the upper level.',
+        'The ground floor is commercial with glass shopfronts, a walking path and pergola shade, and the entrance is marked by light panels on the wall.',
+        'The board carries the master plan, elevations and sections: the building sits inside surrounding open ground, and the masses step back so daylight enters without the facade overheating.']
+    },
+    spec: {
+      client: null,
+      year: null,
+      category: { ar: 'خارجي · تصميم معماري', en: 'Exterior · Architectural design' },
+      area: null,
+      tools: null,
+      location: null
+    }
+  },
+
 ];
