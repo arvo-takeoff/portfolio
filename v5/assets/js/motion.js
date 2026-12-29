@@ -91,6 +91,7 @@
       .to('.hero h1.name span', { yPercent: 0, opacity: 1, duration: 1.1, stagger: .12, ease: 'power3.out' }, 1.45)
       .add(countUp, 1.5);
     gsap.set(doors, { pointerEvents: 'none' });
+    gsap.delayedCall(2.3, function () { ScrollTrigger.refresh(); });
   }
 
   var isSmall = window.matchMedia('(max-width: 760px)').matches;
@@ -141,7 +142,7 @@
   gsap.utils.toArray('.sec-head, .card, .page h1, .page h2, .prof, .tl li, .tools li, .spec div, .gal img, .cover').forEach(function (el) {
     gsap.from(el, {
       y: 26, opacity: 0, duration: .9, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true, invalidateOnRefresh: true }
     });
   });
 
