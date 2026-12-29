@@ -60,7 +60,7 @@
   }
 
   function renderScenes() {
-    root.innerHTML = P.map(function (p, i) {
+    root.innerHTML = '<div class="stage" id="stage"><div class="stage-fix">' + P.map(function (p, i) {
       var c = p.cover || {};
       var src = c.src ? '../' + c.src : '';
       var srcset = c.srcset ? c.srcset.split(',').map(function (s) {
@@ -70,10 +70,11 @@
       var f = p.focus || {};
       var fpos = (f.x || '50%') + ' ' + (f.y || '50%');
       var style = ' style="object-position:' + fpos + ';--o:' + fpos + ';--z:' + (f.zoom || 1) + '"';
+      var stand = srcset ? '../' + srcset.split(' ')[0] : src;
       return '<section class="scene place" id="p-' + esc(p.id) + '" data-no="' + esc(p.no) + '">' +
-        '<div class="scene-media"><img src="' + esc(src) + '"' + (srcset ? ' srcset="' + esc(srcset) + '"' : '') +
+        '<div class="scene-media" style="background-image:url(' + esc(stand) + ');background-position:' + fpos + '"><img src="' + esc(src) + '"' + (srcset ? ' srcset="' + esc(srcset) + '"' : '') +
           ' sizes="100vw" width="' + (c.width || 1600) + '" height="' + (c.height || 1000) + '" alt="' + esc(alt) + '"' + style +
-          ' loading="' + (i < 3 ? 'eager' : 'lazy') + '" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" decoding="async"></div>' +
+          ' loading="eager" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" decoding="async"></div>' +
         '<div class="veil"></div>' +
         '<div class="place-copy">' +
           '<div class="place-no" dir="ltr">' + esc(p.no) + ' <i>/</i> ' + String(P.length).padStart(2, '0') + '</div>' +
@@ -82,56 +83,83 @@
           '<a class="place-open" href="../project.html?id=' + encodeURIComponent(p.id) + '">' +
             (lang === 'ar' ? 'دخول المشروع' : 'Enter the project') + '</a>' +
         '</div></section>';
-    }).join('');
+    }).join('') + '<i class="wipe-line" aria-hidden="true"></i></div></div>';
     collect();
   }
 
   /* ── scrubbed depth ──────────────────────────────────────────── */
   var scenes = [], vh = window.innerHeight, px = 0, py = 0, tx = 0, ty = 0;
 
+  var stage = null, stageTop = 0, slot = 1000, wline = null;
+
   function collect() {
-    scenes = Array.prototype.map.call(document.querySelectorAll('.scene'), function (el) {
-      return { el: el, media: el.querySelector('.scene-media'), veil: el.querySelector('.veil'),
+    stage = document.getElementById('stage');
+    wline = document.querySelector('.wipe-line');
+    scenes = Array.prototype.map.call(document.querySelectorAll('.stage .scene'), function (el, i) {
+      return { el: el, i: i, media: el.querySelector('.scene-media'), veil: el.querySelector('.veil'),
         img: el.querySelector('.scene-media img, .scene-media video'),
         copy: el.querySelector('.place-copy'), title: el.querySelector('.place-title span'),
-        top: 0, h: 0, on: true };
+        on: true, clip: -1 };
     });
     measure();
   }
+  /* every project owns one slot of scroll inside a pinned stage, so the screen
+     is always one full photograph — a panel never arrives half-empty */
   function measure() {
     vh = window.innerHeight;
-    var y = window.scrollY || document.documentElement.scrollTop;
-    scenes.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.top = r.top + y; s.h = s.el.offsetHeight || vh; });
+    slot = vh * 1.25;
+    if (!stage) return;
+    stage.style.height = (scenes.length * slot) + 'px';
+    stageTop = stage.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop);
   }
   function paint() {
     var y = window.scrollY || document.documentElement.scrollTop;
     px += (tx - px) * .07; py += (ty - py) * .07;
+    var cur = Math.max(0, Math.min(scenes.length - 1, Math.round((y - stageTop) / slot)));
     for (var i = 0; i < scenes.length; i++) {
       var s = scenes[i];
-      var t = (y - s.top) / (s.h || vh);
-      if (t < -1.1 || t > 1.1) { if (s.on) { s.on = false; s.el.style.visibility = 'hidden'; } continue; }
+      var t = (y - stageTop) / slot - s.i;
+      if (t < -1.3 || t > .9) {
+        if (s.on) { s.on = false; s.el.style.visibility = 'hidden'; }
+        continue;
+      }
       if (!s.on) { s.on = true; s.el.style.visibility = 'visible'; }
       if (reduce) continue;
-      var inP = Math.min(1, Math.max(0, 1 + t));
-      var outP = Math.min(1, Math.max(0, t));
-      var scale = t < 0 ? .86 + .14 * inP : 1 - .14 * outP;
-      var shift = t < 0 ? (1 - inP) * 7 : outP * 5;
-      var fade = t < 0 ? .25 + .75 * inP : 1 - .6 * outP;
-      var blur = t < 0 ? (1 - inP) * 7 : outP * 6;
-      var m = 'translate3d(0,' + shift.toFixed(3) + '%,0) scale(' + scale.toFixed(4) + ')';
-      s.media.style.transform = m;
-      s.media.style.filter = blur > .15 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-      s.media.style.opacity = fade.toFixed(3);
-      if (s.veil) s.veil.style.opacity = (.4 + .6 * (1 - Math.min(1, Math.abs(t)))).toFixed(3);
+
+      /* the arriving photograph rises behind a clean edge: the screen keeps a
+         full image at every scroll position, never a flat empty band */
+      var e = Math.min(1, Math.max(0, (t + .5) / .5));
+      var q = e * e * (3 - 2 * e);
+      var clip = t < 0 ? (1 - q) * 100 : 0;
+      if (Math.abs(clip - s.clip) > .02) {
+        s.clip = clip;
+        s.el.style.clipPath = clip > .02 ? 'inset(' + clip.toFixed(2) + '% 0 0 0)' : 'none';
+      }
+      if (wline && t < 0 && t > -.5) {
+        wline.style.top = ((1 - q) * vh).toFixed(1) + 'px';
+        wline.style.opacity = (Math.sin(Math.PI * q) * .9).toFixed(3);
+      } else if (wline && t >= 0 && t < .02) { wline.style.opacity = '0'; }
+      var scale = 1.24 - .24 * q;
+      var shift = -(1 - q) * 10;
+      s.media.style.transform = 'translate3d(0,' + shift.toFixed(2) + '%,0) scale(' + scale.toFixed(4) + ')';
+      s.media.style.filter = q > .985 ? 'none' : 'blur(' + ((1 - q) * 2.6).toFixed(2) + 'px)';
+      s.media.style.opacity = '1';
+
+      if (s.veil) s.veil.style.opacity = (.35 + .65 * q).toFixed(3);
       if (s.copy) {
-        s.copy.style.transform = 'translate3d(0,' + (-t * 26).toFixed(2) + 'px,0)';
-        s.copy.style.opacity = (t < 0 ? .12 + .88 * inP : 1 - .9 * outP).toFixed(3);
+        var co = t <= 0 ? Math.min(1, Math.max(0, (e - .55) / .35)) : Math.max(0, 1 - t / .3);
+        s.copy.style.transform = 'translate3d(0,' + ((1 - co) * 26).toFixed(2) + 'px,0)';
+        s.copy.style.opacity = co.toFixed(3);
       }
       if (s.title) {
-        var rv = Math.min(1, Math.max(0, (inP - .15) / .7));
+        var rv = Math.min(1, Math.max(0, (e - .5) / .42));
         s.title.style.transform = 'translate3d(0,' + ((1 - rv) * 105).toFixed(2) + '%,0)';
       }
       if (s.img) { s.img.style.setProperty('--px', (px * 9).toFixed(2) + 'px'); s.img.style.setProperty('--py', (py * 9).toFixed(2) + 'px'); }
+    }
+    if (hudNo) {
+      var el = scenes[cur] && scenes[cur].el.getAttribute('data-no');
+      if (el && hudNo.textContent !== el) hudNo.textContent = el;
     }
   }
 
@@ -140,15 +168,6 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var y = window.scrollY || document.documentElement.scrollTop;
     if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
-    var mid = y + window.innerHeight * .5;
-    for (var i = 0; i < scenes.length; i++) {
-      var s = scenes[i];
-      if (s.el.id.indexOf('p-') !== 0) continue;
-      if (mid >= s.top && mid < s.top + s.h) {
-        if (hudNo && hudNo.textContent !== s.el.getAttribute('data-no')) hudNo.textContent = s.el.getAttribute('data-no');
-        break;
-      }
-    }
     paint();
   }
   window.addEventListener('scroll', function () {
@@ -222,10 +241,31 @@
 
   applyLang();
   if (hudTotal) hudTotal.textContent = String(P.length).padStart(2, '0');
-  // loading: out as soon as the first photograph is decoded, or 1.2 s at worst
-  var first = root.querySelector('.scene-media img');
-  var ready = function () { setTimeout(begin, 260); };
-  if (first && first.decode) { first.decode().then(ready).catch(ready); } else { setTimeout(begin, 700); }
-  setTimeout(begin, 1200);
   onScroll();
+
+  /* ── nothing moves before every photograph is in memory ───────── */
+  var bar = document.querySelector('.load-bar i');
+  var imgs = Array.prototype.slice.call(root.querySelectorAll('.scene-media img'));
+  var done = 0, total = imgs.length, started = false;
+  var startOnce = function () {
+    if (started) return; started = true;
+    setTimeout(begin, 220);
+  };
+  var one = function (im) {
+    return new Promise(function (res) {
+      var finish = function () {
+        im.classList.add('is-ready');
+        done++;
+        if (bar) bar.style.width = Math.round((done / total) * 100) + '%';
+        res();
+      };
+      if (im.complete && im.naturalWidth) { if (im.decode) im.decode().then(finish).catch(finish); else finish(); }
+      else {
+        im.addEventListener('load', function () { if (im.decode) im.decode().then(finish).catch(finish); else finish(); }, { once: true });
+        im.addEventListener('error', finish, { once: true });
+      }
+    });
+  };
+  Promise.all(imgs.map(one)).then(startOnce);
+  setTimeout(startOnce, 6000);   // never hold the page hostage to a slow photograph
 })();
