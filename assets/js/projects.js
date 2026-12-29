@@ -220,9 +220,9 @@ window.PROJECTS = [
   },
 
     /* ---------------------------------------------------------------------
-     PROJECT 05 — One Apartment, Two Rooms
-     A bedroom with a study corner and a children's room in the same flat,
-     held together by one palette, one ceiling detail and one chandelier.
+     PROJECT 05 — Bedroom with a Study Corner
+     One 26 m² room holding sleeping and study together, with a built-in
+     wardrobe, a slatted study wall and one white chandelier.
      --------------------------------------------------------------------- */
   {
     id: 'bedroom-study',
@@ -230,20 +230,20 @@ window.PROJECTS = [
     cat: 'residential',
     status: 'published',
     featured: false,
-    title: { ar: 'شقة — غرفة نوم وغرفة أطفال', en: 'Apartment — Bedroom & Kids\' Room' },
-    subtitle: { ar: 'سكني · غرفتان في وحدة واحدة', en: 'Residential · Two rooms, one unit' },
+    title: { ar: 'غرفة نوم بركن دراسة', en: 'Bedroom with a Study Corner' },
+    subtitle: { ar: 'سكني · نوم ودراسة', en: 'Residential · Bedroom & study' },
     cover: {
       src: 'assets/img/p14-1-1600.jpg',
       srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 1759,
-      alt: { ar: 'غرفة أطفال بسريرين برأس مقوّس، حيطة شرائح خشب داكنة ونجفة بيضاء كبيرة', en: 'Children\'s room with twin arched-headboard beds, a dark timber slat wall and a large white chandelier' }
+      alt: { ar: 'غرفة نوم برأس مقوّس على حيطة شرائح خشب داكنة ونجفة بيضاء كبيرة', en: 'Bedroom with an arched headboard against a dark timber slat wall and a large white chandelier' }
     },
     gallery: [
       {
         src: 'assets/img/p05-1-1600.jpg', width: 1500, height: 1650,
-        alt: { ar: 'غرفة النوم: السرير والمكتب تحت الشباك في مشهد واحد', en: 'The bedroom: bed and desk under the window in one view' },
-        caption: { ar: 'غرفة النوم — السرير والمكتب', en: 'Bedroom — bed and desk' }
+        alt: { ar: 'السرير والمكتب تحت الشباك في مشهد واحد', en: 'The bed and the desk under the window in one view' },
+        caption: { ar: 'السرير والمكتب', en: 'Bed and desk' }
       },
       {
         src: 'assets/img/p05-2-1600.jpg', width: 1500, height: 1650,
@@ -252,13 +252,13 @@ window.PROJECTS = [
       },
       {
         src: 'assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
-        alt: { ar: 'غرفة الأطفال: الخزانة البيضاء برفوف مفتوحة والمكتب تحت الشباك', en: 'The children\'s room: white wardrobe with open shelves and the desk under the window' },
-        caption: { ar: 'غرفة الأطفال — الخزانة وركن الدراسة', en: 'Children\'s room — wardrobe and study corner' }
+        alt: { ar: 'الخزانة المدمجة برفوف مفتوحة والمكتب تحت الشباك', en: 'The built-in wardrobe with open shelves and the desk under the window' },
+        caption: { ar: 'الخزانة والرفوف', en: 'Wardrobe and shelves' }
       }
     ],
     overview: {
-      ar: ['الوحدة فيها غرفتين، والاتنين متعملين على نفس اللغة: نفس الخامات الفاتحة، ونفس تفصيلة السقف الجبس بالإضاءة المخفية، ونفس النجفة البيضاء الكبيرة — عشان يتحسّوا امتداد لبعض ومش غرفتين من مشروعين.', 'غرفة النوم بتجمع النوم والدراسة في مساحة واحدة من غير ما تبان مقسومة: السرير في النص، والمكتب تحت الشباك على نفس الحيطة، وركن دراسة بحيطة شرائح وخزانة كبيرة مدمجة على الحيطة المقابلة. الخامات كلها فاتحة — أبيض، بيج، خشب فاتح — والشرائح الرأسية في حيطة المكتب بتدي عمق من غير ما تزحم.', 'غرفة الأطفال معمولة لطفلين: سريرين متقابلين برأس مقوّس، بينهم وحدة تخزين صغيرة ومرآة مقوّسة، وحيطة السرير بشرائح خشب داكنة بتجمع السريرين في كتلة واحدة. الخزانة البيضاء مدمجة على الحيطة بطولها وبرفوف مفتوحة بعلامات، والمكتبين تحت الشبابيك على الجانبين، والنجفة البيضاء هي نقطة التركيز الوحيدة في السقف.'],
-      en: ['The flat holds two rooms, both drawn in the same language: the same pale materials, the same plaster ceiling with hidden lighting, the same large white chandelier — so they read as one place rather than two separate projects.', 'The bedroom holds sleeping and study in one space without feeling divided: the bed at the centre, the desk under the window on the same wall, and a study corner with a slatted wall and a large built-in wardrobe on the opposite wall. Every material is pale — white, beige, light wood — and the vertical slats behind the desk add depth without clutter.', 'The children\'s room is made for two children: twin beds facing each other with arched upholstered headboards, a small shared storage unit and an arched mirror between them, and a dark timber slat wall that gathers both beds into one mass. The white wardrobe runs the full length of the wall with open labelled shelves, the two desks sit under the windows on either side, and the white chandelier is the only focal point in the ceiling.']
+      ar: ['الغرفة ٢٦ م² وبتشيل النوم والدراسة مع بعض من غير ما تبان مقسومة: السرير على حيطة شرائح خشب داكنة برأس مقوّس، والمرآة المقوّسة جنبه، والمكتب الطويل تحت الشباك على الحيطة اللي قصاده.', 'ركن الدراسة بياخد حيطة شرائح كاملة وخزانة مدمجة بطول الحيطة المقابلة، برفوف مفتوحة بعلامات عشان كل حاجة تبقى في مكانها. الخامات كلها فاتحة — أبيض، بيج، خشب فاتح — عشان المساحة تبان أوسع.', 'الإضاءة مخفية في السقف الجبس، والنجفة البيضاء الكبيرة هي نقطة التركيز الوحيدة، والساعة الدائرية واللمبة بيعملوا النقط الصغيرة. الخزانة مدمجة في الحيطة بنفس لون الجدار فمش باينة كقطعة زيادة — وده اللي بيخلي الغرفة تفضل مرتبة.'],
+      en: ['The room is 26 m² and holds sleeping and study together without feeling divided: the bed sits against a dark timber slat wall with an arched upholstered headboard, an arched mirror beside it, and the long desk runs under the window on the wall opposite.', 'The study corner takes a full slatted wall and a built-in wardrobe the length of the opposite wall, with open labelled shelves so everything has a place. Every material is pale — white, beige, light wood — so the space reads wider.', 'The lighting is hidden in the plaster ceiling, the large white chandelier is the only focal point, and the round clock and the desk lamp carry the small ones. The wardrobe is built into the wall in the wall\'s own tone, so it does not read as an added object — which is what keeps the room tidy.']
     },
     spec: {
       client: null,
