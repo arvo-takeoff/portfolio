@@ -18,6 +18,9 @@
      subtitle  short category line under the card title, {ar, en}
      cover     image object: src, srcset, sizes, width, height, alt{ar,en}
      gallery   array of {src, width, height, alt{ar,en}, caption{ar,en}}
+     focus     optional, for the full-screen scenes only: {x, y, zoom} — the
+               point of the photo that must stay in frame when it is cropped
+               to a phone screen, e.g. { x: '30%', y: '100%', zoom: 1.3}.
      overview  paragraphs describing the design IDEA (not the objects), {ar:[..], en:[..]}
      spec      client / year / area / tools / location — leave null to print "—".
                category is a {ar,en} label and is safe to fill.
@@ -90,13 +93,8 @@ window.PROJECTS = [
       width: 1600, height: 1187,
       alt: { ar: 'صالة معيشة بكنبة خضرا منحنية، لمبة قوس سودا، ترابيزة خشب دائرية وسجادة رمادية على باركيه', en: 'Living room with a curved green sofa, black arc floor lamp, round wooden coffee table and grey rug on parquet' }
     },
-    gallery: [
-      {
-        src: 'assets/img/p02-1-1600.jpg', width: 1600, height: 1187,
-        alt: { ar: 'الرندر الكامل للصالة: الكنبة الخضرا والحيطة الترابية واللمبة القوس', en: 'Full render of the living room: green sofa, earth-toned wall and arc lamp' },
-        caption: { ar: 'الرندر الكامل — الكنبة والحيطة واللمبة', en: 'Full render — sofa, wall and lamp' }
-      }
-    ],
+    gallery: [],
+    focus: { x: '30%', y: '100%', zoom: 1.3 },
     overview: {
       ar: ['الصالة بتشتغل على كتلة واحدة لونية: كنبة خضرا منحنية بتمسك العين من أول لحظة، وراها حيطة فاضية بلون ترابي دافي — الفراغ حوالين الكنبة هو اللي بيديها وزنها.', 'الإضاءة كلها جاية من مصدر واحد منخفض: لمبة قوس سودا رفيعة رأسها بيطل على الكنبة، فالضوء بيقع من فوق والظل بيتجمّع تحتها. الخشب الداكن في الترابيزة والطربيزة الجانبية بيوازن الأخضر، والسجادة الرمادية بتفصل الكنبة عن الباركيه.', 'كل الاختيارات منحنية وناعمة — الكنبة، الترابيزة الدائرية، قاعدة اللمبة — عشان الصالة تفضل هادية ومفيش خط حاد ينافس الكنبة.'],
       en: ['The living room works around a single colour mass: a curved green sofa takes the eye first, set against a warm earth-toned wall left almost bare — the space around it is what gives it weight.', 'All the light comes from one low source: a slim black arc lamp whose shade reaches over the sofa, so light falls from above and shadow gathers underneath. Dark wood in the coffee table and the side table balances the green, and the grey rug separates the sofa from the parquet.', 'Every choice is curved and soft — the sofa, the round table, the lamp base — so the room stays calm and nothing sharp competes with the sofa.']
@@ -221,9 +219,10 @@ window.PROJECTS = [
     }
   },
 
-  /* ---------------------------------------------------------------------
-     PROJECT 05 — Bedroom with a Study Corner
-     A bedroom and a study corner sharing one wall, in pale materials.
+    /* ---------------------------------------------------------------------
+     PROJECT 05 — One Apartment, Two Rooms
+     A bedroom with a study corner and a children's room in the same flat,
+     held together by one palette, one ceiling detail and one chandelier.
      --------------------------------------------------------------------- */
   {
     id: 'bedroom-study',
@@ -231,36 +230,41 @@ window.PROJECTS = [
     cat: 'residential',
     status: 'published',
     featured: false,
-    title: { ar: 'غرفة نوم بركن دراسة', en: 'Bedroom with a Study Corner' },
-    subtitle: { ar: 'سكني · نوم ودراسة', en: 'Residential · Bedroom & study' },
+    title: { ar: 'شقة — غرفة نوم وغرفة أطفال', en: 'Apartment — Bedroom & Kids\' Room' },
+    subtitle: { ar: 'سكني · غرفتان في وحدة واحدة', en: 'Residential · Two rooms, one unit' },
     cover: {
-      src: 'assets/img/p05-1-1600.jpg',
-      srcset: 'assets/img/p05-1-900.jpg 900w, assets/img/p05-1-1600.jpg 1500w',
+      src: 'assets/img/p14-1-1600.jpg',
+      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
-      width: 1500, height: 1650,
-      alt: { ar: 'غرفة نوم فاتحة بسرير ومكتب تحت الشباك ونجفة أصداف بيضاء', en: 'Pale bedroom with a bed, a desk under the window and a white shell chandelier' }
+      width: 1600, height: 1759,
+      alt: { ar: 'غرفة أطفال بسريرين برأس مقوّس، حيطة شرائح خشب داكنة ونجفة بيضاء كبيرة', en: 'Children\'s room with twin arched-headboard beds, a dark timber slat wall and a large white chandelier' }
     },
     gallery: [
       {
         src: 'assets/img/p05-1-1600.jpg', width: 1500, height: 1650,
-        alt: { ar: 'السرير والمكتب تحت الشباك في مشهد واحد', en: 'Bed and desk under the window in one view' },
-        caption: { ar: 'السرير والمكتب', en: 'Bed and desk' }
+        alt: { ar: 'غرفة النوم: السرير والمكتب تحت الشباك في مشهد واحد', en: 'The bedroom: bed and desk under the window in one view' },
+        caption: { ar: 'غرفة النوم — السرير والمكتب', en: 'Bedroom — bed and desk' }
       },
       {
         src: 'assets/img/p05-2-1600.jpg', width: 1500, height: 1650,
         alt: { ar: 'ركن الدراسة: مكتب طويل وخزانة مدمجة وحيطة شرائح وساعة دائرية', en: 'Study corner: long desk, built-in wardrobe, slatted wall and round clock' },
         caption: { ar: 'ركن الدراسة والخزانة', en: 'Study corner and wardrobe' }
+      },
+      {
+        src: 'assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
+        alt: { ar: 'غرفة الأطفال: الخزانة البيضاء برفوف مفتوحة والمكتب تحت الشباك', en: 'The children\'s room: white wardrobe with open shelves and the desk under the window' },
+        caption: { ar: 'غرفة الأطفال — الخزانة وركن الدراسة', en: 'Children\'s room — wardrobe and study corner' }
       }
     ],
     overview: {
-      ar: ['الغرفة بتجمع النوم والدراسة في مساحة واحدة من غير ما تبان مقسومة: السرير في النص، والمكتب تحت الشباك على نفس الحيطة، وركن دراسة بحيطة شرائح وخزانة كبيرة على الحيطة المقابلة.', 'الخامات كلها فاتحة — أبيض، بيج، خشب فاتح — عشان المساحة تبان أوسع، والشرائح الرأسية في حيطة المكتب بتدي عمق من غير ما تزحم. الإضاءة مخفية في الأسقف الجبس، ولمبة مكتب واحدة والساعة الدائرية بيعملوا نقط التركيز.', 'الخزانة مدمجة في الحيطة بنفس لون الجدار، فمش باينة كقطعة زيادة — ده اللي بيخلي الغرفة الصغيرة تفضل مرتبة.'],
-      en: ['The room holds sleeping and study in one space without feeling divided: the bed at the centre, the desk under the window on the same wall, and a study corner with a slatted wall and a large wardrobe on the opposite wall.', 'Every material is pale — white, beige, light wood — so the room reads wider, and the vertical slats behind the desk add depth without clutter. The lighting is hidden in the plaster ceiling, while a single desk lamp and the round clock carry the focal points.', 'The wardrobe is built into the wall in the same tone as the wall itself, so it does not read as an added object — which is what keeps a small room tidy.']
+      ar: ['الوحدة فيها غرفتين، والاتنين متعملين على نفس اللغة: نفس الخامات الفاتحة، ونفس تفصيلة السقف الجبس بالإضاءة المخفية، ونفس النجفة البيضاء الكبيرة — عشان يتحسّوا امتداد لبعض ومش غرفتين من مشروعين.', 'غرفة النوم بتجمع النوم والدراسة في مساحة واحدة من غير ما تبان مقسومة: السرير في النص، والمكتب تحت الشباك على نفس الحيطة، وركن دراسة بحيطة شرائح وخزانة كبيرة مدمجة على الحيطة المقابلة. الخامات كلها فاتحة — أبيض، بيج، خشب فاتح — والشرائح الرأسية في حيطة المكتب بتدي عمق من غير ما تزحم.', 'غرفة الأطفال معمولة لطفلين: سريرين متقابلين برأس مقوّس، بينهم وحدة تخزين صغيرة ومرآة مقوّسة، وحيطة السرير بشرائح خشب داكنة بتجمع السريرين في كتلة واحدة. الخزانة البيضاء مدمجة على الحيطة بطولها وبرفوف مفتوحة بعلامات، والمكتبين تحت الشبابيك على الجانبين، والنجفة البيضاء هي نقطة التركيز الوحيدة في السقف.'],
+      en: ['The flat holds two rooms, both drawn in the same language: the same pale materials, the same plaster ceiling with hidden lighting, the same large white chandelier — so they read as one place rather than two separate projects.', 'The bedroom holds sleeping and study in one space without feeling divided: the bed at the centre, the desk under the window on the same wall, and a study corner with a slatted wall and a large built-in wardrobe on the opposite wall. Every material is pale — white, beige, light wood — and the vertical slats behind the desk add depth without clutter.', 'The children\'s room is made for two children: twin beds facing each other with arched upholstered headboards, a small shared storage unit and an arched mirror between them, and a dark timber slat wall that gathers both beds into one mass. The white wardrobe runs the full length of the wall with open labelled shelves, the two desks sit under the windows on either side, and the white chandelier is the only focal point in the ceiling.']
     },
     spec: {
       client: null,
       year: '2026',
       category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: { ar: '26 م²', en: '26 m²' },
+      area: { ar: '45 م²', en: '45 m²' },
       tools: null,
       location: { ar: '٦ أكتوبر', en: '6th of October' }
     }
@@ -534,13 +538,8 @@ window.PROJECTS = [
       width: 1600, height: 1000,
       alt: { ar: 'صالة استقبال كبيرة بحوائط زيتوني داكنة وشرائح ذهبية، نجفة كريستال، كنبة بيج ومقعد أحمر مخمل', en: 'Grand salon with dark olive walls and gold fins, a crystal chandelier, beige sofa and a red velvet chair' }
     },
-    gallery: [
-      {
-        src: 'assets/img/p11-1-1600.jpg', width: 1600, height: 1000,
-        alt: { ar: 'الصالة كاملة: الشرائح الذهبية والنجفة والجدارية', en: 'The full salon: gold fins, chandelier and mural' },
-        caption: { ar: 'الصالة كاملة', en: 'The salon' }
-      }
-    ],
+    gallery: [],
+    focus: { x: '50%', y: '50%', zoom: 1 },
     overview: {
       ar: ['الصالة الكبيرة بتستخدم الارتفاع: حوائط داكنة بلون زيتوني، وشرائح ذهبية طويلة من الأرض للسقف، ونجفة كريستال كبيرة في النص — الحجم هو الفكرة.', 'الكنب بيج فاتح ومقعد واحد أحمر غامق هو نقطة اللون الوحيدة، والمرمر في الأرضية والسجادة الفاتحة بيعكسوا الضوء ويخلّوا المكان مش مظلم رغم الحوائط الغامقة. جدارية كبيرة على الحيطة بتعمل خلفية هادية للصالة كلها.', 'الشرائح الذهبية مش زخرفة: هي اللي بتحمل الإضاءة وتعمل خطوط رأسية بتقصّر المسافة البصرية وتخلي السقف يبان أعلى.'],
       en: ['The salon uses its height: dark olive walls, tall gold fins running from floor to ceiling, and one large crystal chandelier at the centre — scale is the idea.', 'The seating is pale beige and a single deep red chair is the only colour note; the marble floor and the pale rug bounce light, so the room is not dark despite the deep walls. A large mural panel gives the whole space a quiet backdrop.', 'The gold fins are not ornament: they carry the lighting and draw vertical lines that stretch the space and make the ceiling read higher.']
@@ -629,13 +628,8 @@ window.PROJECTS = [
       width: 1600, height: 1000,
       alt: { ar: 'شاليه خارجي بكتلة بيضاء، برجولة وشرائح خشب، حمام سباحة وأرضية خشب وديك', en: 'Chalet exterior with a white volume, timber screen, swimming pool and timber deck' }
     },
-    gallery: [
-      {
-        src: 'assets/img/p13-1-1600.jpg', width: 1600, height: 1000,
-        alt: { ar: 'الشاليه وحمام السباحة والديك الخشبي', en: 'The chalet with the pool and timber deck' },
-        caption: { ar: 'الشاليه والحديقة', en: 'Chalet and garden' }
-      }
-    ],
+    gallery: [],
+    focus: { x: '25%', y: '55%', zoom: 1 },
     overview: {
       ar: ['الشاليه مبني ككتلة بيضاء بسيطة، والتفاصيل هي اللي بتفرقها: شريط حجر داكن على الواجهة، برجولة خشب على البلكونة، وشرائح رأسية على النافذة، وسور زجاج شفاف على حمام السباحة.', 'الأرضية حوالين الحمام خشب دافي بيدخل جوه البيت من غير قطع، والنباتات محيطة بالحدود عشان تدي خصوصية من غير سور عالي. الألوان محدودة: أبيض، خشب، وأخضر — عشان المية تبقى هي نقطة اللون الوحيدة.', 'الفرق بين الكتلة البيضاء والخشب هو اللي بيعمل التباين، والنتيجة إن الواجهة بتبان هادية من بره ومفتوحة من جوه.'],
       en: ['The chalet is built as a plain white volume, and the details are what separate it: a dark stone strip on the facade, a timber pergola on the balcony, vertical slats over a window, and a frameless glass edge at the pool.', 'The deck around the pool is warm timber that runs into the house without a break, and planting sits on the boundaries to give privacy without a high wall. The palette is limited to white, timber and green — so the water stays the only colour note.', 'The contrast between the white mass and the timber does the work, and the result reads calm from the street and open from inside.']
@@ -650,48 +644,6 @@ window.PROJECTS = [
     }
   },
 
-  /* ---------------------------------------------------------------------
-     PROJECT 14 — Children's Bedroom with Twin Beds & Study
-     Children's bedroom for two: twin beds, arched headboards, slat wall, built-in study.
-     --------------------------------------------------------------------- */
-  {
-    id: 'kids-bedroom',
-    no: '14',
-    cat: 'residential',
-    status: 'published',
-    featured: false,
-    title: { ar: 'غرفة أطفال', en: 'Kids\' Bedroom' },
-    subtitle: { ar: 'سكني · غرفة أطفال', en: 'Residential · Children\'s room' },
-    cover: {
-      src: 'assets/img/p14-1-1600.jpg',
-      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
-      sizes: '(max-width: 760px) 92vw, 46vw',
-      width: 1600, height: 1759,
-      alt: { ar: 'غرفة أطفال بسريرين برأس مقوّس، حيطة شرائح خشب، خزانة بيضاء مدمجة ونجفة بيضاء كبيرة', en: 'Children\'s bedroom with twin arched-headboard beds, timber slat wall, built-in white wardrobe and a large white chandelier' }
-    },
-    gallery: [
-      {
-        src: 'assets/img/p14-1-1600.jpg', width: 1600, height: 1759,
-        alt: { ar: 'السريران والحيطة الخشبية والمرآة المقوّسة بينهم', en: 'The two beds, timber wall and arched mirror between them' },
-        caption: { ar: 'السريران والحيطة الخشبية', en: 'Beds and timber wall' }
-      },
-      {
-        src: 'assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
-        alt: { ar: 'الخزانة البيضاء برفوف مفتوحة ومكتب تحت الشباك', en: 'White wardrobe with open shelves and a desk under the window' },
-        caption: { ar: 'الخزانة وركن الدراسة', en: 'Wardrobe and study corner' }
-      }
-    ],
-    overview: {
-      ar: ['الغرفة معمولة لطفلين في نفس المساحة: سريرين متقابلين برأس مقوّس، بينهم وحدة تخزين صغيرة ومرآة مقوّسة، وحيطة السرير بشرائح خشب داكنة بتجمع السريرين في كتلة واحدة.', 'الحوائط الباقية فاتحة، والخزانة البيضاء مدمجة على الحيطة بطولها، وفيها رفوف مفتوحة بعلامات (أفلام/ألعاب) عشان كل حاجة تبقى في مكانها. المكتبين تحت الشبابيك على الجانبين، والنجفة البيضاء الكبيرة هي نقطة التركيز الوحيدة في السقف.', 'اللون محصور في الأبيض والبيج والبني الفاتح، واللوحات بإطارات خشب فاتح بتدي شخصية من غير ما تزحم الغرفة.'],
-      en: ['The room is made for two children in one space: twin beds facing each other with arched upholstered headboards, a small shared storage unit and an arched mirror between them, and a dark timber slat wall that gathers both beds into one mass.', 'The remaining walls stay pale, and the white wardrobe runs the full length of the wall with open labelled shelves (films, toys) so everything has a place. The two desks sit under the windows on either side, and the large white chandelier is the only focal point in the ceiling.', 'Colour is held to white, beige and pale brown, and framed art in pale wood gives character without crowding the room.']
-    },
-    spec: {
-      client: null,
-      year: '2026',
-      category: { ar: 'سكني · تصميم داخلي', en: 'Residential · Interior design' },
-      area: { ar: '19 م²', en: '19 m²' },
-      tools: null,
-      location: { ar: 'المعادي، القاهرة', en: 'Maadi, Cairo' }
-    }
-  }
+  
+
 ];
