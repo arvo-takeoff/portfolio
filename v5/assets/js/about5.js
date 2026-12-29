@@ -43,7 +43,12 @@
   if (list && F.contact) {
     var rows = [];
     if (F.contact.email) rows.push(['email', '<a href="mailto:' + esc(F.contact.email) + '">' + esc(F.contact.email) + '</a>']);
-    if (F.contact.phone) rows.push(['phone', '<a href="tel:' + esc(F.contact.phone) + '" dir="ltr">' + esc(F.contact.phone) + '</a>']);
+    if (F.contact.phone) {
+      var waDigits = String(F.contact.phone).replace(/[^\d]/g, '').replace(/^0+/, '');
+      var waNum = waDigits.indexOf('20') === 0 ? waDigits : '20' + waDigits;
+      rows.push(['phone', '<a href="tel:' + esc(F.contact.phone) + '" dir="ltr">' + esc(F.contact.phone) + '</a>'
+        + '<a class="wa-inline" href="https://wa.me/' + waNum + '" target="_blank" rel="noopener">واتساب</a>']);
+    }
     if (F.contact.instagram && F.contact.instagram.handle) rows.push(['instagram', F.contact.instagram.url
       ? '<a href="' + esc(F.contact.instagram.url) + '" rel="noopener">' + esc(F.contact.instagram.handle) + '</a>'
       : esc(F.contact.instagram.handle)]);

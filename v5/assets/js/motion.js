@@ -150,8 +150,17 @@
     });
   }
 
+  /* ── studio portrait: same parallax as the project plates ─── */
+  var sp = document.querySelector('.studio-plate img');
+  if (sp) {
+    gsap.fromTo(sp, { yPercent: -3, scale: 1.08 }, {
+      yPercent: 3, scale: 1.08, ease: 'none',
+      scrollTrigger: { trigger: '.studio-plate', start: 'top bottom', end: 'bottom top', scrub: .6 }
+    });
+  }
+
   /* ── section heads and rules drift in ─────────────────────── */
-  gsap.utils.toArray('.sec-head, .card, .page h1, .page h2, .prof, .tl li, .tools li, .spec div, .gal img, .cover').forEach(function (el) {
+  gsap.utils.toArray('.sec-head, .studio-copy, .card, .page h1, .page h2, .prof, .tl li, .tools li, .spec div, .gal img, .cover').forEach(function (el) {
     gsap.from(el, {
       y: 26, opacity: 0, duration: .9, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true, invalidateOnRefresh: true }

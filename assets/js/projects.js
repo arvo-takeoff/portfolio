@@ -124,11 +124,11 @@ window.PROJECTS = [
     title: { ar: 'مكتب إداري — استقبال ومساحة عمل', en: 'Corporate Office — Reception & Workspace' },
     subtitle: { ar: 'تجاري · مساحة عمل', en: 'Commercial · Workspace' },
     cover: {
-      src: 'assets/img/p03-1-1600.jpg',
-      srcset: 'assets/img/p03-1-900.jpg 900w, assets/img/p03-1-1600.jpg 1600w',
+      src: 'assets/img/p03-2-1600.jpg',
+      srcset: 'assets/img/p03-2-900.jpg 900w, assets/img/p03-2-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
       width: 1600, height: 900,
-      alt: { ar: 'استقبال مكتب إداري: كنبة بيضاء منحنية، حوض نبات أسود كفاصل، مكتب خشب وزجاج مضلّع بإطارات سودا', en: 'Office reception: curved white chaise, black planter divider, wood desk and fluted glass partitions with black frames' }
+      alt: { ar: 'مكتب استقبال بلوجو الشركة على حائط حجري أبيض', en: 'Reception desk with the company mark on a white stone wall' }
     },
     gallery: [
       {
@@ -235,11 +235,11 @@ window.PROJECTS = [
     title: { ar: 'غرفة نوم بركن دراسة', en: 'Bedroom with a Study Corner' },
     subtitle: { ar: 'سكني · نوم ودراسة', en: 'Residential · Bedroom & study' },
     cover: {
-      src: 'assets/img/p14-1-1600.jpg',
-      srcset: 'assets/img/p14-1-900.jpg 900w, assets/img/p14-1-1600.jpg 1600w',
+      src: 'assets/img/p05-1-1600.jpg',
+      srcset: 'assets/img/p05-1-900.jpg 900w, assets/img/p05-1-1600.jpg 1600w',
       sizes: '(max-width: 760px) 92vw, 46vw',
-      width: 1600, height: 1759,
-      alt: { ar: 'غرفة نوم برأس مقوّس على حيطة شرائح خشب داكنة ونجفة بيضاء كبيرة', en: 'Bedroom with an arched headboard against a dark timber slat wall and a large white chandelier' }
+      width: 1500, height: 1650,
+      alt: { ar: 'السرير والمكتب تحت الشباك في مشهد واحد', en: 'The bed and the desk under the window in one view' }
     },
     gallery: [
       {
@@ -252,11 +252,6 @@ window.PROJECTS = [
         alt: { ar: 'ركن الدراسة: مكتب طويل وخزانة مدمجة وحيطة شرائح وساعة دائرية', en: 'Study corner: long desk, built-in wardrobe, slatted wall and round clock' },
         caption: { ar: 'ركن الدراسة والخزانة', en: 'Study corner and wardrobe' }
       },
-      {
-        src: 'assets/img/p14-2-1600.jpg', width: 1500, height: 1650,
-        alt: { ar: 'الخزانة المدمجة برفوف مفتوحة والمكتب تحت الشباك', en: 'The built-in wardrobe with open shelves and the desk under the window' },
-        caption: { ar: 'الخزانة والرفوف', en: 'Wardrobe and shelves' }
-      }
     ],
     overview: {
       ar: ['الغرفة ٢٦ م² وبتشيل النوم والدراسة مع بعض من غير ما تبان مقسومة: السرير على حيطة شرائح خشب داكنة برأس مقوّس، والمرآة المقوّسة جنبه، والمكتب الطويل تحت الشباك على الحيطة اللي قصاده.', 'ركن الدراسة بياخد حيطة شرائح كاملة وخزانة مدمجة بطول الحيطة المقابلة، برفوف مفتوحة بعلامات عشان كل حاجة تبقى في مكانها. الخامات كلها فاتحة — أبيض، بيج، خشب فاتح — عشان المساحة تبان أوسع.', 'الإضاءة مخفية في السقف الجبس، والنجفة البيضاء الكبيرة هي نقطة التركيز الوحيدة، والساعة الدائرية واللمبة بيعملوا النقط الصغيرة. الخزانة مدمجة في الحيطة بنفس لون الجدار فمش باينة كقطعة زيادة — وده اللي بيخلي الغرفة تفضل مرتبة.'],

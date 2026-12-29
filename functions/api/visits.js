@@ -1,0 +1,56 @@
+/**
+ * Portfolio — visitor counter (Cloudflare Pages Function).
+ *
+ *   GET /api/visits         → counts one visit, returns { ok, visits }
+ *   GET /api/visits?peek=1  → returns the current count without counting
+ *
+ * The count itself is kept by a small keyless counter service; this function is
+ * the only place that talks to it, so the provider can be swapped without
+ * touching the page. The page never breaks if this endpoint fails: it keeps the
+ * last number it saw and shows the base value instead.
+ *
+ * BASE is the number the site starts from: the first visit reads BASE + 1.
+ */
+
+const BASE = 620;
+const PROVIDER = 'https://abacus.jasoncameron.dev';
+const NS = 'amr-portfolio';
+const KEY = 'arvo-visits';
+const TIMEOUT_MS = 3000;
+
+const HEAD = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-robots-tag': 'noindex, nofollow'
+};
+const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEAD });
+
+export async function onRequestGet(context) {
+  const peek = new URL(context.request.url).searchParams.has('peek');
+  const url = `${PROVIDER}/${peek ? 'get' : 'hit'}/${NS}/${KEY}`;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+
+  try {
+    const r = await fetch(url, {
+      signal: ctl.signal,
+      headers: { accept: 'application/json' },
+      cf: { cacheTtl: 0, cacheEverything: false }
+    });
+    clearTimeout(timer);
+
+    /* a key that has never been counted reads as 0, not as an error */
+    if (r.status === 404) return reply({ ok: true, visits: BASE });
+
+    if (!r.ok) return reply({ ok: false, error: 'counter unavailable' }, 503);
+
+    const body = await r.json();
+    const n = Number(body && body.value);
+    if (!Number.isFinite(n) || n < 0) return reply({ ok: false, error: 'counter unavailable' }, 503);
+
+    return reply({ ok: true, visits: BASE + n });
+  } catch (e) {
+    clearTimeout(timer);
+    return reply({ ok: false, error: 'counter unavailable' }, 503);
+  }
+}
