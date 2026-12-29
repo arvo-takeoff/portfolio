@@ -233,3 +233,11 @@ body.has-cur .cur,body.has-cur .cur-ring{opacity:1}
   .hero-glow{opacity:.7}
   .veil{display:none}
 }
+
+/* mobile hero numeral (last so it wins) */
+@media(max-width:899px){
+  .hero-plate{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+  .hero-plate .plate-img{display:none}
+  .hero-plate .plate-line{display:none}
+  .hero-plate .plate-num{inset-inline-start:-.06em;bottom:4%;font-size:58vw;opacity:.55;color:transparent;-webkit-text-stroke:1px rgba(198,161,91,.5)}
+}
