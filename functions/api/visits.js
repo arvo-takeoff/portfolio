@@ -16,7 +16,8 @@ const BASE = 620;
 const PROVIDER = 'https://abacus.jasoncameron.dev';
 const NS = 'amr-portfolio';
 const KEY = 'arvo-visits';
-const TIMEOUT_MS = 3000;
+const TIMEOUT_MS = 6000;
+const ATTEMPTS = 2;
 
 const HEAD = {
   'content-type': 'application/json; charset=utf-8',
@@ -43,29 +44,29 @@ export async function onRequestGet(context) {
   }
 
   const url = `${PROVIDER}/${peek ? 'get' : 'hit'}/${NS}/${KEY}`;
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  let lastError = 'counter unavailable';
 
-  try {
-    const r = await fetch(url, {
-      signal: ctl.signal,
-      headers: { accept: 'application/json' },
-      cf: { cacheTtl: 0, cacheEverything: false }
-    });
-    clearTimeout(timer);
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, headers: { accept: 'application/json' } });
+      clearTimeout(timer);
 
-    /* a key that has never been counted reads as 0, not as an error */
-    if (r.status === 404) return reply({ ok: true, visits: BASE });
+      /* a key that has never been counted reads as 0, not as an error */
+      if (r.status === 404) return reply({ ok: true, visits: BASE });
+      if (!r.ok) { lastError = 'upstream ' + r.status; continue; }
 
-    if (!r.ok) return reply({ ok: false, error: 'counter unavailable' }, 503);
+      const body = await r.json();
+      const n = Number(body && body.value);
+      if (!Number.isFinite(n) || n < 0) { lastError = 'bad payload'; continue; }
 
-    const body = await r.json();
-    const n = Number(body && body.value);
-    if (!Number.isFinite(n) || n < 0) return reply({ ok: false, error: 'counter unavailable' }, 503);
-
-    return reply({ ok: true, visits: BASE + n });
-  } catch (e) {
-    clearTimeout(timer);
-    return reply({ ok: false, error: 'counter unavailable' }, 503);
+      return reply({ ok: true, visits: BASE + n });
+    } catch (e) {
+      clearTimeout(timer);
+      lastError = 'timeout';
+    }
   }
+
+  return reply({ ok: false, error: 'counter unavailable', detail: lastError }, 503);
 }
