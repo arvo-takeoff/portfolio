@@ -27,6 +27,21 @@ const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status,
 
 export async function onRequestGet(context) {
   const peek = new URL(context.request.url).searchParams.has('peek');
+
+  /* Preferred: a KV namespace bound as VISITS in the Pages project. If it is
+     ever bound, the counter moves onto it with no other change. */
+  const kv = context.env && context.env.VISITS;
+  if (kv && typeof kv.get === 'function') {
+    try {
+      const cur = parseInt(await kv.get(KEY), 10);
+      const n = (Number.isFinite(cur) ? cur : 0) + (peek ? 0 : 1);
+      if (!peek) await kv.put(KEY, String(n));
+      return reply({ ok: true, visits: BASE + n, store: 'kv' });
+    } catch (e) {
+      return reply({ ok: false, error: 'counter unavailable' }, 503);
+    }
+  }
+
   const url = `${PROVIDER}/${peek ? 'get' : 'hit'}/${NS}/${KEY}`;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
