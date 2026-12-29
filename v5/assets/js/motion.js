@@ -138,6 +138,18 @@
     });
   }
 
+  /* ── hero plate: slow parallax on the big render ──────────── */
+  var plate = document.querySelector('.hero-plate .plate-img img');
+  if (plate) {
+    gsap.fromTo(plate, { yPercent: -4, scale: 1.1 }, {
+      yPercent: 4, scale: 1.1, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .8 }
+    });
+    gsap.from('.hero-plate .plate-num', {
+      opacity: 0, x: -40, duration: 1.6, ease: 'power2.out', delay: 2.1
+    });
+  }
+
   /* ── section heads and rules drift in ─────────────────────── */
   gsap.utils.toArray('.sec-head, .card, .page h1, .page h2, .prof, .tl li, .tools li, .spec div, .gal img, .cover').forEach(function (el) {
     gsap.from(el, {
