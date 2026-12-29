@@ -35,7 +35,7 @@ window.PROFILE = {
       place: { ar: '', en: '' } },   // من غير اسم جامعة، زي ما أمْر طلب
     { year: '٥ سنين', ar: 'خبرة عملية في التصميم المعماري والتشطيبات', en: 'Five years of practice in architecture and finishing',
       place: { ar: 'القاهرة', en: 'Cairo' } },
-    { year: 'حتى الآن', ar: 'شريك مؤسس — ARVO', en: 'Co-founder — ARVO',
+    { year: 'حتى الآن', ar: 'شريك مؤسس ومدير مشروعات — ARVO', en: 'Co-founder & Project Manager — ARVO',
       place: { ar: 'ARVO — شركة تصميم وتنفيذ تشطيبات في القاهرة (تصميم 2D/3D + تنفيذ على الأرض)', en: 'ARVO — design and finishing company in Cairo (2D/3D design and on-site execution)' } }
   ],
 
