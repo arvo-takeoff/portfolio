@@ -150,12 +150,12 @@
     });
   }
 
-  /* ── studio portrait: same parallax as the project plates ─── */
-  var sp = document.querySelector('.studio-plate img');
-  if (sp) {
-    gsap.fromTo(sp, { yPercent: -3, scale: 1.08 }, {
-      yPercent: 3, scale: 1.08, ease: 'none',
-      scrollTrigger: { trigger: '.studio-plate', start: 'top bottom', end: 'bottom top', scrub: .6 }
+  /* ── hero portrait: a slow drift as the hero leaves ───────── */
+  var hp = document.querySelector('.hero-plate img');
+  if (hp) {
+    gsap.fromTo(hp, { yPercent: -2, scale: 1.06 }, {
+      yPercent: 2, scale: 1.06, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 }
     });
   }
 
