@@ -668,7 +668,14 @@ window.PROJECTS = [
       width: 1600, height: 1000,
       alt: { ar: 'جناح عرض أثاث زجاجي على قاعدة خرسانية بإطارات نحاسي ولافتة فوق المدخل', en: 'Glazed furniture pavilion on a concrete plinth with brass frames and a sign band above the entrance' }
     },
-    gallery: [],
+        gallery: [
+      { src: 'assets/img/p14-2-1600.jpg', width: 1600, height: 1000,
+        alt: { ar: 'نفس الجناح باللون الأحمر: نفس الشكل ونفس اللافتة والإطارات', en: 'The same pavilion in red: same shape, sign band and frames' },
+        caption: { ar: 'النسخة الحمرا', en: 'The red version' } },
+      { src: 'assets/img/p14-3-1600.jpg', width: 1600, height: 1000,
+        alt: { ar: 'النسخة السودا بأحمر: نفس الجناح بلون تالت', en: 'The black and red version of the same pavilion' },
+        caption: { ar: 'النسخة السودا بأحمر', en: 'The black and red version' } }
+    ],
     focus: { x: '50%', y: '50%', zoom: 1 },
     overview: {
       ar: ['جناح عرض صغير واقف على قاعدة خرسانية، واجهته زجاج على تلات جهات بإطارات نحاسي، وشريط لافتات فوق المدخل بلوجو دائري في النص وإضاءة مخفية تحت الشريط.',
@@ -706,7 +713,14 @@ window.PROJECTS = [
       width: 1600, height: 900,
       alt: { ar: 'غرفة نوم بحيطة وردية وظهر سرير مخمل تركواز وجدار تلفزيون بخشب ومرمر', en: 'Bedroom with a blush wall, a teal velvet headboard and a timber and marble TV wall' }
     },
-    gallery: [],
+        gallery: [
+      { src: 'assets/img/p15-2-1600.jpg', width: 1600, height: 900,
+        alt: { ar: 'السرير من قريب: ظهر مخمل تركواز وحيطة وردية ومراية دائرية', en: 'The bed close up: teal velvet headboard, blush wall and round mirror' },
+        caption: { ar: 'السرير من قريب', en: 'The bed close up' } },
+      { src: 'assets/img/p15-3-1600.jpg', width: 1600, height: 900,
+        alt: { ar: 'الغرفة من الجهة التانية: جدار التلفزيون والنيشات والكرسي التركواز', en: 'The room from the other side: TV wall, niches and the teal chair' },
+        caption: { ar: 'من الجهة التانية', en: 'From the other side' } }
+    ],
     focus: { x: '50%', y: '50%', zoom: 1 },
     overview: {
       ar: ['غرفة نوم بطابع معاصر: الحيطة ورى السرير لونها وردي هادي، وظهر السرير مخمل تركواز، والأرضية خشب دافي بيفصل بينهم.',
@@ -744,7 +758,23 @@ window.PROJECTS = [
       width: 1600, height: 900,
       alt: { ar: 'برجين سكنيين بواجهة ألواح ذهبية وشرائح معدنية، منظر ليلي بين الأشجار', en: 'Two residential towers with gold panels and metal screens, seen at dusk between trees' }
     },
-    gallery: [],
+        gallery: [
+      { src: 'assets/img/p16-2-1600.jpg', width: 1600, height: 1129,
+        alt: { ar: 'الماستر بلان: مسطح المبنى والكتل والأفنية المحيطة', en: 'The master plan: building footprint, masses and surrounding courtyards' },
+        caption: { ar: 'الماستر بلان', en: 'Master plan' } },
+      { src: 'assets/img/p16-3-1600.jpg', width: 1600, height: 900,
+        alt: { ar: 'الدور الأرضي: واجهات زجاج تجارية وممر مشاة وظل برجولة', en: 'Ground floor: commercial glassfronts, walking path and pergola shade' },
+        caption: { ar: 'الدور الأرضي', en: 'Ground floor' } },
+      { src: 'assets/img/p16-4-1600.jpg', width: 1600, height: 900,
+        alt: { ar: 'المدخل بالليل: بلاطات ضوء على الحيطة والواجهة المثقبة', en: 'The entrance at night: light panels on the wall and the perforated facade' },
+        caption: { ar: 'المدخل بالليل', en: 'Entrance at night' } },
+      { src: 'assets/img/p16-5-1600.jpg', width: 1600, height: 1380,
+        alt: { ar: 'واجهة البرجين بالمقاسات: الألواح الذهبية والشرائح المعدنية', en: 'Dimensioned elevation of the two towers: gold panels and metal screens' },
+        caption: { ar: 'واجهة بالمقاسات', en: 'Dimensioned elevation' } },
+      { src: 'assets/img/p16-6-1600.jpg', width: 1600, height: 2200,
+        alt: { ar: 'الواجهة الجانبية كاملة: أدوار متكررة وكوبري الربط', en: 'Full side elevation: repeating floors and the link bridge' },
+        caption: { ar: 'الواجهة الجانبية', en: 'Side elevation' } }
+    ],
     focus: { x: '50%', y: '50%', zoom: 1 },
     overview: {
       ar: ['برجين متلاصقين بارتفاع مختلف، الواجهة ألواح ذهبية وشرائح معدنية مثقبة بتشتغل زي ستارة شمسية، وكوبري زجاجي بيربط الاتنين في الدور العلوي.',
