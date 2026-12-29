@@ -62,7 +62,7 @@
   /* a wide render whose upper half is bare wall: v3 opens it on a crop that
      starts at the sofa, without touching the photograph the other pages use */
   var CROP = {
-    'living-room': { src: 'assets/img/p02-focus-1600.jpg', srcset: 'assets/img/p02-focus-900.jpg 900w, assets/img/p02-focus-1600.jpg 1600w', width: 960, height: 623 }
+    'living-room': { src: 'assets/img/p02-focus-1600.jpg', srcset: 'assets/img/p02-focus-900.jpg 900w, assets/img/p02-focus-1600.jpg 1600w', width: 1056, height: 427 }
   };
 
   function renderScenes() {
@@ -84,7 +84,6 @@
           ' data-fy="' + (f.y ? parseFloat(f.y) / 100 : .5) + '" data-fz="' + (f.zoom || 1) + '" loading="eager" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" decoding="async"></div>' +
         '<div class="veil"></div>' +
         '<div class="place-copy">' +
-          '<div class="place-no" dir="ltr">' + esc(p.no) + ' <i>/</i> ' + String(P.length).padStart(2, '0') + '</div>' +
           '<h2 class="place-title"><span>' + esc(p.title[lang] || p.title.ar) + '</span></h2>' +
           '<p class="place-sub">' + esc((p.subtitle && (p.subtitle[lang] || p.subtitle.ar)) || '') + '</p>' +
           '<a class="place-open" href="../project.html?id=' + encodeURIComponent(p.id) + '">' +

@@ -181,8 +181,10 @@ body.is-loaded .load{opacity:0;visibility:hidden}
   animation:draw 1200ms var(--ease) 120ms forwards}
 html[dir="ltr"] .intro-mark{-webkit-clip-path:inset(0 0 0 100%);clip-path:inset(0 0 0 100%)}
 .intro-line{display:block;width:0;height:1px;background:var(--gold);opacity:.7;animation:grow 900ms var(--ease) 900ms forwards}
-body.is-lit .hero-video{opacity:1;transform:scale(1)}
-.hero-video{opacity:0;transform:scale(1.06);transition:opacity 1400ms var(--ease),transform 1600ms var(--ease)}
+/* the film carries its own lock-up at the very top of the frame, so the frame
+   is pulled down a little to give that mark air instead of clipping it */
+body.is-lit .hero-video{opacity:1;transform:translateY(6%) scale(1)}
+.hero-video{opacity:0;transform:translateY(6%) scale(1.02);transition:opacity 1400ms var(--ease),transform 1600ms var(--ease)}
 
 @keyframes draw{to{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}}
 @keyframes grow{to{width:120px}}
