@@ -112,7 +112,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media(min-width:680px){.models{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.models{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* the board the models stand on: top face, front edge, and its shadow */
-.board{position:absolute;left:-10px;right:-10px;bottom:31px;height:9px;z-index:2;border-radius:2px;
+.board{position:absolute;left:-10px;right:-10px;bottom:49px;height:9px;z-index:2;border-radius:2px;
   background:linear-gradient(180deg,#F1E3C6 0%,#D8BD92 36%,#BA9B6D 100%);
   box-shadow:0 5px 0 #8E6F48,0 13px 22px rgba(50,36,22,.30),inset 0 1px 0 rgba(255,255,255,.8)}
 .board::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;
@@ -125,9 +125,10 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .model-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .model:hover .model-frame,.model:focus-visible .model-frame{transform:translateY(-7px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 26px 26px -14px rgba(50,36,22,.5),0 22px 38px rgba(60,45,30,.22)}
-.model-label{display:flex;align-items:baseline;gap:9px;margin-top:9px;font-size:12.5px;line-height:22px;
-  height:22px;white-space:nowrap;overflow:hidden}
-.model-label>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.model-label{display:flex;align-items:flex-start;gap:9px;margin-top:9px;font-size:12.5px;line-height:20px;
+  height:40px;overflow:hidden}
+.model-label>b{flex:0 0 auto;padding-top:0}
+.model-label>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
 .model-label b{font-family:var(--lat);font-weight:500;font-size:12px;letter-spacing:.18em;color:var(--clay)}
 
 /* ── contact card ──────────────────────────────────────────────── */
