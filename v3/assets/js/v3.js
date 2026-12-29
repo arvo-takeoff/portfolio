@@ -59,9 +59,16 @@
     }
   }
 
+  /* a wide render whose upper half is bare wall: v3 opens it on a crop that
+     starts at the sofa, without touching the photograph the other pages use */
+  var CROP = {
+    'living-room': { src: 'assets/img/p02-focus-1600.jpg', srcset: 'assets/img/p02-focus-900.jpg 900w, assets/img/p02-focus-1600.jpg 1600w', width: 960, height: 623 }
+  };
+
   function renderScenes() {
     root.innerHTML = '<div class="stage" id="stage"><div class="stage-fix">' + P.map(function (p, i) {
       var c = p.cover || {};
+      if (CROP[p.id]) c = { src: CROP[p.id].src, srcset: CROP[p.id].srcset, sizes: '100vw', width: CROP[p.id].width, height: CROP[p.id].height, alt: c.alt };
       var src = c.src ? '../' + c.src : '';
       var srcset = c.srcset ? c.srcset.split(',').map(function (s) {
         var b = s.trim().split(' '); return '../' + b[0] + (b[1] ? ' ' + b[1] : '');
@@ -73,8 +80,8 @@
       var stand = srcset ? '../' + srcset.split(' ')[0] : src;
       return '<section class="scene place" id="p-' + esc(p.id) + '" data-no="' + esc(p.no) + '">' +
         '<div class="scene-media" style="background-image:url(' + esc(stand) + ');background-position:' + fpos + '"><img src="' + esc(src) + '"' + (srcset ? ' srcset="' + esc(srcset) + '"' : '') +
-          ' sizes="100vw" width="' + (c.width || 1600) + '" height="' + (c.height || 1000) + '" alt="' + esc(alt) + '"' + style +
-          ' loading="eager" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" decoding="async"></div>' +
+          ' sizes="' + ((f.zoom && f.zoom > 1.3) ? '1600px' : '100vw') + '" width="' + (c.width || 1600) + '" height="' + (c.height || 1000) + '" alt="' + esc(alt) + '"' + style +
+          ' data-fy="' + (f.y ? parseFloat(f.y) / 100 : .5) + '" data-fz="' + (f.zoom || 1) + '" loading="eager" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" decoding="async"></div>' +
         '<div class="veil"></div>' +
         '<div class="place-copy">' +
           '<div class="place-no" dir="ltr">' + esc(p.no) + ' <i>/</i> ' + String(P.length).padStart(2, '0') + '</div>' +
@@ -98,6 +105,8 @@
     scenes = Array.prototype.map.call(document.querySelectorAll('.stage .scene'), function (el, i) {
       return { el: el, i: i, media: el.querySelector('.scene-media'), veil: el.querySelector('.veil'),
         img: el.querySelector('.scene-media img, .scene-media video'),
+        fy: (function (n) { return n ? parseFloat(n.getAttribute('data-fy')) || .5 : .5; })(el.querySelector('.scene-media img')),
+        fz: (function (n) { return n ? parseFloat(n.getAttribute('data-fz')) || 1 : 1; })(el.querySelector('.scene-media img')),
         copy: el.querySelector('.place-copy'), title: el.querySelector('.place-title span'),
         on: true, clip: -1 };
     });
@@ -146,16 +155,23 @@
       s.media.style.opacity = '1';
 
       if (s.veil) s.veil.style.opacity = (.35 + .65 * q).toFixed(3);
+      /* one card speaks at a time: the arriving card's words wait until its
+         frame has fully settled, and the leaving card keeps its words until the
+         incoming frame covers them */
       if (s.copy) {
-        var co = t <= 0 ? Math.min(1, Math.max(0, (e - .55) / .35)) : Math.max(0, 1 - t / .3);
-        s.copy.style.transform = 'translate3d(0,' + ((1 - co) * 26).toFixed(2) + 'px,0)';
+        var co = t <= 0 ? Math.min(1, Math.max(0, (e - .93) / .07)) : 1;
+        s.copy.style.transform = 'translate3d(0,' + ((1 - co) * 20).toFixed(2) + 'px,0)';
         s.copy.style.opacity = co.toFixed(3);
       }
       if (s.title) {
-        var rv = Math.min(1, Math.max(0, (e - .5) / .42));
+        var rv = Math.min(1, Math.max(0, (e - .9) / .1));
         s.title.style.transform = 'translate3d(0,' + ((1 - rv) * 105).toFixed(2) + '%,0)';
       }
-      if (s.img) { s.img.style.setProperty('--px', (px * 9).toFixed(2) + 'px'); s.img.style.setProperty('--py', (py * 9).toFixed(2) + 'px'); }
+      if (s.img) {
+        var base = -(s.fy - .5) * (s.fz - 1) * vh / 2;
+        s.img.style.setProperty('--px', (px * 9).toFixed(2) + 'px');
+        s.img.style.setProperty('--py', (py * 9 + base).toFixed(2) + 'px');
+      }
     }
     if (hudNo) {
       var el = scenes[cur] && scenes[cur].el.getAttribute('data-no');
@@ -168,6 +184,7 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var y = window.scrollY || document.documentElement.scrollTop;
     if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    document.documentElement.classList.toggle('at-hero', y < window.innerHeight * .55);
     paint();
   }
   window.addEventListener('scroll', function () {
@@ -255,6 +272,9 @@
     return new Promise(function (res) {
       var finish = function () {
         im.classList.add('is-ready');
+        /* the blurred stand-in was only there for the load; once the photograph
+           itself is up nothing else may show through it */
+        if (im.parentNode) im.parentNode.style.backgroundImage = 'none';
         done++;
         if (bar) bar.style.width = Math.round((done / total) * 100) + '%';
         res();

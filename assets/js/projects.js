@@ -94,7 +94,9 @@ window.PROJECTS = [
       alt: { ar: 'صالة معيشة بكنبة خضرا منحنية، لمبة قوس سودا، ترابيزة خشب دائرية وسجادة رمادية على باركيه', en: 'Living room with a curved green sofa, black arc floor lamp, round wooden coffee table and grey rug on parquet' }
     },
     gallery: [],
-    focus: { x: '42%', y: '100%', zoom: 1.75 },
+    /* the sofa and the coffee table sit in the lower band of this wide render,
+       so the frame opens on them instead of the bare wall above */
+    focus: { x: '50%', y: '50%', zoom: 1 },
     overview: {
       ar: ['الصالة بتشتغل على كتلة واحدة لونية: كنبة خضرا منحنية بتمسك العين من أول لحظة، وراها حيطة فاضية بلون ترابي دافي — الفراغ حوالين الكنبة هو اللي بيديها وزنها.', 'الإضاءة كلها جاية من مصدر واحد منخفض: لمبة قوس سودا رفيعة رأسها بيطل على الكنبة، فالضوء بيقع من فوق والظل بيتجمّع تحتها. الخشب الداكن في الترابيزة والطربيزة الجانبية بيوازن الأخضر، والسجادة الرمادية بتفصل الكنبة عن الباركيه.', 'كل الاختيارات منحنية وناعمة — الكنبة، الترابيزة الدائرية، قاعدة اللمبة — عشان الصالة تفضل هادية ومفيش خط حاد ينافس الكنبة.'],
       en: ['The living room works around a single colour mass: a curved green sofa takes the eye first, set against a warm earth-toned wall left almost bare — the space around it is what gives it weight.', 'All the light comes from one low source: a slim black arc lamp whose shade reaches over the sofa, so light falls from above and shadow gathers underneath. Dark wood in the coffee table and the side table balances the green, and the grey rug separates the sofa from the parquet.', 'Every choice is curved and soft — the sofa, the round table, the lamp base — so the room stays calm and nothing sharp competes with the sofa.']

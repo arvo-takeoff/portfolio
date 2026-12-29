@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scene-media img,.hero-video{
   width:100%;height:100%;object-fit:cover;
   filter:saturate(.97) contrast(1.01) brightness(1.03) sepia(.06) hue-rotate(-4deg);
-  transform:scale(var(--z,1)) translate3d(var(--px,0),var(--py,0),0);
+  transform:translate3d(var(--px,0),var(--py,0),0) scale(var(--z,1));
   transition:transform var(--t) var(--ease);
 }
 .veil{position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -55,7 +55,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   padding:calc(16px + env(safe-area-inset-top)) clamp(16px,4vw,40px) 16px}
 .top::before{content:"";position:absolute;inset:0 0 auto;height:132px;pointer-events:none;z-index:-1;
   background:linear-gradient(to bottom,rgba(11,11,12,.82) 0%,rgba(11,11,12,.5) 45%,rgba(11,11,12,0) 100%)}
-.top-mark{font-family:var(--lat);font-size:15px;letter-spacing:.42em;color:var(--paper);text-shadow:0 1px 18px rgba(11,11,12,.55)}
+.top-mark{font-family:var(--lat);font-size:15px;letter-spacing:.42em;color:var(--paper);
+  text-shadow:0 1px 18px rgba(11,11,12,.55);transition:opacity 500ms var(--ease)}
+/* the hero already carries the lock-up inside the film, so the small mark steps
+   aside while the opening frame holds the screen */
+.at-hero .top-mark{opacity:0}
 .top-mid{font-family:var(--lat);font-size:9.5px;letter-spacing:.36em;color:rgba(243,239,231,.72);text-shadow:0 1px 14px rgba(11,11,12,.6)}
 .lang{display:flex;gap:2px;pointer-events:auto}
 .lang button{font-family:var(--ui);font-size:11px;letter-spacing:.1em;padding:4px 8px;color:rgba(243,239,231,.5);
@@ -79,7 +83,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.45)}
 .hero-line span{display:inline-block;transform:translateY(0);animation:rise 900ms var(--ease) 220ms both}
 .hero-sub{margin:0;font-size:clamp(12.5px,3.4vw,15px);color:rgba(243,239,231,.72);letter-spacing:.06em}
-.hero-copy .label{justify-content:center;animation:rise 900ms var(--ease) 120ms both}
+.hero-copy .label{justify-content:center;margin-bottom:var(--s5);animation:rise 900ms var(--ease) 120ms both}
+.hero-copy .hair{margin:var(--s4) auto var(--s4)}
+.hero-copy .hero-line{margin-top:0}
 .hero-copy .hair{margin-inline:auto;animation:rise 900ms var(--ease) 380ms both}
 .cue{position:absolute;z-index:3;inset-inline-start:50%;transform:translateX(50%);
   bottom:calc(28px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px}
