@@ -31,10 +31,12 @@ window.PROFILE = {
 
   /* الدراسة والخبرة */
   timeline: [
-    { year: '2021', ar: 'بكالوريوس الهندسة — قسم الهندسة المعمارية', en: 'BSc Engineering — Architecture',
-      place: { ar: '', en: '' } },   // اسم الجامعة لسه مش معروف — تتضاف هنا
+    { year: '2021', ar: 'تخرّج — هندسة معمارية', en: 'Graduated — architecture',
+      place: { ar: '', en: '' } },   // من غير اسم جامعة، زي ما أمْر طلب
     { year: '٥ سنين', ar: 'خبرة عملية في التصميم المعماري والتشطيبات', en: 'Five years of practice in architecture and finishing',
-      place: { ar: 'القاهرة', en: 'Cairo' } }
+      place: { ar: 'القاهرة', en: 'Cairo' } },
+    { year: 'حتى الآن', ar: 'شريك مؤسس — ARVO', en: 'Co-founder — ARVO',
+      place: { ar: 'ARVO — شركة تصميم وتنفيذ تشطيبات في القاهرة (تصميم 2D/3D + تنفيذ على الأرض)', en: 'ARVO — design and finishing company in Cairo (2D/3D design and on-site execution)' } }
   ],
 
   /* صندوق العدة — البرامج زي ما هي لاتيني */
@@ -49,10 +51,18 @@ window.PROFILE = {
   contact: {
     email: 'newamr95@gmail.com',
     phone: '01026831375',
-    instagram: { handle: '', url: '' },
-    linkedin: { label: '', url: '' }
+    behance:  { label: 'Behance', url: 'https://www.behance.net/mrabdo1' },
+    instagram: { handle: '', url: '' },   // مش مطلوب
+    linkedin: { label: '', url: '' }      // مش مطلوب
   },
 
-  portrait: '',                      // صورة البورتريه لما تيجي
+  /* البورتريه: نسخة الديسكتوب ونسخة الموبايل، webp مع jpg احتياطي */
+  portrait: {
+    webp: 'assets/img/portrait-720.webp',
+    webpSmall: 'assets/img/portrait-420.webp',
+    jpg: 'assets/img/portrait-720.jpg',
+    jpgSmall: 'assets/img/portrait-420.jpg',
+    alt: { ar: 'م. عمرو عبدالرحيم', en: 'Amr Abdelrahim' }
+  },
   initials: { ar: 'ع', en: 'A' }
 };

@@ -19,27 +19,49 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 
 /* ── the doors ─────────────────────────────────────────────────── */
 .doors{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;
-  perspective:1700px;perspective-origin:50% 46%;cursor:pointer;direction:ltr;
-  transition:visibility 0s linear 1500ms}
-.door{position:relative;background:
-  repeating-linear-gradient(90deg,rgba(150,120,80,.07) 0 2px,transparent 2px 54px),
-  linear-gradient(180deg,#F1E9DC 0%,#E6DBC9 62%,#DCCFBA 100%);
-  box-shadow:inset 0 0 70px rgba(90,66,40,.10),inset 0 1px 0 rgba(255,255,255,.5);
-  transition:transform 1500ms cubic-bezier(.32,.72,.24,1);transform-style:preserve-3d;will-change:transform}
-.door::before{content:"";position:absolute;inset:16px;border:1px solid rgba(120,96,66,.38);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.door::after{content:"";position:absolute;inset:30px;border:1px solid rgba(120,96,66,.16)}
-.door-l{transform-origin:left center;border-right:1px solid rgba(90,66,40,.18);
-  box-shadow:inset -18px 0 26px -18px rgba(90,66,40,.35),inset 0 0 70px rgba(90,66,40,.10)}
-.door-r{box-shadow:inset 18px 0 26px -18px rgba(90,66,40,.35),inset 0 0 70px rgba(90,66,40,.10)}
+  perspective:1500px;perspective-origin:50% 44%;cursor:pointer;direction:ltr;
+  transition:visibility 0s linear 1500ms;background:#2A211A}
+/* the warm light inside the cabinet, revealed as the doors swing */
+.doors .glow{position:absolute;inset:0;pointer-events:none;opacity:0;
+  transition:opacity 1000ms ease;
+  background:radial-gradient(58% 52% at 50% 36%,rgba(255,228,182,.95),rgba(233,196,138,.42) 52%,transparent 76%),
+    linear-gradient(180deg,#3B2F24,#241C15)}
+.is-open .doors .glow{opacity:1}
+.door{position:relative;transform-style:preserve-3d;will-change:transform;
+  transition:transform 1500ms cubic-bezier(.32,.72,.24,1),box-shadow 1500ms cubic-bezier(.32,.72,.24,1);
+  background:
+    repeating-linear-gradient(90deg,rgba(88,58,28,.06) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 19px),
+    repeating-linear-gradient(88deg,rgba(58,36,16,.05) 0 2px,transparent 2px 33px),
+    linear-gradient(175deg,#9C7749 0%,#88643D 46%,#74512F 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -34px 64px rgba(40,24,10,.32),
+    inset 0 26px 44px rgba(255,222,172,.10)}
+/* outer moulding, bevelled: light top-left, shade bottom-right */
+.door::before{content:"";position:absolute;inset:14px;border-radius:2px;
+  box-shadow:inset 2px 2px 0 rgba(255,236,202,.24),inset -2px -2px 0 rgba(40,24,10,.40),
+    inset 0 0 0 1px rgba(40,24,10,.24),0 1px 0 rgba(255,236,202,.10)}
+/* the recessed panel inside the moulding */
+.door::after{content:"";position:absolute;inset:34px;border-radius:1px;
+  background:linear-gradient(168deg,rgba(255,226,182,.08),rgba(30,18,8,.10));
+  box-shadow:inset 3px 3px 7px rgba(30,18,8,.44),inset -2px -2px 5px rgba(255,232,192,.18),
+    inset 0 0 44px rgba(30,18,8,.20)}
+.door-l{transform-origin:left center}
 .door-r{transform-origin:right center}
-.is-open .door-l{transform:rotateY(79deg)}
-.is-open .door-r{transform:rotateY(-79deg)}
+.is-open .door-l{transform:rotateY(76deg);box-shadow:40px 0 74px -22px rgba(20,12,6,.6)}
+.is-open .door-r{transform:rotateY(-76deg);box-shadow:-40px 0 74px -22px rgba(20,12,6,.6)}
 .is-open .doors{visibility:hidden;pointer-events:none}
-.knob{position:absolute;top:50%;width:15px;height:15px;margin-top:-7px;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#EBD09A,#A87F44 72%);
-  box-shadow:0 2px 7px rgba(60,45,30,.3),inset 0 -1px 2px rgba(0,0,0,.22)}
-.door-l .knob{right:20px} .door-r .knob{left:20px}
+/* brass lever handle on a round rose */
+.knob{position:absolute;top:50%;width:42px;height:11px;margin-top:-5.5px;border-radius:6px;
+  background:linear-gradient(180deg,#F2D79F,#B98D4C 58%,#8B6532);
+  box-shadow:0 3px 8px rgba(20,12,6,.48),inset 0 1px 0 rgba(255,247,222,.8),inset 0 -1px 2px rgba(60,38,14,.55)}
+.knob::before{content:"";position:absolute;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F7E0B2,#9C7238 76%);
+  box-shadow:0 2px 6px rgba(20,12,6,.48),inset 0 1px 0 rgba(255,250,230,.7)}
+.knob::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+  background:#4A3418;opacity:.55}
+.door-l .knob{right:15px} .door-r .knob{left:15px}
+.door-l .knob::before,.door-l .knob::after{right:-6px}
+.door-r .knob::before,.door-r .knob::after{left:-6px}
 
 .hint{position:fixed;z-index:70;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));
   display:grid;justify-items:center;gap:14px;pointer-events:none;transition:opacity 400ms var(--ease)}
@@ -52,17 +74,21 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @keyframes breathe{0%,100%{transform:scaleX(.55);opacity:.28}50%{transform:scaleX(1);opacity:.6}}
 
 /* ── the room behind the doors ─────────────────────────────────── */
-.room{padding:clamp(26px,6vw,64px) 0 clamp(60px,10vw,120px)}
+.room{padding:clamp(40px,9vw,84px) 0 clamp(60px,10vw,120px)}
 .topline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
   font-family:var(--lat);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 .topline .ar{font-family:var(--ui);font-size:11.5px;letter-spacing:.06em;text-transform:none}
 .rule{height:1px;background:var(--line);margin:18px 0 clamp(28px,6vw,52px)}
 
 .portrait{display:grid;justify-items:center;gap:18px;text-align:center;margin-bottom:clamp(38px,8vw,72px)}
-.portrait-card{position:relative;width:min(64vw,236px);aspect-ratio:3/4;display:grid;place-items:center;
-  text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#EFE6D8,#E0D3BF);
+.portrait-card{position:relative;width:min(64vw,236px);aspect-ratio:4/5;display:grid;place-items:center;
+  text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#EFE6D8,#E0D3BF);overflow:hidden;
   border:1px solid rgba(90,66,40,.22);box-shadow:0 18px 40px rgba(60,45,30,.16),inset 0 0 0 6px rgba(255,255,255,.35);
   transition:transform 600ms var(--ease),box-shadow 600ms var(--ease)}
+.pc-in{position:absolute;inset:0;display:block}
+.pc-in img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.portrait-card.has-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(90,66,40,.28),inset 0 -40px 60px -30px rgba(30,20,12,.35)}
 .portrait-card:hover{transform:translateY(-5px);box-shadow:0 26px 52px rgba(60,45,30,.22),inset 0 0 0 6px rgba(255,255,255,.4)}
 .portrait-card b{font-family:var(--lat);font-weight:300;font-size:64px;line-height:1;color:rgba(36,31,26,.34)}
 .portrait-card i{position:absolute;left:0;right:0;bottom:12px;font-style:normal;font-size:10.5px;
@@ -78,21 +104,30 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 
 /* ── the shelves ───────────────────────────────────────────────── */
 .shelves{margin-top:clamp(20px,4vw,32px)}
-.shelf{position:relative;padding:0 0 16px;margin:0 0 clamp(30px,6vw,44px)}
-.models{display:grid;gap:clamp(14px,3.4vw,26px);grid-template-columns:repeat(2,1fr)}
-@media(min-width:680px){.models{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.models{grid-template-columns:repeat(4,1fr)}}
-.board{position:absolute;left:-8px;right:-8px;bottom:0;height:9px;border-radius:2px;
-  background:linear-gradient(180deg,#E6D6B8,#C6AA80 70%,#B39669);
-  box-shadow:0 8px 16px rgba(60,45,30,.16),inset 0 1px 0 rgba(255,255,255,.45)}
-.model{display:block;text-decoration:none;color:var(--ink)}
+.shelf{position:relative;padding:0;margin:0 0 clamp(52px,10vw,72px)}
+/* light falling on the back of the cabinet */
+.shelf::before{content:"";position:absolute;left:-16px;right:-16px;top:-18px;bottom:16px;pointer-events:none;
+  background:radial-gradient(120% 72% at 50% 0%,rgba(255,246,226,.8),rgba(233,220,198,.28) 56%,transparent 80%)}
+.models{position:relative;display:grid;gap:clamp(14px,3.4vw,26px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:680px){.models{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.models{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* the board the models stand on: top face, front edge, and its shadow */
+.board{position:absolute;left:-10px;right:-10px;bottom:31px;height:9px;z-index:2;border-radius:2px;
+  background:linear-gradient(180deg,#F1E3C6 0%,#D8BD92 36%,#BA9B6D 100%);
+  box-shadow:0 5px 0 #8E6F48,0 13px 22px rgba(50,36,22,.30),inset 0 1px 0 rgba(255,255,255,.8)}
+.board::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(50,36,22,.16),transparent)}
+.model{display:block;min-width:0;text-decoration:none;color:var(--ink)}
 .model-frame{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--paper2);
-  border:1px solid rgba(90,66,40,.16);box-shadow:0 10px 20px rgba(60,45,30,.13);
+  border:1px solid rgba(90,66,40,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 20px 18px -14px rgba(50,36,22,.58),0 10px 22px rgba(60,45,30,.12);
   transition:transform 520ms var(--ease),box-shadow 520ms var(--ease)}
 .model-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .model:hover .model-frame,.model:focus-visible .model-frame{transform:translateY(-7px);
-  box-shadow:0 20px 34px rgba(60,45,30,.22)}
-.model-label{display:flex;align-items:baseline;gap:9px;margin-top:10px;font-size:12.5px;line-height:1.5}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 26px 26px -14px rgba(50,36,22,.5),0 22px 38px rgba(60,45,30,.22)}
+.model-label{display:flex;align-items:baseline;gap:9px;margin-top:9px;font-size:12.5px;line-height:22px;
+  height:22px;white-space:nowrap;overflow:hidden}
+.model-label>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .model-label b{font-family:var(--lat);font-weight:500;font-size:12px;letter-spacing:.18em;color:var(--clay)}
 
 /* ── contact card ──────────────────────────────────────────────── */
@@ -113,9 +148,11 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 /* ── reveal once the doors are open ────────────────────────────── */
 .room .wrap>*{opacity:0;transform:translateY(16px)}
 body.lit .room .wrap>*{animation:rise 760ms var(--ease) both}
-body.lit .room .wrap>*:nth-child(2){animation-delay:80ms}
-body.lit .room .wrap>*:nth-child(3){animation-delay:150ms}
-body.lit .room .wrap>*:nth-child(4){animation-delay:220ms}
+body.lit .room .wrap>*:nth-child(1){animation-delay:520ms}
+body.lit .room .wrap>*:nth-child(2){animation-delay:560ms}
+body.lit .room .wrap>*:nth-child(3){animation-delay:620ms}
+body.lit .room .wrap>*:nth-child(4){animation-delay:690ms}
+body.lit .room .wrap>*:nth-child(5){animation-delay:760ms}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* ── project + about pages ─────────────────────────────────────── */

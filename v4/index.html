@@ -15,6 +15,7 @@
 
 <!-- الأبواب: أول حاجة المستخدم يشوفها -->
 <div class="doors" id="doors" role="button" tabindex="0" aria-label="افتح أبواب الخزانة">
+  <div class="glow" aria-hidden="true"></div>
   <div class="door door-l"><span class="knob"></span></div>
   <div class="door door-r"><span class="knob"></span></div>
 </div>
@@ -34,9 +35,9 @@
     <div class="rule"></div>
 
     <section class="portrait">
-      <a class="portrait-card" href="about.html" aria-label="عنّي">
-        <b id="pInitial">ع</b>
-        <i>البورتريه — يتفتح عنّي</i>
+      <a class="portrait-card" id="pCard" href="about.html" aria-label="عنّي">
+        <span class="pc-in" id="pPortrait"><b id="pInitial">ع</b></span>
+        <i id="pCaption">البورتريه — يتفتح عنّي</i>
       </a>
       <h1 id="pName">م. عمرو عبدالرحيم</h1>
       <p id="pRole">مهندس معماري</p>

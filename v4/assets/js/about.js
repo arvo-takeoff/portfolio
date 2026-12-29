@@ -4,6 +4,20 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
   function t(v){return v ? (v[lang]||v.ar||'') : '';}
   function $(id){return document.getElementById(id);}
+  /* صورة البورتريه: <picture> بـ webp و jpg احتياطي، ومقاسين */
+  function portraitHTML(F, t, esc) {
+    var P = F.portrait;
+    if (!P) return '';
+    var alt = P.alt ? (P.alt[lang] || P.alt.ar) : '';
+    if (typeof P === 'string') return '<img src="' + esc(P) + '" alt="' + esc(alt) + '">';
+    return '<picture>' +
+      '<source media="(max-width:680px)" type="image/webp" srcset="' + esc(P.webpSmall) + '">' +
+      '<source media="(max-width:680px)" srcset="' + esc(P.jpgSmall) + '">' +
+      '<source type="image/webp" srcset="' + esc(P.webp) + '">' +
+      '<img src="' + esc(P.jpg) + '" alt="' + esc(alt) + '" width="720" height="900" decoding="async">' +
+      '</picture>';
+  }
+
 
   if ($('aName')) $('aName').textContent = t(F.fullName) || t(F.name);
   if ($('aLine')) $('aLine').textContent = t(F.line);
@@ -33,10 +47,14 @@
     if (F.contact.instagram && F.contact.instagram.handle) rows.push(['instagram', F.contact.instagram.url
       ? '<a href="' + esc(F.contact.instagram.url) + '" rel="noopener">' + esc(F.contact.instagram.handle) + '</a>'
       : esc(F.contact.instagram.handle)]);
-    if (F.contact.linkedin && F.contact.linkedin.url) rows.push(['linkedin', '<a href="' + esc(F.contact.linkedin.url) + '" rel="noopener">' + esc(F.contact.linkedin.label || 'LinkedIn') + '</a>']);
+    if (F.contact.behance && F.contact.behance.url) rows.push(['behance',
+      '<a href="' + esc(F.contact.behance.url) + '" target="_blank" rel="noopener noreferrer">' + esc(F.contact.behance.label || 'Behance') + '</a>']);
     list.innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
   }
   if (F.portrait && $('aPortrait')) {
-    $('aPortrait').innerHTML = '<img src="' + esc(F.portrait) + '" alt="' + esc(t(F.fullName)) + '" style="width:100%;height:100%;object-fit:cover">';
+    var holder = $('aPortrait');
+    holder.classList.add('has-photo');
+    var pin = $('aPortraitIn');
+    if (pin) pin.innerHTML = portraitHTML(F, t, esc);
   }
 })();

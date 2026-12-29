@@ -15,6 +15,20 @@
     return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function t(v) { return v ? (v[lang] || v.ar || '') : ''; }
   function pad(n) { return String(n).padStart(2, '0'); }
+  /* صورة البورتريه: <picture> بـ webp و jpg احتياطي، ومقاسين */
+  function portraitHTML(F, t, esc) {
+    var P = F.portrait;
+    if (!P) return '';
+    var alt = P.alt ? (P.alt[lang] || P.alt.ar) : '';
+    if (typeof P === 'string') return '<img src="' + esc(P) + '" alt="' + esc(alt) + '">';
+    return '<picture>' +
+      '<source media="(max-width:680px)" type="image/webp" srcset="' + esc(P.webpSmall) + '">' +
+      '<source media="(max-width:680px)" srcset="' + esc(P.jpgSmall) + '">' +
+      '<source type="image/webp" srcset="' + esc(P.webp) + '">' +
+      '<img src="' + esc(P.jpg) + '" alt="' + esc(alt) + '" width="720" height="900" decoding="async">' +
+      '</picture>';
+  }
+
 
   /* ── the shelves: every project becomes a model on a board ────── */
   var perShelf = window.innerWidth >= 1000 ? 4 : (window.innerWidth >= 680 ? 3 : 2);
@@ -45,6 +59,14 @@
   if (ln) ln.textContent = t(F.line);
   var ini = document.getElementById('pInitial');
   if (ini) ini.textContent = F.initials ? (F.initials[lang] || F.initials.ar) : '';
+  var pcard = document.getElementById('pCard');
+  if (F.portrait && pcard) {
+    pcard.classList.add('has-photo');
+    var pin = document.getElementById('pPortrait');
+    if (pin) pin.innerHTML = portraitHTML(F, t, esc);
+    var cap = document.getElementById('pCaption');
+    if (cap) cap.remove();
+  }
 
   /* ── the contact card reads from the same profile file ───────── */
   var list = document.getElementById('contactList');
@@ -55,7 +77,8 @@
     if (F.contact.instagram && F.contact.instagram.handle) rows.push(['instagram', F.contact.instagram.url
       ? '<a href="' + esc(F.contact.instagram.url) + '" rel="noopener">' + esc(F.contact.instagram.handle) + '</a>'
       : esc(F.contact.instagram.handle)]);
-    if (F.contact.linkedin && F.contact.linkedin.url) rows.push(['linkedin', '<a href="' + esc(F.contact.linkedin.url) + '" rel="noopener">' + esc(F.contact.linkedin.label || 'LinkedIn') + '</a>']);
+    if (F.contact.behance && F.contact.behance.url) rows.push(['behance',
+      '<a href="' + esc(F.contact.behance.url) + '" target="_blank" rel="noopener noreferrer">' + esc(F.contact.behance.label || 'Behance') + '</a>']);
     list.innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
   }
 
@@ -67,6 +90,7 @@
        an empty page while they move */
     body.classList.add('is-open', 'lit');
     body.style.overflow = '';
+    window.scrollTo(0, 0);
     if (doors) doors.setAttribute('aria-hidden', 'true');
     var hint = document.getElementById('openHint');
     if (hint) hint.setAttribute('aria-hidden', 'true');
